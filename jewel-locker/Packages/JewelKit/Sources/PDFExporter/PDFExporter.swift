@@ -89,7 +89,7 @@ public struct PDFTheme {
         ink: UIColor(red: 0x2B / 255, green: 0x25 / 255, blue: 0x22 / 255, alpha: 1),
         secondaryInk: UIColor(red: 0x2B / 255, green: 0x25 / 255, blue: 0x22 / 255, alpha: 0.62),
         hairline: UIColor(red: 0xB8 / 255, green: 0x97 / 255, blue: 0x5A / 255, alpha: 1),
-        tile: UIColor(red: 0xE4 / 255, green: 0xF2 / 255, blue: 0xF7 / 255, alpha: 1)
+        tile: UIColor(red: 0xEE / 255, green: 0xF7 / 255, blue: 0xFA / 255, alpha: 1)
     )
 }
 
