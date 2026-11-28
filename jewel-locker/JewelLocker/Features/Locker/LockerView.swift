@@ -87,6 +87,10 @@ struct LockerView: View {
             .sheet(isPresented: $showAdd, onDismiss: openSavedItem) {
                 AddItemFlow { item in savedItem = item }
             }
+            .onChange(of: path.count) { _, count in
+                // Play the "just saved" shimmer only once.
+                if count == 0 { celebrateID = nil }
+            }
             .sheet(isPresented: $showLimit) {
                 PlusInfoSheet(feature: .unlimitedItems)
             }
