@@ -1,7 +1,7 @@
 # Generate the Xcode project with XcodeGen:  brew install xcodegen && xcodegen
 name: JewelLocker
 options:
-  bundleIdPrefix: com.example.jewellocker
+  bundleIdPrefix: com.example.jewelchief
   deploymentTarget:
     iOS: "17.0"
   developmentLanguage: en
@@ -13,7 +13,7 @@ settings:
     MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
     # ---- The product name lives here (and only here). ----
-    APP_DISPLAY_NAME: "Jewel Locker"
+    APP_DISPLAY_NAME: "Jewel Chief"
     SWIFT_EMIT_LOC_STRINGS: YES
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
@@ -53,7 +53,7 @@ targets:
       - sdk: PDFKit.framework
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.jewellocker.app
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.jewelchief.app
         TARGETED_DEVICE_FAMILY: "1"
         INFOPLIST_KEY_CFBundleDisplayName: $(APP_DISPLAY_NAME)
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon

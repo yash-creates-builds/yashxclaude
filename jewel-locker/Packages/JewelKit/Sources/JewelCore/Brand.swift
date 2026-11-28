@@ -4,7 +4,7 @@ import Foundation
 /// (it becomes the bundle display name). Code reads it from here.
 /// To rename the app, change `APP_DISPLAY_NAME` (and `fallbackName` below for tests / PDFs).
 public enum Brand {
-    public static let fallbackName = "Jewel Locker"
+    public static let fallbackName = "Jewel Chief"
 
     public static var appName: String {
         (Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String)

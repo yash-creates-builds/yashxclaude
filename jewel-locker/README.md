@@ -1,4 +1,4 @@
-# Jewel Locker (iOS)
+# Jewel Chief (iOS)
 
 Store, check and value all your family's jewellery — in one private, beautiful vault.
 
@@ -105,5 +105,5 @@ Each "ask" comes with a polite question to say to the jeweller.
 - **Gold rate API:** default format is goldapi.io (`price_gram_24k`…). International spot rates are lower than Indian retail (duty + GST), so the "My jeweller's rate today" override matters. Use `simple` format for your own endpoint.
 - **Bill reading is heuristic.** Indian bills have no standard layout; whatever isn't read is left for the user. Text recognition is set to English — Hindi/Gujarati printed text isn't read.
 - **Fonts** (all SIL Open Font License, licences in `Resources/Fonts`): Cormorant Garamond, Noto Serif Devanagari, Noto Serif Gujarati.
-- **Language:** follows the iPhone; per-app language is in iPhone Settings → Jewel Locker → Language.
+- **Language:** follows the iPhone; per-app language is in iPhone Settings → Jewel Chief → Language.
 - **Rename the app:** change `APP_DISPLAY_NAME` in `project.yml` (and `Brand.fallbackName` used by tests).
