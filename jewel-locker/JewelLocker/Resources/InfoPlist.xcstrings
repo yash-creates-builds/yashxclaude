@@ -1,0 +1,52 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "NSCameraUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To scan your jewellery bills and photograph your jewellery. Photos stay on this phone."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गहनों के बिल स्कैन करने और गहनों की फ़ोटो लेने के लिए। फ़ोटो इसी फ़ोन में रहती हैं।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "દાગીનાના બિલ સ્કૅન કરવા અને દાગીનાના ફોટા લેવા માટે. ફોટા આ ફોનમાં જ રહે છે."
+          }
+        }
+      }
+    },
+    "NSFaceIDUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To keep your jewellery locker private."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके गहनों का लॉकर निजी रखने के लिए।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારું દાગીનાનું લૉકર ખાનગી રાખવા માટે."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5548 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ gross": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ कुल"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ કુલ"
+          }
+        }
+      }
+    },
+    "%@ net": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ शुद्ध"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ચોખ્ખું"
+          }
+        }
+      }
+    },
+    "%lld free places left in your locker": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके लॉकर में %lld मुफ़्त जगह बाक़ी हैं"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારા લૉકરમાં %lld મફત જગ્યા બાકી છે"
+          }
+        }
+      }
+    },
+    "%lld pieces": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld गहने"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld દાગીના"
+          }
+        }
+      }
+    },
+    "%lld pieces · %@ gold · %@ pure": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld गहने · %2$@ सोना · %3$@ शुद्ध"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld દાગીના · %2$@ સોનું · %3$@ શુદ્ધ"
+          }
+        }
+      }
+    },
+    "%lld selected": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld चुने"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld પસંદ કર્યા"
+          }
+        }
+      }
+    },
+    "%lld things to ask your jeweller": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ज्वेलर से पूछने की %lld बातें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ઝવેરીને પૂછવાની %lld વાતો"
+          }
+        }
+      }
+    },
+    "%lld to ask": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld सवाल"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld પ્રશ્ન"
+          }
+        }
+      }
+    },
+    "%lld with bills": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld बिल के साथ"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld બિલ સાથે"
+          }
+        }
+      }
+    },
+    "1 thing to ask your jeweller": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ज्वेलर से पूछने की 1 बात"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ઝવેરીને પૂછવાની 1 વાત"
+          }
+        }
+      }
+    },
+    "About": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जानकारी"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "માહિતી"
+          }
+        }
+      }
+    },
+    "Add": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जोड़ें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ઉમેરો"
+          }
+        }
+      }
+    },
+    "Add a family member": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "परिवार का सदस्य जोड़ें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "પરિવારનો સભ્ય ઉમેરો"
+          }
+        }
+      }
+    },
+    "Add bill details": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल का ब्योरा डालें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલની વિગતો નાખો"
+          }
+        }
+      }
+    },
+    "Add bill photo": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल की फ़ोटो जोड़ें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલનો ફોટો ઉમેરો"
+          }
+        }
+      }
+    },
+    "Add family member": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "परिवार का सदस्य जोड़ें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "પરિવારનો સભ્ય ઉમેરો"
+          }
+        }
+      }
+    },
+    "Add jewellery": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गहना जोड़ें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "દાગીનો ઉમેરો"
+          }
+        }
+      }
+    },
+    "Add jewellery to your locker first.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पहले लॉकर में गहने जोड़ें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "પહેલા લૉકરમાં દાગીના ઉમેરો."
+          }
+        }
+      }
+    },
+    "Add making charges (₹ or %) to compare with the usual range.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आम दर से तुलना के लिए मेकिंग चार्ज (₹ या %) डालें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સામાન્ય દર સાથે સરખામણી માટે મેકિંગ ચાર્જ (₹ અથવા %) નાખો."
+          }
+        }
+      }
+    },
+    "Add more numbers from the bill to check everything.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सब कुछ जाँचने के लिए बिल से और आँकड़े डालें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બધું તપાસવા બિલમાંથી વધુ આંકડા નાખો."
+          }
+        }
+      }
+    },
+    "Add or change photo": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोटो जोड़ें या बदलें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ફોટો ઉમેરો અથવા બદલો"
+          }
+        }
+      }
+    },
+    "Add person": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "व्यक्ति जोड़ें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "વ્યક્તિ ઉમેરો"
+          }
+        }
+      }
+    },
+    "Add the gold rate per gram from the bill (and today's rate) to compare.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुलना के लिए बिल का प्रति ग्राम भाव (और आज का भाव) डालें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સરખામણી માટે બિલનો પ્રતિ ગ્રામ ભાવ (અને આજનો ભાવ) નાખો."
+          }
+        }
+      }
+    },
+    "Add the gold value (or rate) and the bill total to check the maths.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हिसाब जाँचने के लिए सोने की क़ीमत (या भाव) और बिल का टोटल डालें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "હિસાબ તપાસવા સોનાની કિંમત (અથવા ભાવ) અને બિલનો ટોટલ નાખો."
+          }
+        }
+      }
+    },
+    "Add the net gold weight from the bill.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल से सोने का शुद्ध वज़न डालें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલમાંથી સોનાનું ચોખ્ખું વજન નાખો."
+          }
+        }
+      }
+    },
+    "Add the weight, rate and total from the bill and we'll check it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल से वज़न, भाव और टोटल डालें, हम जाँच देंगे।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલમાંથી વજન, ભાવ અને ટોટલ નાખો, અમે તપાસીશું."
+          }
+        }
+      }
+    },
+    "Add today's gold rate to see values": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क़ीमत देखने के लिए आज का सोने का भाव डालें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કિંમત જોવા આજનો સોનાનો ભાવ નાખો"
+          }
+        }
+      }
+    },
+    "Add today's gold rate to see what this is worth.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसकी क़ीमत जानने के लिए आज का सोने का भाव डालें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આની કિંમત જાણવા આજનો સોનાનો ભાવ નાખો."
+          }
+        }
+      }
+    },
+    "Add today's rate": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज का भाव डालें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આજનો ભાવ નાખો"
+          }
+        }
+      }
+    },
+    "Add without a bill": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिना बिल के जोड़ें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલ વગર ઉમેરો"
+          }
+        }
+      }
+    },
+    "Add your first piece in the Locker tab to see its value here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लॉकर टैब में पहला गहना जोड़ें, उसकी क़ीमत यहाँ दिखेगी।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "લૉકર ટૅબમાં પહેલો દાગીનો ઉમેરો, તેની કિંમત અહીં દેખાશે."
+          }
+        }
+      }
+    },
+    "Already have a picture of the bill? Use it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल की फ़ोटो पहले से है? उसे इस्तेमाल करें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલનો ફોટો પહેલેથી છે? તેનો ઉપયોગ કરો."
+          }
+        }
+      }
+    },
+    "Anklets": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पायल"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ઝાંઝર"
+          }
+        }
+      }
+    },
+    "Backup": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बैकअप"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બેકઅપ"
+          }
+        }
+      }
+    },
+    "Backup file (password protected)": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बैकअप फ़ाइल (पासवर्ड वाली)"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બેકઅપ ફાઇલ (પાસવર્ડવાળી)"
+          }
+        }
+      }
+    },
+    "Backup password": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बैकअप पासवर्ड"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બેકઅપ પાસવર્ડ"
+          }
+        }
+      }
+    },
+    "Backup ready. Save it to Files or send it to yourself.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बैकअप तैयार है। इसे Files में सेव करें या ख़ुद को भेजें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બેકઅપ તૈયાર છે. તેને Files માં સેવ કરો અથવા પોતાને મોકલો."
+          }
+        }
+      }
+    },
+    "Bangles": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चूड़ियाँ"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બંગડી"
+          }
+        }
+      }
+    },
+    "Bill %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल %@"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલ %@"
+          }
+        }
+      }
+    },
+    "Bill breakdown (for the bill check)": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल का ब्योरा (बिल जाँच के लिए)"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલની વિગત (બિલ તપાસ માટે)"
+          }
+        }
+      }
+    },
+    "Bill check": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल जाँच"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલ તપાસ"
+          }
+        }
+      }
+    },
+    "Bill for %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ का बिल"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ નું બિલ"
+          }
+        }
+      }
+    },
+    "Bill looks fair": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल ठीक लगता है"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલ યોગ્ય લાગે છે"
+          }
+        }
+      }
+    },
+    "Bill not checked": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल नहीं जाँचा"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલ તપાસ્યું નથી"
+          }
+        }
+      }
+    },
+    "Bill number": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल नंबर"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલ નંબર"
+          }
+        }
+      }
+    },
+    "Bill photo": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल की फ़ोटो"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલનો ફોટો"
+          }
+        }
+      }
+    },
+    "Bill rate %@/g is %@ above today's market rate of %@/g.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल का भाव %1$@/ग्राम आज के बाज़ार भाव %3$@/ग्राम से %2$@ ज़्यादा है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલનો ભાવ %1$@/ગ્રામ આજના બજાર ભાવ %3$@/ગ્રામ કરતાં %2$@ વધુ છે."
+          }
+        }
+      }
+    },
+    "Bill rate %@/g is close to today's market rate of %@/g.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल का भाव %1$@/ग्राम आज के बाज़ार भाव %2$@/ग्राम के क़रीब है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલનો ભાવ %1$@/ગ્રામ આજના બજાર ભાવ %2$@/ગ્રામની નજીક છે."
+          }
+        }
+      }
+    },
+    "Bought %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ख़रीदा %@"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ખરીદ્યું %@"
+          }
+        }
+      }
+    },
+    "Bought on": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ख़रीदा"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ખરીદ્યું"
+          }
+        }
+      }
+    },
+    "Bracelet": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ब्रेसलेट"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બ્રેસલેટ"
+          }
+        }
+      }
+    },
+    "Breakdown": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बँटवारा"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "વિભાજન"
+          }
+        }
+      }
+    },
+    "Can I please have a GST bill?": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्या मुझे GST बिल मिल सकता है?"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "મને GST બિલ મળી શકે?"
+          }
+        }
+      }
+    },
+    "Can you explain the making charges? Is there any discount?": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मेकिंग चार्ज समझा देंगे? कोई छूट है?"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "મેકિંગ ચાર્જ સમજાવશો? કોઈ ડિસ્કાઉન્ટ છે?"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रद्द करें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "રદ કરો"
+          }
+        }
+      }
+    },
+    "Chain": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चेन"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ચેન"
+          }
+        }
+      }
+    },
+    "Change the app language in iPhone Settings → %@ → Language.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "भाषा बदलने के लिए: iPhone सेटिंग्स → %@ → भाषा।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ભાષા બદલવા: iPhone સેટિંગ્સ → %@ → ભાષા."
+          }
+        }
+      }
+    },
+    "Check again": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फिर जाँचें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ફરી તપાસો"
+          }
+        }
+      }
+    },
+    "Check bill": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल जाँचें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલ તપાસો"
+          }
+        }
+      }
+    },
+    "Choose a photo": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोटो चुनें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ફોટો પસંદ કરો"
+          }
+        }
+      }
+    },
+    "Choose a photo of the bill": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल की फ़ोटो चुनें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલનો ફોટો પસંદ કરો"
+          }
+        }
+      }
+    },
+    "Choose backup file": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बैकअप फ़ाइल चुनें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બેકઅપ ફાઇલ પસંદ કરો"
+          }
+        }
+      }
+    },
+    "Choose bill photo": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल की फ़ोटो चुनें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલનો ફોટો પસંદ કરો"
+          }
+        }
+      }
+    },
+    "Choose photo": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोटो चुनें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ફોટો પસંદ કરો"
+          }
+        }
+      }
+    },
+    "Choose the pieces you're taking to the jeweller. We'll show a fair value and make a PDF with the original bills.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जो गहने ज्वेलर के पास ले जा रहे हैं, उन्हें चुनें। हम सही क़ीमत दिखाएँगे और असली बिलों के साथ PDF बनाएँगे।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "જે દાગીના ઝવેરી પાસે લઈ જાઓ છો તે પસંદ કરો. અમે યોગ્ય કિંમત બતાવીશું અને મૂળ બિલ સાથે PDF બનાવીશું."
+          }
+        }
+      }
+    },
+    "Clear": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हटाएँ"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સાફ કરો"
+          }
+        }
+      }
+    },
+    "Coin / bar": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिक्का / बिस्कुट"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સિક્કો / બિસ્કિટ"
+          }
+        }
+      }
+    },
+    "Coming soon": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जल्द आ रहा है"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "જલ્દી આવે છે"
+          }
+        }
+      }
+    },
+    "Compared with what you paid": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपने जो चुकाया उससे तुलना"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમે ચૂકવ્યા તેની સાથે સરખામણી"
+          }
+        }
+      }
+    },
+    "Confirm to change the app lock": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऐप लॉक बदलने के लिए पुष्टि करें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ઍપ લૉક બદલવા માટે પુષ્ટિ કરો"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आगे बढ़ें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આગળ વધો"
+          }
+        }
+      }
+    },
+    "Could you show me how the total was calculated?": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्या आप दिखा सकते हैं कि टोटल कैसे निकाला?"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ટોટલ કેવી રીતે ગણ્યો તે બતાવશો?"
+          }
+        }
+      }
+    },
+    "Could you weigh it again and show me the net gold weight?": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्या आप इसे फिर से तौलकर सोने का शुद्ध वज़न दिखा सकते हैं?"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ફરી તોલીને સોનાનું ચોખ્ખું વજન બતાવશો?"
+          }
+        }
+      }
+    },
+    "Couldn't confirm it's you. Please try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पहचान नहीं हो पाई। कृपया फिर कोशिश करें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ઓળખ થઈ શકી નહીં. ફરી પ્રયાસ કરો."
+          }
+        }
+      }
+    },
+    "Couldn't create the backup. Please try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बैकअप नहीं बना। कृपया फिर कोशिश करें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બેકઅપ બન્યું નહીં. ફરી પ્રયાસ કરો."
+          }
+        }
+      }
+    },
+    "Couldn't open that file.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वह फ़ाइल नहीं खुली।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તે ફાઇલ ખૂલી નહીં."
+          }
+        }
+      }
+    },
+    "Couldn't restore this backup.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह बैकअप वापस नहीं ला सके।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આ બેકઅપ પાછું લાવી શક્યા નહીં."
+          }
+        }
+      }
+    },
+    "Create backup file": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बैकअप फ़ाइल बनाएँ"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બેકઅપ ફાઇલ બનાવો"
+          }
+        }
+      }
+    },
+    "Current %@ rate: %@/g": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी का %1$@ भाव: %2$@/ग्राम"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "હાલનો %1$@ ભાવ: %2$@/ગ્રામ"
+          }
+        }
+      }
+    },
+    "Date": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तारीख़"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તારીખ"
+          }
+        }
+      }
+    },
+    "Daughter": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बेटी"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "દીકરી"
+          }
+        }
+      }
+    },
+    "Daughter-in-law": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बहू"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "વહુ"
+          }
+        }
+      }
+    },
+    "Details": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विवरण"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "વિગતો"
+          }
+        }
+      }
+    },
+    "Done": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हो गया"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "થઈ ગયું"
+          }
+        }
+      }
+    },
+    "Earrings": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कान की बालियाँ"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બુટ્ટી"
+          }
+        }
+      }
+    },
+    "Edit": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बदलें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બદલો"
+          }
+        }
+      }
+    },
+    "Encrypted iCloud backup and restore": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एन्क्रिप्टेड iCloud बैकअप और रीस्टोर"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "એન્ક્રિપ્ટેડ iCloud બેકઅપ અને રિસ્ટોર"
+          }
+        }
+      }
+    },
+    "Enter my jeweller's rate": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ज्वेलर का भाव डालें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ઝવેરીનો ભાવ નાખો"
+          }
+        }
+      }
+    },
+    "Enter the rate per gram your jeweller quotes. We use it for today only.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका ज्वेलर जो प्रति ग्राम भाव बताए, वह डालें। यह सिर्फ़ आज के लिए है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારો ઝવેરી જે પ્રતિ ગ્રામ ભાવ કહે તે નાખો. આ ફક્ત આજ માટે છે."
+          }
+        }
+      }
+    },
+    "Estimated gold value only (net weight × purity × 24K rate). Stones are not valued. Resale range assumes the jeweller's deduction shown. Not a certified valuation.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिर्फ़ सोने की अनुमानित क़ीमत (शुद्ध वज़न × शुद्धता × 24K भाव)। नग की क़ीमत नहीं। बिक्री की रेंज दिखाई गई कटौती पर आधारित है। यह प्रमाणित मूल्यांकन नहीं है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ફક્ત સોનાની અંદાજિત કિંમત (ચોખ્ખું વજન × શુદ્ધતા × 24K ભાવ). નંગની કિંમત નથી. વેચાણની રેન્જ બતાવેલી કપાત પર આધારિત છે. આ પ્રમાણિત મૂલ્યાંકન નથી."
+          }
+        }
+      }
+    },
+    "Estimated gold value only (net weight × purity × 24K rate). Stones, diamonds and making charges are not valued. For a certified valuation, consult a registered valuer.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिर्फ़ सोने की अनुमानित क़ीमत (शुद्ध वज़न × शुद्धता × 24K भाव)। नग, हीरे और मेकिंग चार्ज शामिल नहीं। प्रमाणित मूल्यांकन के लिए रजिस्टर्ड वैल्यूअर से मिलें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ફક્ત સોનાની અંદાજિત કિંમત (ચોખ્ખું વજન × શુદ્ધતા × 24K ભાવ). નંગ, હીરા અને મેકિંગ ચાર્જ સામેલ નથી. પ્રમાણિત મૂલ્યાંકન માટે રજિસ્ટર્ડ વેલ્યુઅરનો સંપર્ક કરો."
+          }
+        }
+      }
+    },
+    "Everyone": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सभी"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બધા"
+          }
+        }
+      }
+    },
+    "Everything stays on this phone": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सब कुछ इसी फ़ोन में रहता है"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બધું આ ફોનમાં જ રહે છે"
+          }
+        }
+      }
+    },
+    "Expect about": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लगभग मिलेंगे"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આશરે મળશે"
+          }
+        }
+      }
+    },
+    "Family": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "परिवार"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "પરિવાર"
+          }
+        }
+      }
+    },
+    "Family Vault": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ैमिली वॉल्ट"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ફેમિલી વૉલ્ટ"
+          }
+        }
+      }
+    },
+    "Family Vault — share with family": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ैमिली वॉल्ट — परिवार के साथ शेयर करें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ફેમિલી વૉલ્ટ — પરિવાર સાથે શેર કરો"
+          }
+        }
+      }
+    },
+    "Family members": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "परिवार के सदस्य"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "પરિવારના સભ્યો"
+          }
+        }
+      }
+    },
+    "For inherited or gifted pieces. Just weight and purity.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विरासत या तोहफ़े के गहनों के लिए। बस वज़न और शुद्धता।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "વારસા કે ભેટના દાગીના માટે. ફક્ત વજન અને શુદ્ધતા."
+          }
+        }
+      }
+    },
+    "Free for everyone right now": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी सबके लिए मुफ़्त"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "હાલ બધા માટે મફત"
+          }
+        }
+      }
+    },
+    "Free plan": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मुफ़्त प्लान"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "મફત પ્લાન"
+          }
+        }
+      }
+    },
+    "GST": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GST"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GST"
+          }
+        }
+      }
+    },
+    "GST (total)": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GST (कुल)"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GST (કુલ)"
+          }
+        }
+      }
+    },
+    "GST is %@ — jewellery GST is 3%.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GST %@ है — गहनों पर GST 3% होता है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GST %@ છે — દાગીના પર GST 3% હોય છે."
+          }
+        }
+      }
+    },
+    "GST works out to %@. Jewellery GST is usually 3%.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GST %@ बनता है। गहनों पर GST आमतौर पर 3% होता है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GST %@ થાય છે. દાગીના પર GST સામાન્ય રીતે 3% હોય છે."
+          }
+        }
+      }
+    },
+    "Go back to the live rate": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लाइव भाव पर लौटें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "લાઇવ ભાવ પર પાછા જાઓ"
+          }
+        }
+      }
+    },
+    "Gold only. Stones and making charges are not counted.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिर्फ़ सोना। नग और मेकिंग चार्ज नहीं गिने गए।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ફક્ત સોનું. નંગ અને મેકિંગ ચાર્જ ગણ્યા નથી."
+          }
+        }
+      }
+    },
+    "Gold rate": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सोने का भाव"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સોનાનો ભાવ"
+          }
+        }
+      }
+    },
+    "Gold rate on bill (per gram)": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल पर सोने का भाव (प्रति ग्राम)"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલ પર સોનાનો ભાવ (પ્રતિ ગ્રામ)"
+          }
+        }
+      }
+    },
+    "Gold rate used: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लगाया गया सोने का भाव: %@"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "વાપરેલો સોનાનો ભાવ: %@"
+          }
+        }
+      }
+    },
+    "Gold value": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सोने की क़ीमत"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સોનાની કિંમત"
+          }
+        }
+      }
+    },
+    "Gold value today": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज सोने की क़ीमत"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આજે સોનાની કિંમત"
+          }
+        }
+      }
+    },
+    "Gold value, charges and GST add up to the bill total.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सोने की क़ीमत, चार्ज और GST मिलाकर बिल का टोटल बनता है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સોનાની કિંમત, ચાર્જ અને GST મળીને બિલનો ટોટલ થાય છે."
+          }
+        }
+      }
+    },
+    "Gold weight": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सोने का वज़न"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સોનાનું વજન"
+          }
+        }
+      }
+    },
+    "Grandmother": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दादी / नानी"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "દાદી / નાની"
+          }
+        }
+      }
+    },
+    "Gross %@ minus stones %@ should be %@, but the bill says %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कुल %1$@ में से नग %2$@ घटाकर %3$@ होना चाहिए, लेकिन बिल में %4$@ है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કુલ %1$@ માંથી નંગ %2$@ બાદ કરતાં %3$@ થવું જોઈએ, પણ બિલમાં %4$@ છે."
+          }
+        }
+      }
+    },
+    "Gross weight": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कुल वज़न"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કુલ વજન"
+          }
+        }
+      }
+    },
+    "Group by": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "किस हिसाब से"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કોના આધારે"
+          }
+        }
+      }
+    },
+    "HUID": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HUID"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HUID"
+          }
+        }
+      }
+    },
+    "HUID %@ is on the bill. You can verify it in the BIS CARE app.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल पर HUID %@ है। आप इसे BIS CARE ऐप में जाँच सकते हैं।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલ પર HUID %@ છે. તમે તેને BIS CARE ઍપમાં તપાસી શકો છો."
+          }
+        }
+      }
+    },
+    "HUID (6 letters/numbers)": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HUID (6 अक्षर/अंक)"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HUID (6 અક્ષર/અંક)"
+          }
+        }
+      }
+    },
+    "HUID hallmark code": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HUID हॉलमार्क कोड"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HUID હૉલમાર્ક કોડ"
+          }
+        }
+      }
+    },
+    "Hide values": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क़ीमतें छिपाएँ"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કિંમતો છુપાવો"
+          }
+        }
+      }
+    },
+    "Hide values with one tap when others are around": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दूसरे पास हों तो एक टैप में क़ीमतें छिपाएँ"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બીજા લોકો પાસે હોય ત્યારે એક ટૅપમાં કિંમતો છુપાવો"
+          }
+        }
+      }
+    },
+    "How it works": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह कैसे काम करता है"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આ કેવી રીતે કામ કરે છે"
+          }
+        }
+      }
+    },
+    "How would you like to add it?": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आप इसे कैसे जोड़ना चाहेंगे?"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમે તેને કેવી રીતે ઉમેરવા માંગો છો?"
+          }
+        }
+      }
+    },
+    "Husband": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पति"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "પતિ"
+          }
+        }
+      }
+    },
+    "I have the bill": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मेरे पास बिल है"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "મારી પાસે બિલ છે"
+          }
+        }
+      }
+    },
+    "I know the purchase date": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मुझे ख़रीद की तारीख़ पता है"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "મને ખરીદીની તારીખ ખબર છે"
+          }
+        }
+      }
+    },
+    "If you sell": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अगर बेचें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "જો વેચો તો"
+          }
+        }
+      }
+    },
+    "Insurance report": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बीमा रिपोर्ट"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "વીમા રિપોર્ટ"
+          }
+        }
+      }
+    },
+    "Insurance valuation report": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बीमा मूल्यांकन रिपोर्ट"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "વીમા મૂલ્યાંકન રિપોર્ટ"
+          }
+        }
+      }
+    },
+    "Its photos and bill will be deleted from this phone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसकी फ़ोटो और बिल इस फ़ोन से हट जाएँगे।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તેના ફોટા અને બિલ આ ફોનમાંથી દૂર થશે."
+          }
+        }
+      }
+    },
+    "Jeweller": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ज्वेलर"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ઝવેરી"
+          }
+        }
+      }
+    },
+    "Jeweller's deduction": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ज्वेलर की कटौती"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ઝવેરીની કપાત"
+          }
+        }
+      }
+    },
+    "Jewellery proof": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गहनों का सबूत"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "દાગીનાનો પુરાવો"
+          }
+        }
+      }
+    },
+    "Jewellery valuation for insurance": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बीमा के लिए गहनों का मूल्यांकन"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "વીમા માટે દાગીનાનું મૂલ્યાંકન"
+          }
+        }
+      }
+    },
+    "Keep a safe copy": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुरक्षित कॉपी रखें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સુરક્ષિત નકલ રાખો"
+          }
+        }
+      }
+    },
+    "Know its value": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क़ीमत जानें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કિંમત જાણો"
+          }
+        }
+      }
+    },
+    "Language": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "भाषा"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ભાષા"
+          }
+        }
+      }
+    },
+    "Last check: %lld things to ask": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पिछली जाँच: %lld सवाल पूछने हैं"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "છેલ્લી તપાસ: %lld પ્રશ્નો પૂછવાના છે"
+          }
+        }
+      }
+    },
+    "Last check: looks fair": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पिछली जाँच: ठीक लगता है"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "છેલ્લી તપાસ: યોગ્ય લાગે છે"
+          }
+        }
+      }
+    },
+    "Likely resale": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बेचने पर लगभग"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "વેચો તો આશરે"
+          }
+        }
+      }
+    },
+    "Live rate · updated %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लाइव भाव · %@ अपडेट हुआ"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "લાઇવ ભાવ · %@ અપડેટ થયો"
+          }
+        }
+      }
+    },
+    "Live rates are not set up in this build. Enter your jeweller's rate instead.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस वर्शन में लाइव भाव चालू नहीं है। अपने ज्वेलर का भाव डालें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આ વર્ઝનમાં લાઇવ ભાવ ચાલુ નથી. તમારા ઝવેરીનો ભાવ નાખો."
+          }
+        }
+      }
+    },
+    "Lock the app with Face ID": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऐप को Face ID से लॉक करें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ઍપને Face ID થી લૉક કરો"
+          }
+        }
+      }
+    },
+    "Lock with Face ID": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face ID से लॉक"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face ID થી લૉક"
+          }
+        }
+      }
+    },
+    "Lock with Face ID or your phone passcode": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face ID या फ़ोन पासकोड से लॉक करें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face ID અથવા ફોન પાસકોડથી લૉક કરો"
+          }
+        }
+      }
+    },
+    "Locker": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लॉकर"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "લૉકર"
+          }
+        }
+      }
+    },
+    "Locker Plus": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लॉकर प्लस"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "લૉકર પ્લસ"
+          }
+        }
+      }
+    },
+    "Look for 916 (22K), 750 (18K) or 585 (14K) stamped on the piece or written on the bill.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गहने पर या बिल पर 916 (22K), 750 (18K) या 585 (14K) देखें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "દાગીના પર અથવા બિલમાં 916 (22K), 750 (18K) અથવા 585 (14K) જુઓ."
+          }
+        }
+      }
+    },
+    "Looks fair": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ठीक लगता है"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "યોગ્ય લાગે છે"
+          }
+        }
+      }
+    },
+    "Make a backup": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बैकअप बनाएँ"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બેકઅપ બનાવો"
+          }
+        }
+      }
+    },
+    "Make a password-protected backup file anytime": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कभी भी पासवर्ड वाली बैकअप फ़ाइल बनाएँ"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ગમે ત્યારે પાસવર્ડવાળી બેકઅપ ફાઇલ બનાવો"
+          }
+        }
+      }
+    },
+    "Making %": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मेकिंग %"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "મેકિંગ %"
+          }
+        }
+      }
+    },
+    "Making + wastage is %@ of the gold value. Usual for this piece is up to %@. Fine work can cost more.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मेकिंग + घटत सोने की क़ीमत का %1$@ है। ऐसे गहने पर आमतौर पर %2$@ तक होता है। बारीक काम महँगा हो सकता है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "મેકિંગ + ઘટ સોનાની કિંમતના %1$@ છે. આવા દાગીના પર સામાન્ય રીતે %2$@ સુધી હોય. બારીક કામ મોંઘું હોઈ શકે."
+          }
+        }
+      }
+    },
+    "Making + wastage is %@ of the gold value. Usual for this piece: %@–%@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मेकिंग + घटत सोने की क़ीमत का %1$@ है। ऐसे गहने पर आमतौर पर: %2$@–%3$@।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "મેકિંગ + ઘટ સોનાની કિંમતના %1$@ છે. આવા દાગીના પર સામાન્ય રીતે: %2$@–%3$@."
+          }
+        }
+      }
+    },
+    "Making charges": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मेकिंग चार्ज"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "મેકિંગ ચાર્જ"
+          }
+        }
+      }
+    },
+    "Mangalsutra": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मंगलसूत्र"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "મંગળસૂત્ર"
+          }
+        }
+      }
+    },
+    "Me": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मैं"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "હું"
+          }
+        }
+      }
+    },
+    "Mom": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "माँ"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "મમ્મી"
+          }
+        }
+      }
+    },
+    "Most jewellers deduct 5–10% when buying back old gold. Change this to match yours.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पुराना सोना वापस लेते समय ज़्यादातर ज्वेलर 5–10% काटते हैं। अपने ज्वेलर के हिसाब से बदलें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "જૂનું સોનું પાછું લેતી વખતે મોટા ભાગના ઝવેરી 5–10% કાપે છે. તમારા ઝવેરી મુજબ બદલો."
+          }
+        }
+      }
+    },
+    "Mother-in-law": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सास"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સાસુ"
+          }
+        }
+      }
+    },
+    "My jeweller's rate today": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज मेरे ज्वेलर का भाव"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આજે મારા ઝવેરીનો ભાવ"
+          }
+        }
+      }
+    },
+    "My locker": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मेरा लॉकर"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "મારું લૉકર"
+          }
+        }
+      }
+    },
+    "Name": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नाम"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "નામ"
+          }
+        }
+      }
+    },
+    "Necklace": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हार"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "હાર"
+          }
+        }
+      }
+    },
+    "Net gold weight (required)": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सोने का शुद्ध वज़न (ज़रूरी)"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સોનાનું ચોખ્ખું વજન (જરૂરી)"
+          }
+        }
+      }
+    },
+    "Net gold weight is %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सोने का शुद्ध वज़न %@ है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સોનાનું ચોખ્ખું વજન %@ છે."
+          }
+        }
+      }
+    },
+    "Net weight": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शुद्ध वज़न"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ચોખ્ખું વજન"
+          }
+        }
+      }
+    },
+    "Net weight (%@) is more than the gross weight (%@).": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शुद्ध वज़न (%1$@) कुल वज़न (%2$@) से ज़्यादा है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ચોખ્ખું વજન (%1$@) કુલ વજન (%2$@) કરતાં વધુ છે."
+          }
+        }
+      }
+    },
+    "Net worth": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कुल संपत्ति"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કુલ સંપત્તિ"
+          }
+        }
+      }
+    },
+    "New piece": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नया गहना"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "નવો દાગીનો"
+          }
+        }
+      }
+    },
+    "No HUID found. Since 2021 most hallmarked gold has a 6-character HUID. Older bills may not have one.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HUID नहीं मिला। 2021 से ज़्यादातर हॉलमार्क सोने पर 6 अक्षरों का HUID होता है। पुराने बिलों पर नहीं भी हो सकता।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HUID મળ્યો નહીં. 2021 થી મોટા ભાગના હૉલમાર્ક સોના પર 6 અક્ષરનો HUID હોય છે. જૂના બિલમાં ન પણ હોય."
+          }
+        }
+      }
+    },
+    "No account, no cloud, no tracking. Photos and bills are stored with iOS data protection.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "न अकाउंट, न क्लाउड, न ट्रैकिंग। फ़ोटो और बिल iOS डेटा सुरक्षा के साथ रखे जाते हैं।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ન એકાઉન્ટ, ન ક્લાઉડ, ન ટ્રેકિંગ. ફોટા અને બિલ iOS ડેટા સુરક્ષા સાથે સચવાય છે."
+          }
+        }
+      }
+    },
+    "No account. No cloud. Your photos, bills and values never leave this phone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई अकाउंट नहीं, कोई क्लाउड नहीं। आपकी फ़ोटो, बिल और क़ीमतें इसी फ़ोन में रहती हैं।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કોઈ એકાઉન્ટ નહીં, કોઈ ક્લાઉડ નહીં. તમારા ફોટા, બિલ અને કિંમતો આ ફોનમાં જ રહે છે."
+          }
+        }
+      }
+    },
+    "No bill": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल नहीं"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલ નથી"
+          }
+        }
+      }
+    },
+    "No bill photo saved.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल की फ़ोटो सेव नहीं है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલનો ફોટો સેવ નથી."
+          }
+        }
+      }
+    },
+    "No bill — inherited or gifted": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल नहीं — विरासत या तोहफ़ा"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલ નથી — વારસો અથવા ભેટ"
+          }
+        }
+      }
+    },
+    "No bill — inherited or gifted.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल नहीं — विरासत या तोहफ़ा।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલ નથી — વારસો અથવા ભેટ."
+          }
+        }
+      }
+    },
+    "No gold rate yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी सोने का भाव नहीं है"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "હજી સોનાનો ભાવ નથી"
+          }
+        }
+      }
+    },
+    "No live rate is available. Ask your jeweller for today's 22K rate and enter it — it stays for today.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लाइव भाव उपलब्ध नहीं है। अपने ज्वेलर से आज का 22K भाव पूछकर डालें — यह आज भर रहेगा।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "લાઇવ ભાવ ઉપલબ્ધ નથી. તમારા ઝવેરીને આજનો 22K ભાવ પૂછીને નાખો — તે આખો દિવસ રહેશે."
+          }
+        }
+      }
+    },
+    "No pieces yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी कोई गहना नहीं"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "હજી કોઈ દાગીનો નથી"
+          }
+        }
+      }
+    },
+    "Nose pin": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नथ"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "નથણી"
+          }
+        }
+      }
+    },
+    "Not assigned": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "किसी का नहीं चुना"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કોઈને સોંપ્યું નથી"
+          }
+        }
+      }
+    },
+    "Not enough details yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी पूरी जानकारी नहीं है"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "હજી પૂરતી વિગતો નથી"
+          }
+        }
+      }
+    },
+    "Notes": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नोट्स"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "નોંધ"
+          }
+        }
+      }
+    },
+    "Nothing here means something is wrong — just questions worth asking.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसका मतलब गड़बड़ नहीं है — बस पूछने लायक़ सवाल हैं।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આનો અર્થ ગડબડ નથી — ફક્ત પૂછવા જેવા પ્રશ્નો છે."
+          }
+        }
+      }
+    },
+    "Nothing to value yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी कुछ नहीं है"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "હજી કંઈ નથી"
+          }
+        }
+      }
+    },
+    "OK": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ठीक है"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બરાબર"
+          }
+        }
+      }
+    },
+    "Offline — showing your last saved rate. Values may be out of date.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इंटरनेट नहीं — आख़िरी सेव किया भाव दिखा रहे हैं। क़ीमतें पुरानी हो सकती हैं।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ઇન્ટરનેટ નથી — છેલ્લો સેવ કરેલો ભાવ બતાવીએ છીએ. કિંમતો જૂની હોઈ શકે."
+          }
+        }
+      }
+    },
+    "Only on this phone": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिर्फ़ इसी फ़ोन पर"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ફક્ત આ ફોનમાં"
+          }
+        }
+      }
+    },
+    "Open locker": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लॉकर खोलें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "લૉકર ખોલો"
+          }
+        }
+      }
+    },
+    "Open my locker": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मेरा लॉकर खोलें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "મારું લૉકર ખોલો"
+          }
+        }
+      }
+    },
+    "Open your jewellery locker": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपना गहनों का लॉकर खोलें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારું દાગીનાનું લૉકર ખોલો"
+          }
+        }
+      }
+    },
+    "Original bill": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "असली बिल"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "મૂળ બિલ"
+          }
+        }
+      }
+    },
+    "Other": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अन्य"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "અન્ય"
+          }
+        }
+      }
+    },
+    "Owner": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मालिक"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "માલિક"
+          }
+        }
+      }
+    },
+    "Owner: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मालिक: %@"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "માલિક: %@"
+          }
+        }
+      }
+    },
+    "Page %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पेज %lld"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "પાનું %lld"
+          }
+        }
+      }
+    },
+    "Paid": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चुकाया"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ચૂકવ્યા"
+          }
+        }
+      }
+    },
+    "Paid for %lld billed pieces": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल वाले %lld गहनों के लिए चुकाए"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલવાળા %lld દાગીના માટે ચૂકવ્યા"
+          }
+        }
+      }
+    },
+    "Password (at least 6 characters)": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पासवर्ड (कम से कम 6 अक्षर)"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "પાસવર્ડ (ઓછામાં ઓછા 6 અક્ષર)"
+          }
+        }
+      }
+    },
+    "Pendant": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पेंडेंट"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "પેન્ડન્ટ"
+          }
+        }
+      }
+    },
+    "Pieces already in your locker are kept. Only missing pieces are added.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लॉकर में मौजूद गहने वैसे ही रहेंगे। सिर्फ़ छूटे हुए गहने जुड़ेंगे।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "લૉકરમાં રહેલા દાગીના એમ જ રહેશે. ફક્ત ખૂટતા દાગીના ઉમેરાશે."
+          }
+        }
+      }
+    },
+    "Placing your jewellery on the tile…": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका गहना टाइल पर रख रहे हैं…"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારો દાગીનો ટાઇલ પર મૂકી રહ્યા છીએ…"
+          }
+        }
+      }
+    },
+    "Please check the details": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कृपया विवरण जाँच लें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કૃપા કરી વિગતો તપાસો"
+          }
+        }
+      }
+    },
+    "Please enter the gold weight in grams.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कृपया सोने का वज़न ग्राम में डालें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કૃપા કરી સોનાનું વજન ગ્રામમાં નાખો."
+          }
+        }
+      }
+    },
+    "Plus": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्लस"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "પ્લસ"
+          }
+        }
+      }
+    },
+    "Prepared on %@ · %lld pieces": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ को बनाया · %2$lld गहने"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ના રોજ બનાવ્યું · %2$lld દાગીના"
+          }
+        }
+      }
+    },
+    "Price alerts": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क़ीमत अलर्ट"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કિંમત અલર્ટ"
+          }
+        }
+      }
+    },
+    "Price alerts when your gold is worth more": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सोने की क़ीमत बढ़ने पर अलर्ट"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સોનાની કિંમત વધે ત્યારે અલર્ટ"
+          }
+        }
+      }
+    },
+    "Privacy": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गोपनीयता"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ગોપનીયતા"
+          }
+        }
+      }
+    },
+    "Proof PDF": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सबूत PDF"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "પુરાવો PDF"
+          }
+        }
+      }
+    },
+    "Proof of ownership": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मालिकाना सबूत"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "માલિકીનો પુરાવો"
+          }
+        }
+      }
+    },
+    "Purity": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शुद्धता"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "શુદ્ધતા"
+          }
+        }
+      }
+    },
+    "Rate per gram": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रति ग्राम भाव"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "પ્રતિ ગ્રામ ભાવ"
+          }
+        }
+      }
+    },
+    "Reading your bill…": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका बिल पढ़ रहे हैं…"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારું બિલ વાંચી રહ્યા છીએ…"
+          }
+        }
+      }
+    },
+    "Ready proof, in one tap": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक टैप में तैयार सबूत"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "એક ટૅપમાં તૈયાર પુરાવો"
+          }
+        }
+      }
+    },
+    "Refresh live rate": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लाइव भाव ताज़ा करें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "લાઇવ ભાવ તાજો કરો"
+          }
+        }
+      }
+    },
+    "Remove": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हटाएँ"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "દૂર કરો"
+          }
+        }
+      }
+    },
+    "Remove from locker": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लॉकर से हटाएँ"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "લૉકરમાંથી દૂર કરો"
+          }
+        }
+      }
+    },
+    "Remove this piece from your locker?": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह गहना लॉकर से हटाएँ?"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આ દાગીનો લૉકરમાંથી દૂર કરવો છે?"
+          }
+        }
+      }
+    },
+    "Removing a person keeps their jewellery — it just becomes \"not assigned\".": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "किसी को हटाने पर उनके गहने रहते हैं — बस \"किसी का नहीं\" हो जाते हैं।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કોઈને દૂર કરવાથી તેમના દાગીના રહે છે — ફક્ત \"કોઈને સોંપ્યા નથી\" થાય છે."
+          }
+        }
+      }
+    },
+    "Resale deduction": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिक्री पर कटौती"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "વેચાણ પર કપાત"
+          }
+        }
+      }
+    },
+    "Restore": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वापस लाएँ"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "પાછું લાવો"
+          }
+        }
+      }
+    },
+    "Restored %lld pieces.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld गहने वापस आए।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld દાગીના પાછા આવ્યા."
+          }
+        }
+      }
+    },
+    "Right now everything in the app is free.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी ऐप में सब कुछ मुफ़्त है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "હાલ ઍપમાં બધું મફત છે."
+          }
+        }
+      }
+    },
+    "Ring": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अंगूठी"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "વીંટી"
+          }
+        }
+      }
+    },
+    "Room for every piece": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हर गहने के लिए जगह"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "દરેક દાગીના માટે જગ્યા"
+          }
+        }
+      }
+    },
+    "Safely locked": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुरक्षित रखा"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સુરક્ષિત રાખ્યું"
+          }
+        }
+      }
+    },
+    "Save changes": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बदलाव सेव करें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ફેરફાર સેવ કરો"
+          }
+        }
+      }
+    },
+    "Save or send the backup file": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बैकअप फ़ाइल सेव करें या भेजें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બેકઅપ ફાઇલ સેવ કરો અથવા મોકલો"
+          }
+        }
+      }
+    },
+    "Save to locker": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लॉकर में रखें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "લૉકરમાં મૂકો"
+          }
+        }
+      }
+    },
+    "Saved rate · updated %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सेव किया भाव · %@ अपडेट हुआ"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સેવ કરેલો ભાવ · %@ અપડેટ થયો"
+          }
+        }
+      }
+    },
+    "Scan bill": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल स्कैन करें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલ સ્કૅન કરો"
+          }
+        }
+      }
+    },
+    "Scan the bill": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल स्कैन करें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલ સ્કૅન કરો"
+          }
+        }
+      }
+    },
+    "Select all": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सभी चुनें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બધું પસંદ કરો"
+          }
+        }
+      }
+    },
+    "Sell": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बेचें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "વેચો"
+          }
+        }
+      }
+    },
+    "Sell or exchange": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बेचें या बदलें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "વેચો અથવા બદલો"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सेटिंग्स"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સેટિંગ્સ"
+          }
+        }
+      }
+    },
+    "Share": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शेयर करें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "શેર કરો"
+          }
+        }
+      }
+    },
+    "Show values": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क़ीमतें दिखाएँ"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કિંમતો બતાવો"
+          }
+        }
+      }
+    },
+    "Sister": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बहन"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બહેન"
+          }
+        }
+      }
+    },
+    "Snap a jewellery bill, or add a piece you inherited. It takes under a minute.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गहने के बिल की फ़ोटो लें, या विरासत में मिला गहना जोड़ें। एक मिनट से कम लगता है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "દાગીનાના બિલનો ફોટો લો, અથવા વારસામાં મળેલો દાગીનો ઉમેરો. એક મિનિટથી ઓછો સમય લાગે છે."
+          }
+        }
+      }
+    },
+    "Snap your bill": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल की फ़ोटो लें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલનો ફોટો લો"
+          }
+        }
+      }
+    },
+    "Son": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बेटा"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "દીકરો"
+          }
+        }
+      }
+    },
+    "Stone charges": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नग का चार्ज"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "નંગનો ચાર્જ"
+          }
+        }
+      }
+    },
+    "Stone weight": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नग का वज़न"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "નંગનું વજન"
+          }
+        }
+      }
+    },
+    "Stones": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नग"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "નંગ"
+          }
+        }
+      }
+    },
+    "Stones / diamonds (description only)": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नग / हीरे (सिर्फ़ विवरण)"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "નંગ / હીરા (ફક્ત વિગત)"
+          }
+        }
+      }
+    },
+    "Stones: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नग: %@"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "નંગ: %@"
+          }
+        }
+      }
+    },
+    "Store, check and value all your family's jewellery — in one private, beautiful vault.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "परिवार के सारे गहने एक सुरक्षित, सुंदर तिजोरी में — सँभालें, बिल जाँचें और क़ीमत जानें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "પરિવારના બધા દાગીના એક સુરક્ષિત, સુંદર તિજોરીમાં — સાચવો, બિલ તપાસો અને કિંમત જાણો."
+          }
+        }
+      }
+    },
+    "Take a photo": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोटो लें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ફોટો લો"
+          }
+        }
+      }
+    },
+    "Tap a name to change it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नाम बदलने के लिए उस पर टैप करें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "નામ બદલવા તેના પર ટૅપ કરો."
+          }
+        }
+      }
+    },
+    "Tap everyone whose jewellery you look after. You can change names later.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जिन-जिन के गहने आप सँभालते हैं, उन्हें चुनें। नाम बाद में बदल सकते हैं।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "જેમના દાગીના તમે સાચવો છો તે બધાને પસંદ કરો. નામ પછીથી બદલી શકો છો."
+          }
+        }
+      }
+    },
+    "Tell us about it": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसके बारे में बताएँ"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તેના વિશે જણાવો"
+          }
+        }
+      }
+    },
+    "The bill": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલ"
+          }
+        }
+      }
+    },
+    "The maths": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हिसाब"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "હિસાબ"
+          }
+        }
+      }
+    },
+    "The numbers on this bill add up and match what we'd expect.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस बिल का हिसाब सही बैठता है और उम्मीद के मुताबिक़ है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આ બિલનો હિસાબ બરાબર છે અને અપેક્ષા મુજબ છે."
+          }
+        }
+      }
+    },
+    "The parts add up to %@, but the total says %@. There may be a discount or another charge.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सब जोड़कर %1$@ बनता है, लेकिन टोटल %2$@ है। शायद कोई छूट या दूसरा चार्ज है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બધું ઉમેરતાં %1$@ થાય, પણ ટોટલ %2$@ છે. કદાચ કોઈ ડિસ્કાઉન્ટ કે બીજો ચાર્જ છે."
+          }
+        }
+      }
+    },
+    "Their gold value today": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज उनके सोने की क़ीमत"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આજે તેના સોનાની કિંમત"
+          }
+        }
+      }
+    },
+    "These are friendly checks, not accusations. Bills differ between shops — when in doubt, ask your jeweller to explain.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ये दोस्ताना जाँच हैं, आरोप नहीं। हर दुकान का बिल अलग होता है — शक हो तो ज्वेलर से समझाने को कहें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આ મૈત્રીભરી તપાસ છે, આરોપ નહીં. દરેક દુકાનનું બિલ અલગ હોય — શંકા હોય તો ઝવેરીને સમજાવવા કહો."
+          }
+        }
+      }
+    },
+    "This bill is from %@, so we can't compare its rate with today's.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह बिल %@ का है, इसलिए इसके भाव की तुलना आज से नहीं कर सकते।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આ બિલ %@ નું છે, એટલે તેના ભાવની સરખામણી આજ સાથે ન થઈ શકે."
+          }
+        }
+      }
+    },
+    "This happens on your phone. Nothing is uploaded.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह आपके फ़ोन पर ही होता है। कुछ भी अपलोड नहीं होता।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આ તમારા ફોનમાં જ થાય છે. કંઈ અપલોડ થતું નથી."
+          }
+        }
+      }
+    },
+    "This is coming soon. Until then, use the password-protected backup file in Settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह जल्द आ रहा है। तब तक सेटिंग्स में पासवर्ड वाली बैकअप फ़ाइल इस्तेमाल करें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આ જલ્દી આવી રહ્યું છે. ત્યાં સુધી સેટિંગ્સમાં પાસવર્ડવાળી બેકઅપ ફાઇલ વાપરો."
+          }
+        }
+      }
+    },
+    "This is part of Locker Plus.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह लॉकर प्लस का हिस्सा है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આ લૉકર પ્લસનો ભાગ છે."
+          }
+        }
+      }
+    },
+    "This isn't a backup file from this app.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह इस ऐप की बैकअप फ़ाइल नहीं है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આ આ ઍપની બેકઅપ ફાઇલ નથી."
+          }
+        }
+      }
+    },
+    "Tip: some jewellers quote per 10 grams. Divide that number by 10.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टिप: कुछ ज्वेलर 10 ग्राम का भाव बताते हैं। उसे 10 से भाग दें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ટિપ: કેટલાક ઝવેરી 10 ગ્રામનો ભાવ કહે છે. તેને 10 થી ભાગો."
+          }
+        }
+      }
+    },
+    "Total gold value": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सोने की कुल क़ीमत"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સોનાની કુલ કિંમત"
+          }
+        }
+      }
+    },
+    "Total paid (bill total)": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कुल चुकाए (बिल का टोटल)"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કુલ ચૂકવ્યા (બિલનો ટોટલ)"
+          }
+        }
+      }
+    },
+    "Type": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रकार"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "પ્રકાર"
+          }
+        }
+      }
+    },
+    "Type it again": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फिर से लिखें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ફરી લખો"
+          }
+        }
+      }
+    },
+    "Unlimited pieces": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "असीमित गहने"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "અમર્યાદિત દાગીના"
+          }
+        }
+      }
+    },
+    "Unlimited proof PDFs": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "असीमित सबूत PDF"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "અમર્યાદિત પુરાવા PDF"
+          }
+        }
+      }
+    },
+    "Unlimited proof PDFs and insurance reports": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "असीमित सबूत PDF और बीमा रिपोर्ट"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "અમર્યાદિત પુરાવા PDF અને વીમા રિપોર્ટ"
+          }
+        }
+      }
+    },
+    "Update details": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विवरण बदलें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "વિગતો બદલો"
+          }
+        }
+      }
+    },
+    "Use this rate today": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज यही भाव लें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આજે આ ભાવ વાપરો"
+          }
+        }
+      }
+    },
+    "Valuation report": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मूल्यांकन रिपोर्ट"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "મૂલ્યાંકન રિપોર્ટ"
+          }
+        }
+      }
+    },
+    "Value": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क़ीमत"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કિંમત"
+          }
+        }
+      }
+    },
+    "Value hidden": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क़ीमत छिपी है"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કિંમત છુપાવેલી છે"
+          }
+        }
+      }
+    },
+    "Value is for gold only. Diamonds and stones are stored for your records but not valued.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क़ीमत सिर्फ़ सोने की है। हीरे और नग रिकॉर्ड के लिए सेव होते हैं, उनकी क़ीमत नहीं लगाई जाती।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કિંમત ફક્ત સોનાની છે. હીરા અને નંગ રેકોર્ડ માટે સચવાય છે, તેની કિંમત ગણાતી નથી."
+          }
+        }
+      }
+    },
+    "Value over time": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "समय के साथ क़ीमत"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સમય સાથે કિંમત"
+          }
+        }
+      }
+    },
+    "Values are estimates for gold only. Diamonds and stones are not valued. This app does not buy, sell or lend.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क़ीमतें सिर्फ़ सोने का अनुमान हैं। हीरे और नग की क़ीमत नहीं लगती। यह ऐप न ख़रीदता है, न बेचता है, न लोन देता है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કિંમતો ફક્ત સોનાનો અંદાજ છે. હીરા અને નંગની કિંમત ગણાતી નથી. આ ઍપ ખરીદતી, વેચતી કે લોન આપતી નથી."
+          }
+        }
+      }
+    },
+    "Values are gold only (net weight × purity × today's 24K rate). Diamonds, stones and making charges are not included.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क़ीमत सिर्फ़ सोने की है (शुद्ध वज़न × शुद्धता × आज का 24K भाव)। हीरे, नग और मेकिंग चार्ज शामिल नहीं।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કિંમત ફક્ત સોનાની છે (ચોખ્ખું વજન × શુદ્ધતા × આજનો 24K ભાવ). હીરા, નંગ અને મેકિંગ ચાર્જ સામેલ નથી."
+          }
+        }
+      }
+    },
+    "View": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "देखें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "જુઓ"
+          }
+        }
+      }
+    },
+    "Wastage": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "घटत (वेस्टेज)"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ઘટ (વેસ્ટેજ)"
+          }
+        }
+      }
+    },
+    "Wastage %": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "घटत %"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ઘટ %"
+          }
+        }
+      }
+    },
+    "We check it": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हम उसे जाँचते हैं"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "અમે તે તપાસીએ છીએ"
+          }
+        }
+      }
+    },
+    "We couldn't find GST on this bill. A proper GST bill helps when you sell or claim insurance.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस बिल पर GST नहीं मिला। बेचते समय या बीमा क्लेम में पक्का GST बिल काम आता है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આ બિલમાં GST મળ્યો નહીં. વેચતી વખતે કે વીમા ક્લેમમાં પાકું GST બિલ કામ આવે છે."
+          }
+        }
+      }
+    },
+    "We couldn't read this bill clearly. Please fill in the weight and purity — the bill photo is saved.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह बिल साफ़ नहीं पढ़ पाए। कृपया वज़न और शुद्धता भरें — बिल की फ़ोटो सेव है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આ બિલ સ્પષ્ટ વાંચી શક્યા નહીં. કૃપા કરી વજન અને શુદ્ધતા ભરો — બિલનો ફોટો સેવ છે."
+          }
+        }
+      }
+    },
+    "We cut out the jewellery and place it on a studio tile. Your original photo is kept too.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हम गहने को काटकर स्टूडियो टाइल पर रखते हैं। आपकी असली फ़ोटो भी सेव रहती है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "અમે દાગીનો કાપીને સ્ટુડિયો ટાઇલ પર મૂકીએ છીએ. તમારો મૂળ ફોટો પણ સચવાય છે."
+          }
+        }
+      }
+    },
+    "We found %lld details on your bill. Anything marked “from bill” was read automatically — please correct it if needed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके बिल पर हमें %lld जानकारियाँ मिलीं। “बिल से” लिखी चीज़ें अपने-आप पढ़ी गई हैं — ज़रूरत हो तो सुधार लें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારા બિલમાં અમને %lld વિગતો મળી. “બિલમાંથી” લખેલું આપમેળે વાંચ્યું છે — જરૂર હોય તો સુધારો."
+          }
+        }
+      }
+    },
+    "We need today's gold rate": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज का सोने का भाव चाहिए"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આજનો સોનાનો ભાવ જોઈએ"
+          }
+        }
+      }
+    },
+    "We read it": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हम उसे पढ़ते हैं"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "અમે તે વાંચીએ છીએ"
+          }
+        }
+      }
+    },
+    "We read the weight, purity and price for you.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वज़न, शुद्धता और दाम हम पढ़ लेंगे।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "વજન, શુદ્ધતા અને કિંમત અમે વાંચી લઈશું."
+          }
+        }
+      }
+    },
+    "We save your total once a day. Come back tomorrow to see the line grow.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हम दिन में एक बार आपका टोटल सेव करते हैं। कल आकर लाइन बढ़ती देखें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "અમે દિવસમાં એક વાર તમારો ટોટલ સેવ કરીએ છીએ. કાલે આવીને લાઇન વધતી જુઓ."
+          }
+        }
+      }
+    },
+    "Weight × rate comes to %@, but the bill shows %@ for gold.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वज़न × भाव = %1$@, लेकिन बिल में सोने के लिए %2$@ लिखा है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "વજન × ભાવ = %1$@, પણ બિલમાં સોના માટે %2$@ લખ્યું છે."
+          }
+        }
+      }
+    },
+    "Welcome": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "स्वागत है"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સ્વાગત છે"
+          }
+        }
+      }
+    },
+    "What gold rate did you use today?": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज आपने सोने का कौन-सा भाव लगाया?"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આજે તમે સોનાનો કયો ભાવ લગાવ્યો?"
+          }
+        }
+      }
+    },
+    "What is it?": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह क्या है?"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આ શું છે?"
+          }
+        }
+      }
+    },
+    "What is the HUID number for this piece?": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस गहने का HUID नंबर क्या है?"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આ દાગીનાનો HUID નંબર શું છે?"
+          }
+        }
+      }
+    },
+    "What you paid includes making charges and GST, so new pieces often show less than you paid.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपने जो चुकाया उसमें मेकिंग चार्ज और GST शामिल है, इसलिए नए गहने अक्सर कम दिखते हैं।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમે ચૂકવ્યામાં મેકિંગ ચાર્જ અને GST સામેલ છે, એટલે નવા દાગીના ઘણી વાર ઓછા દેખાય છે."
+          }
+        }
+      }
+    },
+    "Who gave it, occasion, where it's kept…": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "किसने दिया, कौन-सा मौक़ा, कहाँ रखा है…"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કોણે આપ્યું, કયો પ્રસંગ, ક્યાં રાખ્યું છે…"
+          }
+        }
+      }
+    },
+    "Whose is it?": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "किसका है?"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કોનું છે?"
+          }
+        }
+      }
+    },
+    "Whose jewellery": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "किसके गहने"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કોના દાગીના"
+          }
+        }
+      }
+    },
+    "Whose jewellery is it?": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गहने किसके हैं?"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "દાગીના કોના છે?"
+          }
+        }
+      }
+    },
+    "Wife": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पत्नी"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "પત્ની"
+          }
+        }
+      }
+    },
+    "Wrong password, or the file is damaged.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पासवर्ड ग़लत है या फ़ाइल ख़राब है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "પાસવર્ડ ખોટો છે અથવા ફાઇલ બગડેલી છે."
+          }
+        }
+      }
+    },
+    "You paid": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपने चुकाए"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમે ચૂકવ્યા"
+          }
+        }
+      }
+    },
+    "Your family's gold today": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज परिवार का सोना"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આજે પરિવારનું સોનું"
+          }
+        }
+      }
+    },
+    "Your jeweller's rate · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके ज्वेलर का भाव · %@"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારા ઝવેરીનો ભાવ · %@"
+          }
+        }
+      }
+    },
+    "Your jewellery": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके गहने"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારા દાગીના"
+          }
+        }
+      }
+    },
+    "Your locker": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका लॉकर"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારું લૉકર"
+          }
+        }
+      }
+    },
+    "Your locker is closed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका लॉकर बंद है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારું લૉકર બંધ છે."
+          }
+        }
+      }
+    },
+    "Your locker is empty": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका लॉकर ख़ाली है"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારું લૉકર ખાલી છે"
+          }
+        }
+      }
+    },
+    "Your locker is saved into one file, locked with a password you choose. Keep the password safe — without it the file can't be opened.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका लॉकर एक फ़ाइल में सेव होता है, आपके चुने पासवर्ड से बंद। पासवर्ड सँभालकर रखें — उसके बिना फ़ाइल नहीं खुलेगी।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારું લૉકર એક ફાઇલમાં સેવ થાય છે, તમે પસંદ કરેલા પાસવર્ડથી બંધ. પાસવર્ડ સાચવો — તેના વગર ફાઇલ નહીં ખૂલે."
+          }
+        }
+      }
+    },
+    "after deduction": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कटौती के बाद"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કપાત પછી"
+          }
+        }
+      }
+    },
+    "bill saved": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल सेव है"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલ સેવ છે"
+          }
+        }
+      }
+    },
+    "e.g. 12 small diamonds, 1 ruby": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जैसे 12 छोटे हीरे, 1 माणिक"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "દા.ત. 12 નાના હીરા, 1 માણેક"
+          }
+        }
+      }
+    },
+    "from bill": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल से"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલમાંથી"
+          }
+        }
+      }
+    },
+    "iCloud backup": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud बैकअप"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud બેકઅપ"
+          }
+        }
+      }
+    },
+    "just now": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी-अभी"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "હમણાં જ"
+          }
+        }
+      }
+    },
+    "less than you paid": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चुकाए से कम"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ચૂકવ્યા કરતાં ઓછું"
+          }
+        }
+      }
+    },
+    "more than you paid": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चुकाए से ज़्यादा"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ચૂકવ્યા કરતાં વધુ"
+          }
+        }
+      }
+    },
+    "“%@” doesn't look like a 6-character HUID.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” 6 अक्षरों का HUID नहीं लगता।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” 6 અક્ષરનો HUID લાગતો નથી."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

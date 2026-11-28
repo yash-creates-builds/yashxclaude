@@ -1,0 +1,150 @@
+import UIKit
+import JewelCore
+import BillParser
+
+/// Editable copy of an item used by the add / edit form. Numbers are kept as text while typing.
+struct ItemDraft {
+    var name = ""
+    var type: JewelleryType = .necklace
+    var purity: Purity = .k22
+    var grossWeight = ""
+    var netWeight = ""
+    var stoneWeight = ""
+    var stoneDetails = ""
+    var owner: FamilyMember?
+
+    var hasBill = false
+    var hasPurchaseDate = false
+    var purchaseDate = Date.now
+    var purchasePrice = ""
+    var jeweller = ""
+    var billNumber = ""
+    var huid = ""
+    var ratePerGram = ""
+    var goldValue = ""
+    var makingCharges = ""
+    var makingPercent = ""
+    var wastageAmount = ""
+    var wastagePercent = ""
+    var stoneCharges = ""
+    var gstAmount = ""
+    var notes = ""
+
+    /// New images picked in this session (nil = keep what the item already has).
+    var newPhoto: UIImage?
+    var newCutout: UIImage?
+    var newBillImages: [UIImage] = []
+
+    /// Which fields came from the scan — shown with a small "read from bill" mark.
+    var scannedFields: Set<String> = []
+
+    init() {}
+
+    init(parsed: ParsedBill, billImages: [UIImage]) {
+        hasBill = true
+        newBillImages = billImages
+        if let t = parsed.itemType { type = t; scannedFields.insert("type") }
+        if let p = parsed.purity { purity = p; scannedFields.insert("purity") }
+        name = parsed.itemDescription.flatMap { $0.count >= 3 ? $0 : nil } ?? ""
+        let numbers: [(Double?, WritableKeyPath<ItemDraft, String>, String)] = [
+            (parsed.grossWeight, \.grossWeight, "gross"),
+            (parsed.netWeight, \.netWeight, "net"),
+            (parsed.stoneWeight, \.stoneWeight, "stone"),
+            (parsed.totalAmount, \.purchasePrice, "price"),
+            (parsed.ratePerGram, \.ratePerGram, "rate"),
+            (parsed.goldValue, \.goldValue, "goldValue"),
+            (parsed.makingCharges, \.makingCharges, "making"),
+            (parsed.makingPercent, \.makingPercent, "makingPercent"),
+            (parsed.wastageAmount, \.wastageAmount, "wastage"),
+            (parsed.wastagePercent, \.wastagePercent, "wastagePercent"),
+            (parsed.stoneCharges, \.stoneCharges, "stoneCharges"),
+            (parsed.gstAmount, \.gstAmount, "gst"),
+        ]
+        for (value, path, key) in numbers {
+            guard let value else { continue }
+            self[keyPath: path] = Self.text(value)
+            scannedFields.insert(key)
+        }
+        if let date = parsed.billDate { purchaseDate = date; hasPurchaseDate = true; scannedFields.insert("date") }
+        if let j = parsed.jewellerName { jeweller = j; scannedFields.insert("jeweller") }
+        if let b = parsed.billNumber { billNumber = b; scannedFields.insert("billNumber") }
+        if let h = parsed.huid { huid = h; scannedFields.insert("huid") }
+    }
+
+    init(item: JewelItem) {
+        name = item.name
+        type = item.type
+        purity = item.purity
+        grossWeight = Self.text(item.grossWeight)
+        netWeight = Self.text(item.netWeight)
+        stoneWeight = Self.text(item.stoneWeight)
+        stoneDetails = item.stoneDetails
+        owner = item.owner
+        hasBill = item.hasBill
+        hasPurchaseDate = item.purchaseDate != nil
+        purchaseDate = item.purchaseDate ?? .now
+        purchasePrice = Self.text(item.purchasePrice)
+        jeweller = item.jeweller
+        billNumber = item.billNumber
+        huid = item.huid
+        ratePerGram = Self.text(item.billRatePerGram)
+        goldValue = Self.text(item.goldValue)
+        makingCharges = Self.text(item.makingCharges)
+        makingPercent = Self.text(item.makingPercent)
+        wastageAmount = Self.text(item.wastageAmount)
+        wastagePercent = Self.text(item.wastagePercent)
+        stoneCharges = Self.text(item.stoneCharges)
+        gstAmount = Self.text(item.gstAmount)
+        notes = item.notes
+    }
+
+    // MARK: - Validation
+
+    var netWeightValue: Double? { NumberParsing.double(from: netWeight).flatMap { $0 > 0 ? $0 : nil } }
+    var canSave: Bool { netWeightValue != nil }
+
+    var displayName: String {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? type.localizedName : trimmed
+    }
+
+    // MARK: - Apply
+
+    func apply(to item: JewelItem) {
+        item.name = displayName
+        item.type = type
+        item.purity = purity
+        item.netWeight = netWeightValue ?? item.netWeight
+        item.grossWeight = Self.number(grossWeight)
+        item.stoneWeight = Self.number(stoneWeight)
+        item.stoneDetails = stoneDetails
+        item.owner = owner
+        item.hasBill = hasBill || !newBillImages.isEmpty || !item.billPages.isEmpty
+        item.purchaseDate = hasPurchaseDate ? purchaseDate : nil
+        item.purchasePrice = Self.number(purchasePrice)
+        item.jeweller = jeweller.trimmingCharacters(in: .whitespaces)
+        item.billNumber = billNumber.trimmingCharacters(in: .whitespaces)
+        item.huid = huid.trimmingCharacters(in: .whitespaces).uppercased()
+        item.billRatePerGram = Self.number(ratePerGram)
+        item.goldValue = Self.number(goldValue)
+        item.makingCharges = Self.number(makingCharges)
+        item.makingPercent = Self.number(makingPercent)
+        item.wastageAmount = Self.number(wastageAmount)
+        item.wastagePercent = Self.number(wastagePercent)
+        item.stoneCharges = Self.number(stoneCharges)
+        item.gstAmount = Self.number(gstAmount)
+        item.notes = notes
+        item.updatedAt = .now
+    }
+
+    static func number(_ text: String) -> Double? { NumberParsing.double(from: text) }
+
+    static func text(_ value: Double?) -> String {
+        guard let value else { return "" }
+        if value == value.rounded() { return String(Int64(value)) }
+        var s = String(format: "%.3f", value)
+        while s.hasSuffix("0") { s.removeLast() }
+        if s.hasSuffix(".") { s.removeLast() }
+        return s
+    }
+}

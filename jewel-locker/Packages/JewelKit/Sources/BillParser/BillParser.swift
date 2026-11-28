@@ -1,0 +1,395 @@
+import Foundation
+import JewelCore
+
+/// Turns recognised bill text (one string per printed row) into a `ParsedBill`.
+///
+/// Heuristic and forgiving by design: Indian jewellery bills have no standard layout,
+/// so we look for keywords ("Net Wt", "Making", "CGST", "HUID"…) and read the numbers on the same row.
+/// Anything we can't read is left empty for the user to fill in.
+public struct BillParser: Sendable {
+    public init() {}
+
+    public func parse(text: String) -> ParsedBill {
+        parse(lines: text.components(separatedBy: .newlines))
+    }
+
+    public func parse(lines rawLines: [String]) -> ParsedBill {
+        let lines = rawLines.map(Self.normalise).filter { !$0.isEmpty }
+        let lower = lines.map { $0.lowercased() }
+        var bill = ParsedBill()
+
+        let nameIndex = jewellerNameIndex(lines: lines, lower: lower)
+        if let nameIndex { bill.jewellerName = Self.tidyName(lines[nameIndex]) }
+        bill.billNumber = billNumber(lines: lines)
+        bill.billDate = billDate(lower: lower)
+        bill.huid = huid(lines: lines)
+        bill.purity = purity(lower: lower)
+
+        if let found = itemType(lines: lines, lower: lower, skip: nameIndex) {
+            bill.itemType = found.type
+            bill.itemDescription = found.description
+        }
+
+        readWeights(lower: lower, into: &bill)
+        bill.ratePerGram = rate(lower: lower)
+        bill.goldValue = largestAmount(lower: lower, patterns: Self.goldValuePatterns, excluding: [])
+
+        let making = charge(lower: lower, patterns: Self.makingPatterns, excluding: ["gst", "tax"])
+        bill.makingPercent = making.percent
+        if let perGram = making.perGram, let net = bill.netWeight {
+            bill.makingCharges = (perGram * net).rounded()
+        } else {
+            bill.makingCharges = making.amount
+        }
+
+        let wastage = charge(lower: lower, patterns: Self.wastagePatterns, excluding: ["gst", "tax"])
+        bill.wastagePercent = wastage.percent
+        bill.wastageAmount = wastage.amount
+
+        bill.stoneCharges = largestAmount(
+            lower: lower, patterns: Self.stoneChargePatterns,
+            excluding: ["wt", "weight", "less", "gst"], requireNoWeightUnit: true, minimum: 50
+        )
+
+        let gst = gst(lower: lower)
+        bill.gstAmount = gst.amount
+        bill.gstPercent = gst.percent
+
+        bill.totalAmount = total(lower: lower)
+        return bill
+    }
+
+    // MARK: - Patterns
+
+    static let grossPatterns = [#"gross\s*\.?\s*(wt|weight)?"#, #"\bg\.?\s?wt\b"#, #"\bgr\.?\s?wt\b"#, #"\bgwt\b"#]
+    static let netPatterns = [#"\bnet\s*\.?\s*(wt|weight)"#, #"\bn\.?\s?wt\b"#, #"\bnt\.?\s?wt\b"#, #"\bnwt\b"#]
+    static let stoneWeightPatterns = [#"\bstone\s*\.?\s*(wt|weight)"#, #"\bst\.?\s?wt\b"#, #"\bless\s*\.?\s*(wt|weight)\b"#, #"\bless\s*:?\s*stone"#]
+    static let ratePatterns = [#"\brate\b"#, #"per\s*(g|gm|gms|gram)\b"#, #"/\s*(g|gm|gms|gram)\b"#]
+    static let goldValuePatterns = [#"gold\s*(value|amount|amt)"#, #"metal\s*(value|amount|amt)"#, #"value\s*of\s*gold"#]
+    static let makingPatterns = [#"\bmaking"#, #"\bm\.\s?c\.?(?![a-z])"#, #"\bmc\b"#, #"\blabou?r\b"#, #"\bmkg\b"#]
+    static let wastagePatterns = [#"\bwastage"#, #"\bwestage"#, #"\bv\.\s?a\.?(?![a-z])"#, #"\bva\b"#, #"value\s*addition"#, #"\bwst\b"#]
+    static let stoneChargePatterns = [#"\bstones?\b"#, #"\bdiamonds?\b"#, #"\bkundan\b"#, #"\bbeads\b"#, #"\bpearls?\b"#]
+    static let totalPatternsStrong = [
+        #"grand\s*total"#, #"net\s*payable"#, #"amount\s*payable"#, #"total\s*payable"#, #"net\s*amount"#,
+        #"net\s*amt"#, #"invoice\s*(total|value|amount)"#, #"bill\s*amount"#, #"total\s*amount"#, #"final\s*amount"#,
+    ]
+    static let totalPatternsWeak = [#"\btotal\b"#]
+    static let totalExclusions = [
+        #"sub\s*-?\s*total"#, #"total\s*(wt|weight|gst|tax|qty|pcs|gms?)"#, #"taxable"#, #"in\s*words"#,
+    ]
+
+    // MARK: - Lines
+
+    static func normalise(_ line: String) -> String {
+        let collapsed = line.replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
+        return collapsed.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    static func tidyName(_ line: String) -> String {
+        let letters = line.filter(\.isLetter)
+        let isAllCaps = !letters.isEmpty && letters == letters.uppercased()
+        return isAllCaps ? line.capitalized : line
+    }
+
+    // MARK: - Jeweller / bill number / date / HUID
+
+    func jewellerNameIndex(lines: [String], lower: [String]) -> Int? {
+        let skip = #"tax\s*invoice|invoice|retail|\bbill\b|estimate|gstin|phone|mob|tel\b|e-?mail|www|cash\s*memo|original|duplicate|address|\broad\b|customer|^\W*$"#
+        let prefer = #"jewel|gold|ornament|\bsons\b|&\s*co|\bbros|diamond|zaveri|jhaveri|\bsoni\b|bullion"#
+        var firstCandidate: Int?
+        for index in lines.indices.prefix(6) {
+            let line = lower[index]
+            let letterCount = line.filter(\.isLetter).count
+            let digitCount = line.filter(\.isNumber).count
+            guard letterCount >= 4, digitCount <= 2, !Regex.matches(line, skip) else { continue }
+            if Regex.matches(line, prefer) { return index }
+            if firstCandidate == nil { firstCandidate = index }
+        }
+        return firstCandidate
+    }
+
+    func billNumber(lines: [String]) -> String? {
+        let pattern = #"(?:invoice|inv|bill|memo|receipt)\s*\.?\s*(?:no|number|num|#)\s*\.?\s*[:\-#]?\s*([A-Za-z0-9][A-Za-z0-9/\-]*)"#
+        for line in lines {
+            if let value = Regex.firstCapture(line, pattern, caseInsensitive: true),
+               value.contains(where: \.isNumber) {
+                return value
+            }
+        }
+        return nil
+    }
+
+    func billDate(lower: [String]) -> Date? {
+        let dateLines = lower.filter { Regex.matches($0, #"\bdate\b|\bdt\b|dated"#) }
+        for line in dateLines + lower {
+            if let date = Self.date(in: line) { return date }
+        }
+        return nil
+    }
+
+    static func date(in line: String) -> Date? {
+        let numeric = #"(?<![0-9])([0-3]?[0-9])[/\-.]([01]?[0-9])[/\-.]((?:19|20)?[0-9]{2})(?![0-9])"#
+        if let groups = Regex.captures(line, numeric), groups.count == 3,
+           let day = Int(groups[0]), let month = Int(groups[1]), let year = Int(groups[2]) {
+            if let date = makeDate(day: day, month: month, year: year) { return date }
+        }
+        let months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+        let textual = #"(?<![0-9])([0-3]?[0-9])(?:st|nd|rd|th)?[\s\-.]*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s\-.,']*((?:19|20)?[0-9]{2})(?![0-9])"#
+        if let groups = Regex.captures(line, textual), groups.count == 3,
+           let day = Int(groups[0]), let monthIndex = months.firstIndex(of: groups[1]), let year = Int(groups[2]) {
+            return makeDate(day: day, month: monthIndex + 1, year: year)
+        }
+        return nil
+    }
+
+    static func makeDate(day: Int, month: Int, year: Int) -> Date? {
+        guard (1...31).contains(day), (1...12).contains(month) else { return nil }
+        let fullYear = year < 100 ? 2000 + year : year
+        guard (1950...2100).contains(fullYear) else { return nil }
+        var components = DateComponents()
+        components.day = day
+        components.month = month
+        components.year = fullYear
+        components.hour = 12
+        let calendar = Calendar(identifier: .gregorian)
+        guard let date = calendar.date(from: components),
+              calendar.component(.day, from: date) == day else { return nil }
+        return date
+    }
+
+    func huid(lines: [String]) -> String? {
+        let pattern = #"HUID\s*(?:NO|NUMBER|CODE|ID)?\s*\.?\s*[:\-#]?\s*([A-Z0-9]{6})(?![A-Z0-9])"#
+        for line in lines {
+            if let code = Regex.firstCapture(line.uppercased(), pattern) { return code }
+        }
+        return nil
+    }
+
+    // MARK: - Purity / type
+
+    func purity(lower: [String]) -> Purity? {
+        let karat = #"(?<![0-9])(24|22|18|14)\s*(?:k|kt|kt\.|ct|carat|karat|krt|kar)\b"#
+        for line in lower {
+            if let value = Regex.firstCapture(line, karat), let k = Int(value), let purity = Purity(karat: k) {
+                return purity
+            }
+        }
+        let hallmark = #"(?<![0-9.,])(999|995|916|750|585)(?![0-9])"#
+        let context = #"purity|hallmark|\bbis\b|huid|\bkt\b|gold|fine"#
+        for line in lower {
+            guard let code = Regex.firstCapture(line, hallmark) else { continue }
+            if code == "916" || Regex.matches(line, context), let purity = Purity(hallmark: code) {
+                return purity
+            }
+        }
+        return nil
+    }
+
+    func itemType(lines: [String], lower: [String], skip: Int?) -> (type: JewelleryType, description: String)? {
+        let addressLike = #"\broad\b|\brd\b|nagar|street|\bmarg\b|\bopp\b|bazar|bazaar|market|chowk"#
+        for index in lower.indices where index != skip {
+            let line = lower[index]
+            guard !Regex.matches(line, addressLike) else { continue }
+            for type in JewelleryType.matchOrder {
+                for keyword in type.billKeywords {
+                    let escaped = NSRegularExpression.escapedPattern(for: keyword)
+                    if Regex.matches(line, "\\b" + escaped + "s?\\b") {
+                        return (type, Self.describe(lines[index]))
+                    }
+                }
+            }
+        }
+        return nil
+    }
+
+    static func describe(_ line: String) -> String {
+        let withoutNumbers = line.replacingOccurrences(of: #"[0-9][0-9,.]*\s*(%|g|gm|gms|k|kt)?\b"#, with: " ", options: .regularExpression)
+        let cleaned = withoutNumbers
+            .replacingOccurrences(of: #"[₹|:*@]"#, with: " ", options: .regularExpression)
+            .replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
+            .trimmingCharacters(in: .whitespaces.union(.punctuationCharacters))
+        return tidyName(String(cleaned.prefix(40)))
+    }
+
+    // MARK: - Weights
+
+    func readWeights(lower: [String], into bill: inout ParsedBill) {
+        bill.grossWeight = weight(lower: lower, patterns: Self.grossPatterns)
+        bill.netWeight = weight(lower: lower, patterns: Self.netPatterns)
+        bill.stoneWeight = weight(lower: lower, patterns: Self.stoneWeightPatterns)
+
+        if bill.grossWeight == nil || bill.netWeight == nil {
+            readWeightTable(lower: lower, into: &bill)
+        }
+
+        if bill.grossWeight == nil, bill.netWeight == nil {
+            let all = lower.flatMap(Self.weightsWithUnit).filter { $0 > 0 }
+            let distinct = Array(Set(all)).sorted()
+            if distinct.count == 1 {
+                bill.netWeight = distinct[0]
+            } else if distinct.count >= 2 {
+                bill.grossWeight = distinct.last
+                bill.netWeight = distinct.first
+            }
+        }
+        if bill.netWeight == nil, let gross = bill.grossWeight {
+            if let stone = bill.stoneWeight, stone < gross {
+                bill.netWeight = ((gross - stone) * 1000).rounded() / 1000
+            } else {
+                bill.netWeight = gross
+            }
+        }
+    }
+
+    /// Value on a keyword row: a number with a gram unit, else the first plausible decimal number.
+    func weight(lower: [String], patterns: [String]) -> Double? {
+        for line in lower where patterns.contains(where: { Regex.matches(line, $0) }) {
+            if line.contains("%") && !Self.hasWeightUnit(line) { continue }
+            if let withUnit = Self.weightsWithUnit(line).first { return withUnit }
+            let decimals = Self.numbers(in: line).filter { $0 > 0 && $0 < 5000 && $0 != $0.rounded() }
+            if let first = decimals.first { return first }
+        }
+        return nil
+    }
+
+    /// Handles a header row such as "Gross Wt  Stone Wt  Net Wt" with the values on the next row.
+    func readWeightTable(lower: [String], into bill: inout ParsedBill) {
+        for (index, line) in lower.enumerated() where index + 1 < lower.count {
+            guard Self.numbers(in: line).isEmpty else { continue }
+            var columns: [(position: Int, kind: Int)] = []
+            for (kind, patterns) in [Self.grossPatterns, Self.stoneWeightPatterns, Self.netPatterns].enumerated() {
+                for pattern in patterns {
+                    if let position = Regex.firstMatchPosition(line, pattern) {
+                        columns.append((position, kind))
+                        break
+                    }
+                }
+            }
+            guard columns.count >= 2 else { continue }
+            columns.sort { $0.position < $1.position }
+            let values = Self.numbers(in: lower[index + 1]).filter { $0 > 0 && $0 < 5000 && $0 != $0.rounded() }
+            guard values.count >= columns.count else { continue }
+            for (offset, column) in columns.enumerated() {
+                let value = values[offset]
+                switch column.kind {
+                case 0: if bill.grossWeight == nil { bill.grossWeight = value }
+                case 1: if bill.stoneWeight == nil { bill.stoneWeight = value }
+                default: if bill.netWeight == nil { bill.netWeight = value }
+                }
+            }
+            return
+        }
+    }
+
+    static func hasWeightUnit(_ line: String) -> Bool { !weightsWithUnit(line).isEmpty }
+
+    static func weightsWithUnit(_ line: String) -> [Double] {
+        let pattern = #"([0-9]+(?:\.[0-9]+)?)\s*(?:g|gm|gms|gram|grams|grm|grms|gr)\b"#
+        return Regex.allCaptures(line, pattern).compactMap { Double($0) }
+    }
+
+    // MARK: - Amounts
+
+    func rate(lower: [String]) -> Double? {
+        for line in lower where Self.ratePatterns.contains(where: { Regex.matches(line, $0) }) {
+            if Regex.matches(line, #"gst|tax|making|\bmc\b|wastage"#) { continue }
+            let perTen = Regex.matches(line, #"10\s*(g|gm|gms|gram|grams)\b|per\s*10\b"#)
+            let candidates = Self.numbers(in: line).filter { $0 >= 1000 && $0 <= 1_000_000 }
+            guard let value = candidates.first else { continue }
+            if perTen || value > 40_000 { return (value / 10).rounded() }
+            return value
+        }
+        return nil
+    }
+
+    func largestAmount(lower: [String], patterns: [String], excluding: [String],
+                       requireNoWeightUnit: Bool = false, minimum: Double = 1) -> Double? {
+        for line in lower where patterns.contains(where: { Regex.matches(line, $0) }) {
+            if excluding.contains(where: { line.contains($0) }) { continue }
+            if requireNoWeightUnit && Self.hasWeightUnit(line) { continue }
+            let percents = Set(Self.percents(in: line))
+            let amounts = Self.numbers(in: line).filter { !percents.contains($0) && $0 >= minimum }
+            if let max = amounts.max() { return max }
+        }
+        return nil
+    }
+
+    struct Charge { var amount: Double?; var percent: Double?; var perGram: Double? }
+
+    func charge(lower: [String], patterns: [String], excluding: [String]) -> Charge {
+        var result = Charge()
+        for line in lower where patterns.contains(where: { Regex.matches(line, $0) }) {
+            if excluding.contains(where: { line.contains($0) }) { continue }
+            let percents = Self.percents(in: line)
+            if result.percent == nil, let percent = percents.first, percent > 0, percent < 100 {
+                result.percent = percent
+            }
+            let isPerGram = Regex.matches(line, #"(/|per)\s*(g|gm|gms|gram)\b"#)
+            let amounts = Self.numbers(in: line).filter { !percents.contains($0) && $0 > 0 }
+            if isPerGram, result.perGram == nil, let first = amounts.first {
+                result.perGram = first
+                if let other = amounts.dropFirst().max(), other > first { result.amount = other }
+            } else if result.amount == nil, let max = amounts.max(), max >= 10 || percents.isEmpty {
+                result.amount = max
+            }
+            if result.amount != nil || result.percent != nil { break }
+        }
+        return result
+    }
+
+    func gst(lower: [String]) -> (amount: Double?, percent: Double?) {
+        let candidates = lower.filter { line in
+            Regex.matches(line, #"gst|tax"#) && !Regex.matches(line, #"gstin|gst\s*no|gst\s*number|gst\s*in\b|taxable|tax\s*invoice|pan\b"#)
+        }
+        func amountAndPercent(_ line: String) -> (Double?, Double?) {
+            let percents = Self.percents(in: line)
+            let amounts = Self.numbers(in: line).filter { !percents.contains($0) && $0 >= 1 }
+            return (amounts.max(), percents.first)
+        }
+        if let line = candidates.last(where: { Regex.matches($0, #"total\s*(gst|tax)|(gst|tax)\s*total|gst\s*amount|tax\s*amount"#) }) {
+            let (amount, percent) = amountAndPercent(line)
+            if amount != nil { return (amount, percent) }
+        }
+        var sum = 0.0
+        var percentSum = 0.0
+        var found = false
+        for line in candidates where Regex.matches(line, #"\b[cs]gst\b|\bigst\b|\butgst\b"#) {
+            let (amount, percent) = amountAndPercent(line)
+            if let amount { sum += amount; found = true }
+            if let percent { percentSum += percent }
+        }
+        if found { return (sum, percentSum > 0 ? percentSum : nil) }
+        if let line = candidates.first(where: { Regex.matches($0, #"\bgst\b"#) }) {
+            return amountAndPercent(line)
+        }
+        return (nil, nil)
+    }
+
+    func total(lower: [String]) -> Double? {
+        for patterns in [Self.totalPatternsStrong, Self.totalPatternsWeak] {
+            let matches = lower.filter { line in
+                patterns.contains(where: { Regex.matches(line, $0) })
+                    && !Self.totalExclusions.contains(where: { Regex.matches(line, $0) })
+            }
+            for line in matches.reversed() {
+                let percents = Set(Self.percents(in: line))
+                if let max = Self.numbers(in: line).filter({ !percents.contains($0) && $0 >= 1 }).max() {
+                    return max
+                }
+            }
+        }
+        return nil
+    }
+
+    // MARK: - Number helpers
+
+    /// Numbers on a line in reading order. Ignores digits glued to letters (GSTIN, HUID).
+    static func numbers(in line: String) -> [Double] {
+        let pattern = #"(?<![0-9A-Za-z])(?:[0-9]{1,3}(?:,[0-9]{2,3})+|[0-9]+)(?:\.[0-9]+)?"#
+        return Regex.allMatches(line, pattern).compactMap { NumberParsing.double(from: $0) }
+    }
+
+    static func percents(in line: String) -> [Double] {
+        Regex.allCaptures(line, #"([0-9]+(?:\.[0-9]+)?)\s*%"#).compactMap { Double($0) }
+    }
+}

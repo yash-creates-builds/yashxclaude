@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Gold rate API settings. Copy this file to Config.plist (same folder) and fill in your key.
+  Config.plist is git-ignored so the key never lands in the repo.
+  With no key, the app still works: users enter "My jeweller's rate today".
+
+  GoldRateFormat:
+    goldapi  → GET {GoldRateBaseURL}/XAU/INR, header x-access-token (e.g. https://www.goldapi.io/api)
+    simple   → GET {GoldRateBaseURL}, header x-api-key, JSON {"rate24k":..,"rate22k":..,"rate18k":..,"updatedAt":unix}
+-->
+<plist version="1.0">
+<dict>
+	<key>GoldRateBaseURL</key>
+	<string>https://www.goldapi.io/api</string>
+	<key>GoldRateAPIKey</key>
+	<string></string>
+	<key>GoldRateFormat</key>
+	<string>goldapi</string>
+	<key>GoldRateRefreshMinutes</key>
+	<real>60</real>
+</dict>
+</plist>
