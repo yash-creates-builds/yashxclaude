@@ -37,7 +37,7 @@ final class JewelItem {
     var notes: String
     /// Original photo, kept as-is.
     @Attribute(.externalStorage) var photoData: Data?
-    /// Vision cut-out (PNG with transparency) shown on the blush studio tile.
+    /// Vision cut-out (PNG with transparency) shown on the light-blue studio tile.
     @Attribute(.externalStorage) var cutoutData: Data?
 
     @Relationship(deleteRule: .cascade, inverse: \BillPage.item)
@@ -74,6 +74,6 @@ final class JewelItem {
 
     var sortedBillPages: [BillPage] { billPages.sorted { $0.order < $1.order } }
 
-    /// Stable 0…3 index so each item keeps the same blush tile colour.
+    /// Stable 0…3 index so each item keeps the same tile colour.
     var tileIndex: Int { Int(uuid.uuid.0) % 4 }
 }

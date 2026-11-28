@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// Square blush "studio" tile. Shows the cut-out jewellery centred with a soft drop shadow,
+/// Square light-blue "studio" tile. Shows the cut-out jewellery centred with a soft drop shadow,
 /// the original photo if no cut-out exists, or a line illustration when there is no photo.
 struct StudioTile: View {
     var cutout: UIImage?
