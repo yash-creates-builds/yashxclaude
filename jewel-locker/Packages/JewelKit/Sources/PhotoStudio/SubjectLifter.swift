@@ -4,7 +4,7 @@ import Vision
 import CoreImage
 import ImageIO
 
-/// Cuts the jewellery out of a photo (iOS 17 foreground instance mask), so it can sit on a blush studio tile.
+/// Cuts the jewellery out of a photo (iOS 17 foreground instance mask), so it can sit on a sky-blue studio tile.
 /// Runs on-device. The Simulator does not support this request — callers fall back to the original photo.
 public enum SubjectLifter {
     public enum LiftError: Error { case noSubjectFound, unsupported }
