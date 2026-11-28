@@ -147,10 +147,6 @@ struct ItemTile: View {
                     ValueText(amount: item.value(rate24k: rate24k))
                         .font(JLFont.serif(18, .medium, relativeTo: .subheadline))
                         .foregroundStyle(.sindoor)
-                    Text(verbatim: note)
-                        .font(.caption2)
-                        .foregroundStyle(.inkSoft)
-                        .lineLimit(1)
                 }
             }
             .buttonStyle(.plain)
@@ -164,18 +160,6 @@ struct ItemTile: View {
             }
         }
         .accessibilityElement(children: .contain)
-    }
-
-    private var note: String {
-        var parts: [String] = []
-        if let owner = item.owner { parts.append(owner.name) }
-        switch (item.hasBill, item.lastCheckAskCount) {
-        case (false, _): parts.append(String(localized: "No bill"))
-        case (true, nil): parts.append(String(localized: "Bill not checked"))
-        case (true, .some(0)): parts.append(String(localized: "Bill looks fair"))
-        case (true, .some(let n)): parts.append(String(localized: "\(n) to ask"))
-        }
-        return parts.joined(separator: " · ")
     }
 }
 
