@@ -276,7 +276,7 @@ struct GainLine: View {
             }
         }
         .font(.footnote)
-        .foregroundStyle(gain >= 0 ? Color.skyInk : Color.sindoor)
+        .foregroundStyle(gain >= 0 ? Color.ink : Color.sindoor)
     }
 }
 
