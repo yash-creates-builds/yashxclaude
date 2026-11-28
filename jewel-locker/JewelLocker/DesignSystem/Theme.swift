@@ -14,6 +14,10 @@ extension ShapeStyle where Self == Color {
     static var sindoor: Color { Color("Sindoor") }
     /// Hairline dividers and borders.
     static var goldHairline: Color { Color("GoldHairline") }
+    /// Pale sky blue (from the brand inspiration): calm, "all good" surfaces.
+    static var sky: Color { Color("Sky") }
+    /// Deeper blue for "all good" icons and text on paper (readable contrast).
+    static var skyInk: Color { Color("SkyInk") }
 }
 
 extension Color {

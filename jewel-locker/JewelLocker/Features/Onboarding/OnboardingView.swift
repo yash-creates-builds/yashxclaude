@@ -56,8 +56,12 @@ struct OnboardingView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .pageStyle()
 
-                MiniLabel(text: "How it works").pageStyle()
-                JourneyStrip()
+                VStack(alignment: .leading, spacing: 18) {
+                    MiniLabel(text: "How it works").pageStyle()
+                    JourneyStrip()
+                }
+                .padding(.vertical, 24)
+                .background(Color.sky)
             }
         }
     }

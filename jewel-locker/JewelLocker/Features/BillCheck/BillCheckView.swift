@@ -79,7 +79,7 @@ struct BillCheckView: View {
         case .looksFair:
             VerdictCard(illustration: .magnifier, title: Text("Looks fair"),
                         message: Text("The numbers on this bill add up and match what we'd expect."),
-                        accent: false)
+                        accent: false, calm: true)
         case .thingsToAsk(let count):
             VerdictCard(illustration: .magnifier,
                         title: count == 1 ? Text("1 thing to ask your jeweller") : Text("\(count) things to ask your jeweller"),
@@ -98,6 +98,10 @@ struct VerdictCard: View {
     let title: Text
     let message: Text
     var accent: Bool
+    /// Blue "all good" style.
+    var calm = false
+
+    private var fill: Color { accent ? .sindoor : (calm ? .sky : .paper) }
 
     var body: some View {
         HStack(alignment: .center, spacing: 16) {
@@ -110,14 +114,15 @@ struct VerdictCard: View {
                     .fixedSize(horizontal: false, vertical: true)
                 message
                     .font(.subheadline)
-                    .foregroundStyle(accent ? Color.white.opacity(0.9) : Color.inkSoft)
+                    .foregroundStyle(accent ? Color.white.opacity(0.9) : (calm ? Color.ink : Color.inkSoft))
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
         .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(RoundedRectangle(cornerRadius: Metrics.corner).fill(accent ? Color.sindoor : Color.paper))
-        .overlay(RoundedRectangle(cornerRadius: Metrics.corner).stroke(Color.goldHairline, lineWidth: accent ? 0 : Metrics.hairline))
+        .background(RoundedRectangle(cornerRadius: Metrics.corner).fill(fill))
+        .overlay(RoundedRectangle(cornerRadius: Metrics.corner)
+            .stroke(Color.goldHairline, lineWidth: accent || calm ? 0 : Metrics.hairline))
         .accessibilityElement(children: .combine)
     }
 }
@@ -129,7 +134,7 @@ struct CheckRow: View {
         HStack(alignment: .top, spacing: 14) {
             Image(systemName: symbol)
                 .font(.system(size: 20, weight: .light))
-                .foregroundStyle(result.status == .notChecked ? Color.inkSoft : Color.sindoor)
+                .foregroundStyle(iconColor)
                 .frame(width: 26)
                 .padding(.top, 2)
             VStack(alignment: .leading, spacing: 4) {
@@ -152,6 +157,15 @@ struct CheckRow: View {
         }
         .padding(.vertical, 14)
         .accessibilityElement(children: .combine)
+    }
+
+    /// Blue tick = all good, Sindoor = ask, grey = not checked.
+    private var iconColor: Color {
+        switch result.status {
+        case .fine: .skyInk
+        case .ask: .sindoor
+        case .notChecked: .inkSoft
+        }
     }
 
     private var symbol: String {
