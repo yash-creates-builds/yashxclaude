@@ -71,13 +71,8 @@ targets:
           UIColorName: Paper
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIAppFonts:
-          - CormorantGaramond-Light.ttf
-          - CormorantGaramond-Regular.ttf
-          - CormorantGaramond-Medium.ttf
-          - CormorantGaramond-SemiBold.ttf
-          - CormorantGaramond-Italic.ttf
-          - CormorantGaramond-LightItalic.ttf
-          - CormorantGaramond-MediumItalic.ttf
+          - Lora.ttf
+          - Lora-Italic.ttf
           - NotoSerifDevanagari.ttf
           - NotoSerifGujarati.ttf
         NSCameraUsageDescription: "To scan your jewellery bills and photograph your jewellery. Photos stay on this phone."

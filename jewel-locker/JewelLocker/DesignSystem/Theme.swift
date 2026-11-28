@@ -17,11 +17,10 @@ extension ShapeStyle where Self == Color {
 }
 
 extension Color {
-    /// Pale sky-blue studio backdrop for every jewellery tile (from the brand inspiration).
-    static let tileSky = Color("TileSky")
+    static let tiles: [Color] = [Color("TileBlush"), Color("TileSand"), Color("TileMist"), Color("TileRose")]
 
-    /// Kept as a function so tiles can get variants later; today every tile uses the same sky blue.
-    static func tile(_ index: Int) -> Color { tileSky }
+    /// Blush studio tile colour, rotating through the four tints.
+    static func tile(_ index: Int) -> Color { tiles[((index % tiles.count) + tiles.count) % tiles.count] }
 }
 
 enum Metrics {
