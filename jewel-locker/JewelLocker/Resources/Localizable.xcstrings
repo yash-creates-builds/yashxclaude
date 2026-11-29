@@ -4982,6 +4982,23 @@
         }
       }
     },
+    "Vault": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तिजोरी"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તિજોરી"
+          }
+        }
+      }
+    },
     "View": {
       "extractionState": "manual",
       "localizations": {
