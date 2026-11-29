@@ -14,7 +14,7 @@ public struct BillParser: Sendable {
     }
 
     public func parse(lines rawLines: [String]) -> ParsedBill {
-        var lines = rawLines.map(Self.normalise).filter { !$0.isEmpty }
+        var lines = rawLines.map(Self.normalise).map(Self.fixOCRDecimals).filter { !$0.isEmpty }
         var lower = lines.map { $0.lowercased() }
         var bill = ParsedBill()
 
@@ -90,6 +90,7 @@ public struct BillParser: Sendable {
     static let totalPatternsWeak = [#"\btotal\b"#]
     static let totalExclusions = [
         #"sub\s*-?\s*total"#, #"total\s*(wt|weight|gst|tax|qty|pcs|gms?)"#, #"taxable"#, #"in\s*words"#,
+        #"please\s*note|includes"#, // footnotes such as "1. Please note that, the net amount includes…"
     ]
 
     // MARK: - Lines
@@ -97,6 +98,22 @@ public struct BillParser: Sendable {
     static func normalise(_ line: String) -> String {
         let collapsed = line.replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
         return collapsed.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// Text recognition often prints a decimal point as a comma: "14388,97", "226,63", and weights "1,000" (= 1.000).
+    /// Indian thousands commas ("1,25,000", "15,562.00") are left alone.
+    static func fixOCRDecimals(_ line: String) -> String {
+        var text = line
+        let rules: [(String, String)] = [
+            (#"(?<![0-9,])([0-9]{4,}),([0-9]{2})(?![0-9])"#, "$1.$2"),                       // 14388,97 → 14388.97
+            (#"(?<![0-9,.])([0-9]{1,3}),([0-9]{2})(?![0-9,])"#, "$1.$2"),                    // 226,63 → 226.63
+            (#"(?<![0-9,.])([0-9]{1,2}),([0-9]{3})(?=\s+[0-9]{1,2}\.[0-9]{3}\b)"#, "$1.$2"),  // 1,000 0.000 → 1.000
+            (#"(?<=[0-9]\.[0-9]{3}\s)([0-9]{1,2}),([0-9]{3})(?![0-9,])"#, "$1.$2"),         // 0.000 1,000 → 1.000
+        ]
+        for (pattern, template) in rules {
+            text = text.replacingOccurrences(of: pattern, with: template, options: .regularExpression)
+        }
+        return text
     }
 
     static func tidyName(_ line: String) -> String {
@@ -131,7 +148,7 @@ public struct BillParser: Sendable {
             }
         }
         // Codes like "DOC/I/MAB/998" printed next to "Tax Invoice" without a "No." label.
-        let code = #"(?<![A-Za-z0-9/])([A-Z]{2,}[A-Z0-9]*(?:[/\-][A-Z0-9]+){2,})"#
+        let code = #"(?<![A-Za-z0-9/])([A-Z]{2,}[A-Z0-9]*(?:[/\-]+[A-Z0-9]+){2,})"#
         for line in lines where Regex.matches(line, #"invoice|\bbill\b|\bdate\b"#, caseInsensitive: true) {
             if let value = Regex.firstCapture(line, code), value.contains(where: \.isNumber), !value.contains("GSTIN") {
                 return value
@@ -264,6 +281,7 @@ public struct BillParser: Sendable {
         let withoutNumbers = line.replacingOccurrences(of: #"[0-9][0-9,.]*\s*(%|g|gm|gms|k|kt)?\b"#, with: " ", options: .regularExpression)
         let cleaned = withoutNumbers
             .replacingOccurrences(of: #"[₹|:*@]"#, with: " ", options: .regularExpression)
+            .replacingOccurrences(of: #"(?<!\S)[A-Za-z]{1,2}(?!\S)"#, with: " ", options: .regularExpression) // stray "IN", "N"
             .replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
             .trimmingCharacters(in: .whitespaces.union(.punctuationCharacters))
         return tidyName(String(cleaned.prefix(40)))
@@ -433,7 +451,7 @@ public struct BillParser: Sendable {
             }
             for line in matches.reversed() {
                 let percents = Set(Self.percents(in: line))
-                if let max = Self.numbers(in: line).filter({ !percents.contains($0) && $0 >= 1 }).max() {
+                if let max = Self.numbers(in: line).filter({ !percents.contains($0) && $0 >= 10 }).max() {
                     return max
                 }
             }
