@@ -5407,19 +5407,19 @@
         }
       }
     },
-    "Your family's gold today": {
+    "Your Networth": {
       "extractionState": "manual",
       "localizations": {
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आज परिवार का सोना"
+            "value": "आपकी कुल संपत्ति"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "આજે પરિવારનું સોનું"
+            "value": "તમારી કુલ સંપત્તિ"
           }
         }
       }

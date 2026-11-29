@@ -23,7 +23,7 @@ struct NetWorthView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    SectionHeader(label: "Net worth", title: "Your family's gold today")
+                    SectionHeader(label: "Net worth", title: "Your Networth")
                         .pageStyle()
                         .padding(.top, 8)
                         .padding(.bottom, 22)
