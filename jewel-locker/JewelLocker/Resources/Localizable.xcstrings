@@ -783,6 +783,23 @@
         }
       }
     },
+    "Bill rate %@/g is %@ above the shop's own rate printed on the bill (%@/g).": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल का भाव %1$@/ग्राम दुकान के बिल पर छपे भाव (%3$@/ग्राम) से %2$@ ज़्यादा है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલનો ભાવ %1$@/ગ્રામ દુકાને બિલ પર છાપેલા ભાવ (%3$@/ગ્રામ) કરતાં %2$@ વધુ છે."
+          }
+        }
+      }
+    },
     "Bill rate %@/g is %@ above today's market rate of %@/g.": {
       "extractionState": "manual",
       "localizations": {
@@ -813,6 +830,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "બિલનો ભાવ %1$@/ગ્રામ આજના બજાર ભાવ %2$@/ગ્રામની નજીક છે."
+          }
+        }
+      }
+    },
+    "Bill rate %@/g matches the shop's own rate printed on the bill (%@/g).": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल का भाव %1$@/ग्राम दुकान के बिल पर छपे भाव (%2$@/ग्राम) से मेल खाता है।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલનો ભાવ %1$@/ગ્રામ દુકાને બિલ પર છાપેલા ભાવ (%2$@/ગ્રામ) સાથે મેળ ખાય છે."
           }
         }
       }
@@ -1799,6 +1833,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "લાઇવ ભાવ પર પાછા જાઓ"
+          }
+        }
+      }
+    },
+    "Gold coins and bars usually don't have a HUID on the bill. Check the hallmark stamped on the coin's pack.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सोने के सिक्कों और बिस्कुट के बिल पर आमतौर पर HUID नहीं होता। सिक्के के पैक पर छपा हॉलमार्क देख लें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સોનાના સિક્કા અને બિસ્કિટના બિલ પર સામાન્ય રીતે HUID હોતો નથી. સિક્કાના પેક પર છાપેલો હૉલમાર્ક જોઈ લો."
           }
         }
       }

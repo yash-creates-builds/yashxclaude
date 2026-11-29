@@ -25,6 +25,8 @@ public struct ParsedBill: Equatable, Sendable {
     public var gstPercent: Double?
     public var totalAmount: Double?
     public var huid: String?
+    /// Rates the shop printed on the bill for that day ("Standard Rate of 24K/22K/…"), per gram.
+    public var billRates: [Purity: Double] = [:]
 
     public init() {}
 
@@ -35,6 +37,7 @@ public struct ParsedBill: Equatable, Sendable {
             ratePerGram, goldValue, makingCharges, makingPercent, wastageAmount, wastagePercent,
             stoneCharges, gstAmount, totalAmount, huid,
         ]
-        return values.compactMap { $0 }.count
+        let rateCount = billRates.isEmpty ? 0 : 1
+        return values.compactMap { $0 }.count + rateCount
     }
 }

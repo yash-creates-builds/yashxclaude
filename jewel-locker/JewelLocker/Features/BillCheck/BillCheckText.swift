@@ -44,6 +44,10 @@ enum BillCheckText {
             return String(localized: "This bill is from \(Formatters.day(date)), so we can't compare its rate with today's.")
         case .rateMissing:
             return String(localized: "Add the gold rate per gram from the bill (and today's rate) to compare.")
+        case .rateMatchesPublished(let bill, let published):
+            return String(localized: "Bill rate \(money(bill, false))/g matches the shop's own rate printed on the bill (\(money(published, false))/g).")
+        case .rateAbovePublished(let bill, let published, let percent):
+            return String(localized: "Bill rate \(money(bill, false))/g is \(PercentFormat.percent(percent)) above the shop's own rate printed on the bill (\(money(published, false))/g).")
 
         case .makingOK(let percent, let typical):
             return String(localized: "Making + wastage is \(PercentFormat.percent(percent)) of the gold value. Usual for this piece: \(PercentFormat.percent(typical.lowerBound, decimals: 0))–\(PercentFormat.percent(typical.upperBound, decimals: 0)).")
@@ -63,6 +67,8 @@ enum BillCheckText {
             return String(localized: "HUID \(code) is on the bill. You can verify it in the BIS CARE app.")
         case .huidLooksWrong(let code):
             return String(localized: "“\(code)” doesn't look like a 6-character HUID.")
+        case .huidNotNeededForCoin:
+            return String(localized: "Gold coins and bars usually don't have a HUID on the bill. Check the hallmark stamped on the coin's pack.")
         case .huidMissing:
             return String(localized: "No HUID found. Since 2021 most hallmarked gold has a 6-character HUID. Older bills may not have one.")
         }
@@ -75,7 +81,7 @@ enum BillCheckText {
             return String(localized: "Could you show me how the total was calculated?")
         case .netWeightMismatch, .netMoreThanGross:
             return String(localized: "Could you weigh it again and show me the net gold weight?")
-        case .rateHigh:
+        case .rateHigh, .rateAbovePublished:
             return String(localized: "What gold rate did you use today?")
         case .makingHigh:
             return String(localized: "Can you explain the making charges? Is there any discount?")

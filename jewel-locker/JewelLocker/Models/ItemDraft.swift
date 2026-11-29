@@ -29,6 +29,8 @@ struct ItemDraft {
     var stoneCharges = ""
     var gstAmount = ""
     var notes = ""
+    /// Rates printed on the scanned bill, per purity (kept so a purity change picks the right one).
+    var billRates: [Purity: Double] = [:]
 
     /// New images picked in this session (nil = keep what the item already has).
     var newPhoto: UIImage?
@@ -69,6 +71,7 @@ struct ItemDraft {
         if let j = parsed.jewellerName { jeweller = j; scannedFields.insert("jeweller") }
         if let b = parsed.billNumber { billNumber = b; scannedFields.insert("billNumber") }
         if let h = parsed.huid { huid = h; scannedFields.insert("huid") }
+        billRates = parsed.billRates
     }
 
     init(item: JewelItem) {
@@ -133,6 +136,7 @@ struct ItemDraft {
         item.wastagePercent = Self.number(wastagePercent)
         item.stoneCharges = Self.number(stoneCharges)
         item.gstAmount = Self.number(gstAmount)
+        if !billRates.isEmpty { item.billStandardRate = billRates[purity] }
         item.notes = notes
         item.updatedAt = .now
     }

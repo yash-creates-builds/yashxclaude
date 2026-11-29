@@ -20,12 +20,15 @@ public struct BillFacts: Sendable, Equatable {
     public var totalAmount: Double?
     public var huid: String?
     public var billDate: Date?
+    /// The shop's own published rate for this purity, printed on the same bill ("Standard Rate…").
+    public var publishedRate: Double?
 
     public init(itemType: JewelleryType? = nil, purity: Purity? = nil, grossWeight: Double? = nil,
                 stoneWeight: Double? = nil, netWeight: Double? = nil, billRatePerGram: Double? = nil,
                 goldValue: Double? = nil, makingCharges: Double? = nil, makingPercent: Double? = nil,
                 wastageAmount: Double? = nil, wastagePercent: Double? = nil, stoneCharges: Double? = nil,
-                gstAmount: Double? = nil, totalAmount: Double? = nil, huid: String? = nil, billDate: Date? = nil) {
+                gstAmount: Double? = nil, totalAmount: Double? = nil, huid: String? = nil, billDate: Date? = nil,
+                publishedRate: Double? = nil) {
         self.itemType = itemType
         self.purity = purity
         self.grossWeight = grossWeight
@@ -42,6 +45,7 @@ public struct BillFacts: Sendable, Equatable {
         self.totalAmount = totalAmount
         self.huid = huid
         self.billDate = billDate
+        self.publishedRate = publishedRate
     }
 }
 
@@ -84,6 +88,9 @@ public enum CheckDetail: Sendable, Equatable {
     case rateHigh(bill: Double, market: Double, percentAbove: Double)
     case rateFromOlderDate(bill: Double, billDate: Date)
     case rateMissing
+    /// Bill rate equals (or is close to) the rate the shop printed on the same bill.
+    case rateMatchesPublished(bill: Double, published: Double)
+    case rateAbovePublished(bill: Double, published: Double, percentAbove: Double)
 
     case makingOK(percent: Double, typical: ClosedRange<Double>)
     case makingHigh(percent: Double, typical: ClosedRange<Double>)
@@ -96,6 +103,8 @@ public enum CheckDetail: Sendable, Equatable {
     case huidOK(code: String)
     case huidLooksWrong(code: String)
     case huidMissing
+    /// Gold coins and bars usually don't carry a HUID on the bill.
+    case huidNotNeededForCoin
 }
 
 public struct CheckResult: Sendable, Equatable, Identifiable {
@@ -236,6 +245,16 @@ public struct BillChecker: Sendable {
     }
 
     func checkRate(_ f: BillFacts, market: MarketReference?) -> CheckResult {
+        // Best reference: the rate the shop itself printed on this bill (works for bills of any age).
+        if let published = f.publishedRate, published > 0 {
+            let billRate = f.billRatePerGram ?? published
+            let above = (billRate - published) / published * 100
+            if above > tolerances.rateAbovePercent {
+                return CheckResult(kind: .rate, status: .ask,
+                                   detail: .rateAbovePublished(bill: billRate, published: published, percentAbove: above))
+            }
+            return CheckResult(kind: .rate, status: .fine, detail: .rateMatchesPublished(bill: billRate, published: published))
+        }
         guard let billRate = f.billRatePerGram, billRate > 0, let purity = f.purity, let market else {
             return CheckResult(kind: .rate, status: .notChecked, detail: .rateMissing)
         }
@@ -299,6 +318,9 @@ public struct BillChecker: Sendable {
 
     func checkHUID(_ f: BillFacts) -> CheckResult {
         let code = (f.huid ?? "").trimmingCharacters(in: .whitespaces).uppercased()
+        if code.isEmpty, f.itemType == .coin {
+            return CheckResult(kind: .huid, status: .notChecked, detail: .huidNotNeededForCoin)
+        }
         guard !code.isEmpty else {
             return CheckResult(kind: .huid, status: .ask, detail: .huidMissing)
         }

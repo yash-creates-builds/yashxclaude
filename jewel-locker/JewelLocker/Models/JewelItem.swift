@@ -31,6 +31,8 @@ final class JewelItem {
     var wastagePercent: Double?
     var stoneCharges: Double?
     var gstAmount: Double?
+    /// The shop's own rate for this purity printed on the bill ("Standard Rate…"), per gram.
+    var billStandardRate: Double?
     /// Number of "ask your jeweller" points from the last bill check (nil = never checked).
     var lastCheckAskCount: Int?
 

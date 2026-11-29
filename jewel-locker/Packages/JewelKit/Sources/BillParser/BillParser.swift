@@ -14,9 +14,18 @@ public struct BillParser: Sendable {
     }
 
     public func parse(lines rawLines: [String]) -> ParsedBill {
-        let lines = rawLines.map(Self.normalise).filter { !$0.isEmpty }
-        let lower = lines.map { $0.lowercased() }
+        var lines = rawLines.map(Self.normalise).filter { !$0.isEmpty }
+        var lower = lines.map { $0.lowercased() }
         var bill = ParsedBill()
+
+        // 1. "Standard Rate of 24 Karat/22 Karat/… Gold Rs: 14388.97/13190.00/…" — the shop's rates that day.
+        //    Read it, then hide that row so its numbers don't confuse purity / rate / amount detection.
+        let published = standardRates(lower: lower)
+        bill.billRates = published.rates
+        for index in published.lineIndexes {
+            lines[index] = ""
+            lower[index] = ""
+        }
 
         let nameIndex = jewellerNameIndex(lines: lines, lower: lower)
         if let nameIndex { bill.jewellerName = Self.tidyName(lines[nameIndex]) }
@@ -31,8 +40,8 @@ public struct BillParser: Sendable {
         }
 
         readWeights(lower: lower, into: &bill)
-        bill.ratePerGram = rate(lower: lower)
-        bill.goldValue = largestAmount(lower: lower, patterns: Self.goldValuePatterns, excluding: [])
+        bill.ratePerGram = rate(lower: lower) ?? bill.purity.flatMap { bill.billRates[$0] }
+        bill.goldValue = largestAmount(lower: lower, patterns: Self.goldValuePatterns, excluding: [], minimum: 100)
 
         let making = charge(lower: lower, patterns: Self.makingPatterns, excluding: ["gst", "tax"])
         bill.makingPercent = making.percent
@@ -56,13 +65,17 @@ public struct BillParser: Sendable {
         bill.gstPercent = gst.percent
 
         bill.totalAmount = total(lower: lower)
+
+        // 2. Table bills (Tanishq, Kalyan, …): labels in a header, numbers on a row below.
+        //    Work out which number is which using the bill's own maths.
+        readAmountRow(lower: lower, into: &bill)
         return bill
     }
 
     // MARK: - Patterns
 
     static let grossPatterns = [#"gross\s*\.?\s*(wt|weight)?"#, #"\bg\.?\s?wt\b"#, #"\bgr\.?\s?wt\b"#, #"\bgwt\b"#]
-    static let netPatterns = [#"\bnet\s*\.?\s*(wt|weight)"#, #"\bn\.?\s?wt\b"#, #"\bnt\.?\s?wt\b"#, #"\bnwt\b"#]
+    static let netPatterns = [#"\bnet\s*\.?\s*(wt|weight)"#, #"\bnet\s*metal\s*(wt|weight)?"#, #"\bn\.?\s?wt\b"#, #"\bnt\.?\s?wt\b"#, #"\bnwt\b"#]
     static let stoneWeightPatterns = [#"\bstone\s*\.?\s*(wt|weight)"#, #"\bst\.?\s?wt\b"#, #"\bless\s*\.?\s*(wt|weight)\b"#, #"\bless\s*:?\s*stone"#]
     static let ratePatterns = [#"\brate\b"#, #"per\s*(g|gm|gms|gram)\b"#, #"/\s*(g|gm|gms|gram)\b"#]
     static let goldValuePatterns = [#"gold\s*(value|amount|amt)"#, #"metal\s*(value|amount|amt)"#, #"value\s*of\s*gold"#]
@@ -113,6 +126,13 @@ public struct BillParser: Sendable {
         for line in lines {
             if let value = Regex.firstCapture(line, pattern, caseInsensitive: true),
                value.contains(where: \.isNumber) {
+                return value
+            }
+        }
+        // Codes like "DOC/I/MAB/998" printed next to "Tax Invoice" without a "No." label.
+        let code = #"(?<![A-Za-z0-9/])([A-Z]{2,}[A-Z0-9]*(?:[/\-][A-Z0-9]+){2,})"#
+        for line in lines where Regex.matches(line, #"invoice|\bbill\b|\bdate\b"#, caseInsensitive: true) {
+            if let value = Regex.firstCapture(line, code), value.contains(where: \.isNumber), !value.contains("GSTIN") {
                 return value
             }
         }
@@ -267,7 +287,9 @@ public struct BillParser: Sendable {
             }
             guard columns.count >= 2 else { continue }
             columns.sort { $0.position < $1.position }
-            let values = Self.numbers(in: lower[index + 1]).filter { $0 > 0 && $0 < 5000 && $0 != $0.rounded() }
+            let percents = Set(Self.percents(in: lower[index + 1]))
+            let values = Self.numbers(in: lower[index + 1])
+                .filter { $0 > 0 && $0 < 5000 && $0 != $0.rounded() && !percents.contains($0) }
             guard values.count >= columns.count else { continue }
             for (offset, column) in columns.enumerated() {
                 let value = values[offset]
@@ -343,7 +365,7 @@ public struct BillParser: Sendable {
         }
         func amountAndPercent(_ line: String) -> (Double?, Double?) {
             let percents = Self.percents(in: line)
-            let amounts = Self.numbers(in: line).filter { !percents.contains($0) && $0 >= 1 }
+            let amounts = Self.numbers(in: line).filter { !percents.contains($0) && $0 >= 10 }
             return (amounts.max(), percents.first)
         }
         if let line = candidates.last(where: { Regex.matches($0, #"total\s*(gst|tax)|(gst|tax)\s*total|gst\s*amount|tax\s*amount"#) }) {
@@ -379,6 +401,95 @@ public struct BillParser: Sendable {
             }
         }
         return nil
+    }
+
+    // MARK: - Published rates (change 1)
+
+    /// Finds rows like "Standard Rate of 24 Karat/22 Karat/18 Karat/14 Karat Gold Rs: 14388.97 Rs/13190.00 Rs/…".
+    func standardRates(lower: [String]) -> (rates: [Purity: Double], lineIndexes: [Int]) {
+        let karatPattern = #"(?<![0-9])(24|22|18|14)\s*(?:k|kt|karat|carat|ct)\b"#
+        var rates: [Purity: Double] = [:]
+        var indexes: [Int] = []
+        for (index, line) in lower.enumerated() {
+            guard Regex.matches(line, #"standard\s*rate|board\s*rate|today'?s\s*rate|rate\s*of"#) else { continue }
+            // Only the gold part: stop at platinum / silver.
+            var goldPart = line
+            if let cut = Regex.firstMatchPosition(line, #"platinum|silver"#) {
+                goldPart = String(line.prefix(cut))
+            }
+            let karats = Regex.allCaptures(goldPart, karatPattern).compactMap { Int($0) }.compactMap(Purity.init(karat:))
+            guard karats.count >= 2 else { continue }
+            let values = Self.numbers(in: goldPart).filter { $0 >= 1000 && $0 <= 1_000_000 }
+            guard values.count >= karats.count else { continue }
+            for (purity, value) in zip(karats, values) where rates[purity] == nil {
+                rates[purity] = value
+            }
+            indexes.append(index)
+        }
+        return (rates, indexes)
+    }
+
+    // MARK: - Table rows (changes 2 & 3)
+
+    /// Reads a product row such as
+    /// "602821ZW… G*-24Karat 1N 1.000 0.000 1.000 15108.42 719.45 0.00 226.63 226.63 15561.68"
+    /// without knowing the column order:
+    /// - weights are the 3-decimal numbers (gross … net),
+    /// - two equal small amounts are CGST + SGST,
+    /// - the amount that plus GST gives the row total is the price before tax,
+    /// - an amount that, taken off that price, leaves weight × rate is the making charge.
+    func readAmountRow(lower: [String], into bill: inout ParsedBill) {
+        for line in lower {
+            let amounts = Regex.allMatches(line, #"(?<![0-9A-Za-z.,])[0-9]{1,3}(?:,[0-9]{2,3})*\.[0-9]{2}(?![0-9])|(?<![0-9A-Za-z.,])[0-9]+\.[0-9]{2}(?![0-9])"#)
+                .compactMap { NumberParsing.double(from: $0) }
+            guard amounts.count >= 3, let rowTotal = amounts.max(), rowTotal >= 100 else { continue }
+
+            // CGST + SGST: the same amount twice, about 1.5% of the row total each.
+            var gst: Double?
+            for value in Set(amounts) where value > 0 && amounts.filter({ $0 == value }).count >= 2 {
+                let share = value * 2 / rowTotal
+                if share > 0.02 && share < 0.04 { gst = value * 2 }
+            }
+            // …or one IGST amount around 3%.
+            if gst == nil {
+                gst = amounts.first { $0 / rowTotal > 0.025 && $0 / rowTotal < 0.035 }
+            }
+            guard let gst else { continue }
+
+            // Price before tax: price + GST = row total.
+            guard let preTax = amounts.first(where: { abs($0 + gst - rowTotal) <= 1 }) else { continue }
+
+            let weights = Regex.allMatches(line, #"(?<![0-9A-Za-z.,])[0-9]{1,4}\.[0-9]{3}(?![0-9])"#)
+                .compactMap { Double($0) }
+            // This row passed the maths check, so trust its weights over looser guesses.
+            if !weights.isEmpty {
+                bill.grossWeight = weights.first
+                bill.netWeight = weights.last
+                if weights.count >= 3 { bill.stoneWeight = weights.dropFirst().dropLast().max() ?? 0 }
+            }
+
+            bill.gstAmount = gst
+            if bill.gstPercent == nil { bill.gstPercent = (gst / preTax * 1000).rounded() / 10 }
+            if let total = bill.totalAmount, abs(total - rowTotal) > 2 {
+                // Different numbers: keep the bill's final total (it may include rounding).
+            } else if bill.totalAmount == nil {
+                bill.totalAmount = rowTotal
+            }
+
+            // Making charge: price − making = weight × rate.
+            if let net = bill.netWeight, let rate = bill.ratePerGram, net > 0 {
+                let gold = net * rate
+                if let making = amounts.first(where: { $0 > 0 && $0 < preTax && abs(preTax - $0 - gold) <= max(2, gold * 0.002) }) {
+                    bill.makingCharges = making
+                    bill.goldValue = gold
+                } else if abs(preTax - gold) <= max(2, gold * 0.002) {
+                    bill.goldValue = gold
+                    if bill.makingCharges == nil { bill.makingCharges = 0 }
+                }
+            }
+            if bill.goldValue == nil, bill.makingCharges == nil { bill.goldValue = preTax }
+            return
+        }
     }
 
     // MARK: - Number helpers

@@ -19,7 +19,7 @@ extension JewelItem {
             billRatePerGram: billRatePerGram, goldValue: goldValue, makingCharges: makingCharges,
             makingPercent: makingPercent, wastageAmount: wastageAmount, wastagePercent: wastagePercent,
             stoneCharges: stoneCharges, gstAmount: gstAmount, totalAmount: purchasePrice,
-            huid: huid.isEmpty ? nil : huid, billDate: purchaseDate
+            huid: huid.isEmpty ? nil : huid, billDate: purchaseDate, publishedRate: billStandardRate
         )
     }
 
