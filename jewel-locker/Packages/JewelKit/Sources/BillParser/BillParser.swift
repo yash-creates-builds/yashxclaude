@@ -30,6 +30,7 @@ public struct BillParser: Sendable {
         let nameIndex = jewellerNameIndex(lines: lines, lower: lower)
         if let nameIndex { bill.jewellerName = Self.tidyName(lines[nameIndex]) }
         bill.billNumber = billNumber(lines: lines)
+        bill.customerName = customerName(lines: lines, lower: lower, skip: nameIndex)
         bill.billDate = billDate(lower: lower)
         bill.huid = huid(lines: lines)
         bill.purity = purity(lower: lower)
@@ -183,6 +184,43 @@ public struct BillParser: Sendable {
             if let code = Regex.firstCapture(line.uppercased(), pattern) { return code }
         }
         return nil
+    }
+
+    // MARK: - Customer name
+
+    static let honorifics: Set<String> = ["mr", "mrs", "ms", "miss", "smt", "shri", "shree", "sri", "kumari", "km", "dr"]
+
+    /// "Customer Name : Asha Patel", "CUSTOMER DETAILS: Asha Patel", "Billed to: …", or the line under "Customer Details".
+    /// Phone numbers, addresses and IDs on the same row are cut off — only the name is kept.
+    func customerName(lines: [String], lower: [String], skip: Int?) -> String? {
+        let labelled = #"(?:customer|buyer|client|party|purchaser)\s*(?:name|details|detail)?\s*[:\-]\s*(.*)$"#
+        let billedTo = #"^(?:name|billed\s*to|bill\s*to|sold\s*to)\s*[:\-]\s*(.*)$"#
+        for index in lines.indices where index != skip {
+            let line = lines[index]
+            guard let rest = Regex.firstCapture(line, labelled, caseInsensitive: true)
+                ?? Regex.firstCapture(line, billedTo, caseInsensitive: true) else { continue }
+            if let name = Self.cleanName(rest) { return name }
+            // Label alone on its row ("CUSTOMER DETAILS:") — the name is on the next row.
+            if index + 1 < lines.count, let name = Self.cleanName(lines[index + 1]) { return name }
+        }
+        return nil
+    }
+
+    static func cleanName(_ raw: String) -> String? {
+        var text = raw
+        // Stop at anything that isn't part of a name: digits, other labels, the shop's signature block.
+        if let cut = Regex.firstMatchPosition(text, #"[0-9:@|]|\b(for|customer|signature|phone|mob|mobile|tel|date|gstin|pan|address|authori[sz]ed|state|city|pin)\b"#, caseInsensitive: true) {
+            text = String(text.prefix(cut))
+        }
+        text = text.replacingOccurrences(of: #"[^A-Za-z .']"#, with: " ", options: .regularExpression)
+            .replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
+            .trimmingCharacters(in: .whitespaces.union(.punctuationCharacters))
+        let words = text.split(separator: " ").map(String.init)
+            .filter { !honorifics.contains($0.lowercased().trimmingCharacters(in: .punctuationCharacters)) }
+        let letters = words.joined().filter(\.isLetter).count
+        guard (2...40).contains(letters), words.count <= 5,
+              !Regex.matches(text, #"\b(copy|details|name|original|duplicate|invoice)\b"#, caseInsensitive: true) else { return nil }
+        return words.joined(separator: " ").capitalized
     }
 
     // MARK: - Purity / type

@@ -67,6 +67,12 @@ final class BillParserTests: XCTestCase {
         XCTAssertEqual(bill.netWeight, 8.2)
     }
 
+    func testCustomerNameVariants() {
+        XCTAssertEqual(BillParser.cleanName(" Mrs. Meena  Shah 9876543210"), "Meena Shah")
+        XCTAssertEqual(BillParser().parse(lines: ["Billed to: SMT KOKILA BEN PATEL", "Total 100"]).customerName, "Kokila Ben Patel")
+        XCTAssertNil(BillParser.cleanName("Details"))
+    }
+
     func testTextualDate() {
         let date = BillParser.date(in: "dated 5th jan 2023")
         XCTAssertNotNil(date)

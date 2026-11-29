@@ -35,6 +35,23 @@
         }
       }
     },
+    "%@ · new": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · नया"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · નવું"
+          }
+        }
+      }
+    },
     "%lld free places left in your locker": {
       "extractionState": "manual",
       "localizations": {
@@ -711,6 +728,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ નું બિલ"
+          }
+        }
+      }
+    },
+    "Bill is in the name of %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल %@ के नाम पर है"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલ %@ ના નામે છે"
           }
         }
       }
@@ -2262,6 +2296,23 @@
         }
       }
     },
+    "In the name of %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ के नाम पर"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ના નામે"
+          }
+        }
+      }
+    },
     "Insurance report": {
       "extractionState": "manual",
       "localizations": {
@@ -2870,6 +2921,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "નામ"
+          }
+        }
+      }
+    },
+    "Name on bill": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल पर नाम"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલ પર નામ"
           }
         }
       }

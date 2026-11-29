@@ -31,6 +31,10 @@ struct ItemDraft {
     var notes = ""
     /// Rates printed on the scanned bill, per purity (kept so a purity change picks the right one).
     var billRates: [Purity: Double] = [:]
+    /// Name printed on the bill ("Customer Name : …").
+    var billCustomerName = ""
+    /// A family member to create on save, when the bill's name doesn't match anyone yet.
+    var newOwnerName: String?
 
     /// New images picked in this session (nil = keep what the item already has).
     var newPhoto: UIImage?
@@ -72,6 +76,7 @@ struct ItemDraft {
         if let b = parsed.billNumber { billNumber = b; scannedFields.insert("billNumber") }
         if let h = parsed.huid { huid = h; scannedFields.insert("huid") }
         billRates = parsed.billRates
+        if let customer = parsed.customerName { billCustomerName = customer; scannedFields.insert("customer") }
     }
 
     init(item: JewelItem) {
@@ -99,6 +104,7 @@ struct ItemDraft {
         stoneCharges = Self.text(item.stoneCharges)
         gstAmount = Self.text(item.gstAmount)
         notes = item.notes
+        billCustomerName = item.billCustomerName
     }
 
     // MARK: - Validation
@@ -138,6 +144,7 @@ struct ItemDraft {
         item.gstAmount = Self.number(gstAmount)
         if !billRates.isEmpty { item.billStandardRate = billRates[purity] }
         item.notes = notes
+        item.billCustomerName = billCustomerName.trimmingCharacters(in: .whitespaces)
         item.updatedAt = .now
     }
 

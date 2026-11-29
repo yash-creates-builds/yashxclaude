@@ -38,6 +38,20 @@ final class ItemFormViewModel {
     var previewCutout: UIImage? { draft.newCutout ?? (draft.newPhoto == nil ? existingItem?.cutoutImage() : nil) }
     var previewPhoto: UIImage? { draft.newPhoto ?? existingItem?.photoImage() }
 
+    /// After a scan: put the piece under the person named on the bill.
+    /// Known person → selected. New name → offered as a new family member (created on save).
+    func resolveOwner(from members: [FamilyMember]) {
+        guard !isEditing, draft.owner == nil, draft.newOwnerName == nil else { return }
+        let name = draft.billCustomerName.trimmingCharacters(in: .whitespaces)
+        guard !name.isEmpty else { return }
+        if let member = OwnerMatcher.match(name, in: members) {
+            draft.owner = member
+        } else {
+            draft.newOwnerName = name
+        }
+        draft.scannedFields.insert("owner")
+    }
+
     func setPhoto(_ image: UIImage) async {
         isProcessingPhoto = true
         draft.newPhoto = image
@@ -70,6 +84,12 @@ final class ItemFormViewModel {
             item = existing
             // Bill numbers may have changed — ask for a fresh check.
             item.lastCheckAskCount = nil
+        }
+        if draft.owner == nil, let newName = draft.newOwnerName?.trimmingCharacters(in: .whitespaces), !newName.isEmpty {
+            let count = (try? context.fetchCount(FetchDescriptor<FamilyMember>())) ?? 0
+            let member = FamilyMember(name: newName, relation: .other, sortOrder: count)
+            context.insert(member)
+            draft.owner = member
         }
         draft.apply(to: item)
 

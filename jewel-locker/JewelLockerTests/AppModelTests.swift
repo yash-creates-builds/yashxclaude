@@ -66,3 +66,32 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(try decoded.restore(into: target), 0) // no duplicates
     }
 }
+
+@MainActor
+final class OwnerFilingTests: XCTestCase {
+    func testMatchesFirstNameAndIgnoresHonorifics() {
+        let asha = FamilyMember(name: "Asha", relation: .mother, sortOrder: 0)
+        let ravi = FamilyMember(name: "Ravi Patel", relation: .me, sortOrder: 1)
+        XCTAssertTrue(OwnerMatcher.match("Smt. Asha Patel", in: [ravi, asha]) === asha)
+        XCTAssertTrue(OwnerMatcher.match("Ravi Patel", in: [asha, ravi]) === ravi)
+        XCTAssertNil(OwnerMatcher.match("Meena Shah", in: [asha, ravi]))
+    }
+
+    func testNewNameOnBillCreatesFamilyMemberOnSave() throws {
+        let container = try ModelContainer(for: JewelItem.self, FamilyMember.self, BillPage.self, ValueSnapshot.self,
+                                           configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        let context = ModelContext(container)
+        var parsed = ParsedBill()
+        parsed.itemType = .coin
+        parsed.purity = .k24
+        parsed.netWeight = 1
+        parsed.customerName = "Asha Patel"
+        let model = ItemFormViewModel(mode: .create(ItemDraft(parsed: parsed, billImages: [])))
+        model.resolveOwner(from: [])
+        XCTAssertEqual(model.draft.newOwnerName, "Asha Patel")
+        let item = try XCTUnwrap(model.save(in: context))
+        XCTAssertEqual(item.owner?.name, "Asha Patel")
+        XCTAssertEqual(item.billCustomerName, "Asha Patel")
+        XCTAssertEqual(try context.fetchCount(FetchDescriptor<FamilyMember>()), 1)
+    }
+}

@@ -4,13 +4,14 @@ import JewelCore
 
 /// Real-world layout: Tanishq tax invoice for a 1 g 24K gold coin (6 Nov 2026).
 /// Lines are what on-device text recognition returns after joining boxes on the same row.
-/// Customer name / phone are left out on purpose — the app never reads them into fields.
+/// The customer's real name and phone are replaced with a made-up name; phone numbers are never read into fields.
 final class TanishqCoinBillTests: XCTestCase {
     static let lines = [
         "TANISHQ",
         "CUSTOMER COPY",
         "TAX INVOICE  DOC/I/MAB/998 Date : 06/11/2026 5:27 pm",
-        "TITAN COMPANY LTD",
+        "TITAN COMPANY LTD  CUSTOMER DETAILS:",
+        "Asha patel",
         "03, Shilp Satved, Near Sindhubhavan Community Hall,Sindhu Bhavan Marg,",
         "GSTIN : 24AAACT5131A1Z3",
         "Standard Rate of 24 Karat/22 Karat/18 Karat/14 Karat Gold Rs: 14388.97 Rs/13190.00 Rs/10791.79 Rs/8393.59 Rs/ Standard Rate of 95.00% Purity Platinum Rs: 6,055.00",
@@ -25,6 +26,7 @@ final class TanishqCoinBillTests: XCTestCase {
         "Total Amount to be paid  15,562.00",
         "1. Please note that, the net amount includes Metal Value, Cost of Stones (Precious, Non Precious and other material Charges). Product Making Charges/Wastage Charges, GST and other taxes (as applicable) Upon",
         "8. Hallmarking Charges is Rs.45.00/- per piece.",
+        "Customer Name :  Asha patel  For TITAN COMPANY LTD",
     ]
 
     func testReadsCoinBill() {
@@ -47,14 +49,15 @@ final class TanishqCoinBillTests: XCTestCase {
         XCTAssertEqual(bill.gstPercent ?? 0, 3.0, accuracy: 0.05)
         XCTAssertEqual(bill.totalAmount, 15562)
         XCTAssertNil(bill.huid)
+        XCTAssertEqual(bill.customerName, "Asha Patel")
         let day = Calendar(identifier: .gregorian).dateComponents([.day, .month, .year], from: bill.billDate!)
         XCTAssertEqual([day.day, day.month, day.year], [6, 11, 2026])
     }
 
     func testPublishedRatesDoNotFoolPurityOn22KBill() {
         var lines = Self.lines
-        lines[9] = "602821ZWPAAW00  G*- 22Karat  1N  10.000  0.000  10.000  138495.00  6595.00  0.00  2077.43  2077.43  142649.86"
-        lines[10] = "BANGLE  71131910  0.000"
+        lines[10] = "602821ZWPAAW00  G*- 22Karat  1N  10.000  0.000  10.000  138495.00  6595.00  0.00  2077.43  2077.43  142649.86"
+        lines[11] = "BANGLE  71131910  0.000"
         let bill = BillParser().parse(lines: lines)
         XCTAssertEqual(bill.purity, .k22)
         XCTAssertEqual(bill.ratePerGram, 13190.00)

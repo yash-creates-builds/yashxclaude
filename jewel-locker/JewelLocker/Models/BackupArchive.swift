@@ -42,6 +42,7 @@ struct BackupArchive: Codable {
         var stoneCharges: Double?
         var gstAmount: Double?
         var billStandardRate: Double?
+        var billCustomerName: String?
         var notes: String
         var photo: Data?
         var cutout: Data?
@@ -64,7 +65,7 @@ extension BackupArchive {
                      purchasePrice: i.purchasePrice, jeweller: i.jeweller, billNumber: i.billNumber, huid: i.huid,
                      billRatePerGram: i.billRatePerGram, goldValue: i.goldValue, makingCharges: i.makingCharges,
                      makingPercent: i.makingPercent, wastageAmount: i.wastageAmount, wastagePercent: i.wastagePercent,
-                     stoneCharges: i.stoneCharges, gstAmount: i.gstAmount, billStandardRate: i.billStandardRate, notes: i.notes, photo: i.photoData,
+                     stoneCharges: i.stoneCharges, gstAmount: i.gstAmount, billStandardRate: i.billStandardRate, billCustomerName: i.billCustomerName, notes: i.notes, photo: i.photoData,
                      cutout: i.cutoutData, billPages: i.sortedBillPages.map(\.imageData), createdAt: i.createdAt)
             }
         )
@@ -106,6 +107,7 @@ extension BackupArchive {
             item.stoneCharges = i.stoneCharges
             item.gstAmount = i.gstAmount
             item.billStandardRate = i.billStandardRate
+            item.billCustomerName = i.billCustomerName ?? ""
             item.notes = i.notes
             item.photoData = i.photo
             item.cutoutData = i.cutout

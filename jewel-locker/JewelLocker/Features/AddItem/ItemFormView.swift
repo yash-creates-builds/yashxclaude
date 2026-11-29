@@ -88,6 +88,7 @@ struct ItemFormView: View {
             Button("Cancel", role: .cancel) { newPersonName = "" }
         }
         .sensoryFeedback(.error, trigger: model.showValidation)
+        .onAppear { model.resolveOwner(from: members) }
     }
 
     // MARK: Sections
@@ -200,8 +201,20 @@ struct ItemFormView: View {
 
     private var ownerSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            FieldLabel(text: "Whose is it?", scanned: false)
+            FieldLabel(text: "Whose is it?", scanned: model.draft.scannedFields.contains("owner"))
+            if !model.draft.billCustomerName.isEmpty {
+                Text("Bill is in the name of \(model.draft.billCustomerName)")
+                    .font(.caption)
+                    .foregroundStyle(.inkSoft)
+            }
             FlowLayout(spacing: 8) {
+                if let newName = model.draft.newOwnerName {
+                    Chip(title: String(localized: "\(newName) · new"), isSelected: model.draft.owner == nil) {
+                        // Tap again to not add this person.
+                        if model.draft.owner == nil { model.draft.newOwnerName = nil }
+                        model.draft.owner = nil
+                    }
+                }
                 ForEach(members) { member in
                     Chip(title: member.name, isSelected: model.draft.owner?.uuid == member.uuid) {
                         model.draft.owner = (model.draft.owner?.uuid == member.uuid) ? nil : member
@@ -240,6 +253,8 @@ struct ItemFormView: View {
                           keyboard: .decimalPad, scanned: model.draft.scannedFields.contains("price"))
                 FormField(label: "Jeweller", text: $model.draft.jeweller,
                           scanned: model.draft.scannedFields.contains("jeweller"))
+                FormField(label: "Name on bill", text: $model.draft.billCustomerName,
+                          scanned: model.draft.scannedFields.contains("customer"))
                 HStack(spacing: 16) {
                     FormField(label: "Bill number", text: $model.draft.billNumber,
                               scanned: model.draft.scannedFields.contains("billNumber"))

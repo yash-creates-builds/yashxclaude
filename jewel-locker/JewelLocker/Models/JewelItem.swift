@@ -33,6 +33,8 @@ final class JewelItem {
     var gstAmount: Double?
     /// The shop's own rate for this purity printed on the bill ("Standard Rate…"), per gram.
     var billStandardRate: Double?
+    /// Name the bill is made out to (kept as proof for selling / insurance).
+    var billCustomerName: String = ""
     /// Number of "ask your jeweller" points from the last bill check (nil = never checked).
     var lastCheckAskCount: Int?
 

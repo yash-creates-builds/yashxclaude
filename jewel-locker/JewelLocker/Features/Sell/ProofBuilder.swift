@@ -25,6 +25,7 @@ enum ProofBuilder {
             if let date = item.purchaseDate { provenance.append(String(localized: "Bought \(Formatters.day(date))")) }
             if !item.jeweller.isEmpty { provenance.append(item.jeweller) }
             if !item.billNumber.isEmpty { provenance.append(String(localized: "Bill \(item.billNumber)")) }
+            if !item.billCustomerName.isEmpty { provenance.append(String(localized: "In the name of \(item.billCustomerName)")) }
             if !item.huid.isEmpty { provenance.append("HUID \(item.huid)") }
             if !item.stoneDetails.isEmpty { provenance.append(String(localized: "Stones: \(item.stoneDetails)")) }
             if provenance.isEmpty { provenance.append(String(localized: "No bill — inherited or gifted")) }

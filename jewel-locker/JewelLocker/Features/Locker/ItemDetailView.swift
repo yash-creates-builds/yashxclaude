@@ -239,6 +239,7 @@ struct ItemDetailView: View {
             if !item.stoneDetails.isEmpty { InfoRow(label: "Stones", value: item.stoneDetails) }
             if let date = item.purchaseDate { InfoRow(label: "Bought on", value: Formatters.day(date)) }
             if !item.jeweller.isEmpty { InfoRow(label: "Jeweller", value: item.jeweller) }
+            if !item.billCustomerName.isEmpty { InfoRow(label: "Name on bill", value: item.billCustomerName) }
             if !item.billNumber.isEmpty { InfoRow(label: "Bill number", value: item.billNumber) }
             InfoRow(label: "HUID", value: item.huid.isEmpty ? "—" : item.huid)
         }
