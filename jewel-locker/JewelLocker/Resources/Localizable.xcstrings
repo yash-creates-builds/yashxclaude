@@ -35,6 +35,23 @@
         }
       }
     },
+    "%@ rate · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ भाव · %2$@"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ભાવ · %2$@"
+          }
+        }
+      }
+    },
     "%@ · new": {
       "extractionState": "manual",
       "localizations": {

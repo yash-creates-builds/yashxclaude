@@ -10,6 +10,12 @@ public struct GoldRateConfig: Sendable, Equatable {
         /// Your own endpoint: GET {base}, header `x-api-key`,
         /// JSON `{ "rate24k": 7650.5, "rate22k": 7010, "rate18k": 5740, "updatedAt": 1732780800 }`.
         case simple
+        /// IBJA (India Bullion and Jewellers Association) benchmark rates — India's reference price,
+        /// used by RBI (Sovereign Gold Bonds) and banks (gold loans). Includes import duty, excludes GST.
+        /// GET {base}/latest and {base}/silver/latest. JSON keys: lblGold999_AM/_PM, lblGold916_…, lblGold750_…,
+        /// lblSilver999_AM/_PM, date. Gold is quoted per 10 g, silver per kg (converted to per gram here).
+        /// No key needed for the open IBJA mirror; a licensed feed can put its key in GoldRateAPIKey (sent as x-api-key).
+        case ibja
     }
 
     public var baseURL: URL?
@@ -30,7 +36,7 @@ public struct GoldRateConfig: Sendable, Equatable {
     }
 
     public var isConfigured: Bool {
-        baseURL != nil && !(apiKey ?? "").isEmpty
+        baseURL != nil && (format == .ibja || !(apiKey ?? "").isEmpty)
     }
 
     public static let notConfigured = GoldRateConfig(baseURL: nil, apiKey: nil)
@@ -48,7 +54,7 @@ public struct GoldRateConfig: Sendable, Equatable {
         else { return .notConfigured }
         let base = (plist["GoldRateBaseURL"] as? String).flatMap { $0.isEmpty ? nil : URL(string: $0) }
         let key = (plist["GoldRateAPIKey"] as? String).flatMap { $0.isEmpty ? nil : $0 }
-        let format = (plist["GoldRateFormat"] as? String).flatMap(Format.init(rawValue:)) ?? .goldAPI
+        let format = (plist["GoldRateFormat"] as? String).flatMap(Format.init(rawValue:)) ?? .ibja
         let refresh = (plist["GoldRateRefreshMinutes"] as? Double).map { $0 * 60 } ?? 60 * 60
         return GoldRateConfig(baseURL: base, apiKey: key, format: format, refreshInterval: refresh)
     }

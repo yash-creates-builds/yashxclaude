@@ -152,7 +152,7 @@ public actor GoldRateService {
 
         if let manual = state.manual, isToday(manual.enteredAt) {
             // When the user overrides, show their number for their purity; derive the others.
-            var rates = GoldRates(perGram24k: manual.perGram24k, updatedAt: manual.enteredAt)
+            var rates = GoldRates(perGram24k: manual.perGram24k, updatedAt: manual.enteredAt, sourceName: "Your jeweller")
             if manual.enteredPurity == .k22 { rates.perGram22k = manual.enteredRate }
             if manual.enteredPurity == .k18 { rates.perGram18k = manual.enteredRate }
             return RateSnapshot(rates: rates, source: .manual, warnings: [])
@@ -166,9 +166,13 @@ public actor GoldRateService {
     }
 
     func fetch() async throws -> GoldRates {
-        guard let base = config.baseURL, let key = config.apiKey, !key.isEmpty else { throw GoldRateError.notConfigured }
+        guard let base = config.baseURL, config.isConfigured else { throw GoldRateError.notConfigured }
+        let key = config.apiKey ?? ""
+        if config.format == .ibja { return try await fetchIBJA(base: base, key: key) }
         var request: URLRequest
         switch config.format {
+        case .ibja:
+            throw GoldRateError.notConfigured // handled above
         case .goldAPI:
             request = URLRequest(url: base.appendingPathComponent("XAU").appendingPathComponent("INR"))
             request.setValue(key, forHTTPHeaderField: "x-access-token")
@@ -186,6 +190,59 @@ public actor GoldRateService {
         return try Self.decode(data, format: config.format, fallbackDate: now())
     }
 
+    func fetchIBJA(base: URL, key: String) async throws -> GoldRates {
+        func get(_ path: String) async throws -> Data {
+            var request = URLRequest(url: base.appendingPathComponent(path))
+            request.setValue("application/json", forHTTPHeaderField: "Accept")
+            if !key.isEmpty { request.setValue(key, forHTTPHeaderField: "x-api-key") }
+            request.timeoutInterval = 15
+            let (data, response) = try await http.data(for: request)
+            if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
+                throw GoldRateError.badResponse(status: http.statusCode)
+            }
+            return data
+        }
+        let gold = try await get("latest")
+        let silver = try? await get("silver/latest") // silver is a bonus; gold alone is enough
+        return try Self.decodeIBJA(gold: gold, silver: silver, fallbackDate: now())
+    }
+
+    /// IBJA publishes an AM (opening) and PM (closing) rate on working days; we use PM when it exists.
+    /// Units are detected from size so a mirror that quotes per gram also works:
+    /// gold > ₹30,000 ⇒ per 10 g; silver > ₹10,000 ⇒ per kg.
+    public static func decodeIBJA(gold: Data, silver: Data?, fallbackDate: Date) throws -> GoldRates {
+        guard let g = try JSONSerialization.jsonObject(with: gold) as? [String: Any] else { throw GoldRateError.unreadable }
+        let s = silver.flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] } ?? [:]
+        func value(_ json: [String: Any], _ key: String) -> Double? {
+            let raw: Double?
+            if let n = json[key] as? NSNumber { raw = n.doubleValue }
+            else if let text = json[key] as? String { raw = Double(text.replacingOccurrences(of: ",", with: "").trimmingCharacters(in: .whitespaces)) }
+            else { raw = nil }
+            return raw.flatMap { $0 > 0 ? $0 : nil }
+        }
+        let session = value(g, "lblGold999_PM") != nil ? "PM" : "AM"
+        func goldPerGram(_ purity: String) -> Double? {
+            value(g, "lblGold\(purity)_\(session)").map { $0 > 30_000 ? $0 / 10 : $0 }
+        }
+        guard let r24 = goldPerGram("999") else { throw GoldRateError.unreadable }
+        let silverSession = value(s, "lblSilver999_PM") != nil ? "PM" : "AM"
+        let silver = value(s, "lblSilver999_\(silverSession)").map { $0 > 10_000 ? $0 / 1000 : $0 }
+        let date = (g["date"] as? String).flatMap(parseDate).map { min($0, fallbackDate) } ?? fallbackDate
+        return GoldRates(perGram24k: r24, perGram22k: goldPerGram("916"), perGram18k: goldPerGram("750"),
+                         perGramSilver999: silver, updatedAt: date, sourceName: "IBJA", session: session)
+    }
+
+    static func parseDate(_ text: String) -> Date? {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_IN")
+        formatter.timeZone = TimeZone(identifier: "Asia/Kolkata")
+        for pattern in ["yyyy-MM-dd'T'HH:mm:ss.SSSZ", "yyyy-MM-dd'T'HH:mm:ssZ", "yyyy-MM-dd", "dd/MM/yyyy", "dd-MM-yyyy", "dd MMM yyyy"] {
+            formatter.dateFormat = pattern
+            if let date = formatter.date(from: text.trimmingCharacters(in: .whitespaces)) { return date }
+        }
+        return nil
+    }
+
     public static func decode(_ data: Data, format: GoldRateConfig.Format, fallbackDate: Date) throws -> GoldRates {
         guard let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
             throw GoldRateError.unreadable
@@ -197,7 +254,7 @@ public actor GoldRateService {
         }
         let keys: (k24: String, k22: String, k18: String, time: String) = switch format {
         case .goldAPI: ("price_gram_24k", "price_gram_22k", "price_gram_18k", "timestamp")
-        case .simple: ("rate24k", "rate22k", "rate18k", "updatedAt")
+        case .simple, .ibja: ("rate24k", "rate22k", "rate18k", "updatedAt")
         }
         guard let r24 = number(keys.k24), r24 > 0 else { throw GoldRateError.unreadable }
         var date = fallbackDate
@@ -206,6 +263,8 @@ public actor GoldRateService {
             let seconds = t > 10_000_000_000 ? t / 1000 : t
             date = min(Date(timeIntervalSince1970: seconds), fallbackDate)
         }
-        return GoldRates(perGram24k: r24, perGram22k: number(keys.k22), perGram18k: number(keys.k18), updatedAt: date)
+        return GoldRates(perGram24k: r24, perGram22k: number(keys.k22), perGram18k: number(keys.k18),
+                         perGramSilver999: number("rateSilver999"), updatedAt: date,
+                         sourceName: format == .goldAPI ? "International spot" : (json["source"] as? String))
     }
 }

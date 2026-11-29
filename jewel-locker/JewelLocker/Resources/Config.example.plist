@@ -6,17 +6,20 @@
   With no key, the app still works: users enter "My jeweller's rate today".
 
   GoldRateFormat:
+    ibja     → (default) IBJA benchmark rates, India's reference price. GET {GoldRateBaseURL}/latest and /silver/latest.
+               Default URL is an open, unofficial IBJA mirror (no key). For launch, switch to a licensed IBJA feed
+               or your own small server returning the same JSON, and put any key in GoldRateAPIKey.
     goldapi  → GET {GoldRateBaseURL}/XAU/INR, header x-access-token (e.g. https://www.goldapi.io/api)
     simple   → GET {GoldRateBaseURL}, header x-api-key, JSON {"rate24k":..,"rate22k":..,"rate18k":..,"updatedAt":unix}
 -->
 <plist version="1.0">
 <dict>
 	<key>GoldRateBaseURL</key>
-	<string>https://www.goldapi.io/api</string>
+	<string>https://ibja-api.vercel.app</string>
 	<key>GoldRateAPIKey</key>
 	<string></string>
 	<key>GoldRateFormat</key>
-	<string>goldapi</string>
+	<string>ibja</string>
 	<key>GoldRateRefreshMinutes</key>
 	<real>60</real>
 </dict>

@@ -7,13 +7,23 @@ public struct GoldRates: Codable, Equatable, Sendable {
     public var perGram24k: Double
     public var perGram22k: Double?
     public var perGram18k: Double?
+    /// Fine silver (999) per gram, when the source gives it.
+    public var perGramSilver999: Double?
     public var updatedAt: Date
+    /// Who published the rate, shown in the app: "IBJA", "Your jeweller"…
+    public var sourceName: String?
+    /// e.g. "PM" for IBJA's afternoon (closing) rate.
+    public var session: String?
 
-    public init(perGram24k: Double, perGram22k: Double? = nil, perGram18k: Double? = nil, updatedAt: Date) {
+    public init(perGram24k: Double, perGram22k: Double? = nil, perGram18k: Double? = nil, perGramSilver999: Double? = nil,
+                updatedAt: Date, sourceName: String? = nil, session: String? = nil) {
         self.perGram24k = perGram24k
         self.perGram22k = perGram22k
         self.perGram18k = perGram18k
+        self.perGramSilver999 = perGramSilver999
         self.updatedAt = updatedAt
+        self.sourceName = sourceName
+        self.session = session
     }
 
     /// Rate for display. Uses the API's own 22K/18K number when given, else 24K × factor.

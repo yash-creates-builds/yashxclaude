@@ -27,6 +27,32 @@ final class GoldRateServiceTests: XCTestCase {
         XCTAssertEqual(rates.perGram22k, 7010.1)
     }
 
+    func testDecodesIBJAPerTenGramsAndPerKg() throws {
+        // IBJA closing (PM) benchmark, 27 Nov 2026: 24K ₹1,26,299 / 10 g, 22K ₹1,15,690, 18K ₹94,724; silver per kg.
+        let gold = #"{"date":"27/11/2026","lblGold999_AM":"126100","lblGold999_PM":"126299","lblGold916_PM":"115690","lblGold750_PM":"94724","lblGold585_PM":"73885"}"#
+        let silver = #"{"date":"27/11/2026","lblSilver999_AM":"153900","lblSilver999_PM":"154000"}"#
+        let rates = try GoldRateService.decodeIBJA(gold: Data(gold.utf8), silver: Data(silver.utf8), fallbackDate: now)
+        XCTAssertEqual(rates.perGram24k, 12629.9, accuracy: 0.001)
+        XCTAssertEqual(rates.perGram22k ?? 0, 11569.0, accuracy: 0.001)
+        XCTAssertEqual(rates.perGram18k ?? 0, 9472.4, accuracy: 0.001)
+        XCTAssertEqual(rates.perGramSilver999 ?? 0, 154.0, accuracy: 0.001)
+        XCTAssertEqual(rates.sourceName, "IBJA")
+        XCTAssertEqual(rates.session, "PM")
+    }
+
+    func testIBJAUsesAMWhenNoClosingRateYet() throws {
+        let gold = #"{"lblGold999_AM":"12610.50","lblGold999_PM":""}"#  // already per gram
+        let rates = try GoldRateService.decodeIBJA(gold: Data(gold.utf8), silver: nil, fallbackDate: now)
+        XCTAssertEqual(rates.perGram24k, 12610.5, accuracy: 0.001)
+        XCTAssertEqual(rates.session, "AM")
+        XCTAssertNil(rates.perGramSilver999)
+    }
+
+    func testIBJANeedsNoKey() {
+        let config = GoldRateConfig(baseURL: URL(string: "https://example.com"), apiKey: nil, format: .ibja)
+        XCTAssertTrue(config.isConfigured)
+    }
+
     func testLiveThenOfflineFallsBackToCache() async {
         let cache = InMemoryRateCache()
         let fixedNow = now
