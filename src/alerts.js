@@ -1,5 +1,6 @@
 import { LANGS, VOICE } from './i18n.js';
-import { nativeVibrate, nativeKeepAwake } from './native.js';
+import { nativeVibrate, nativeKeepAwake, isNative } from './native.js';
+import { TextToSpeech } from '@capacitor-community/text-to-speech';
 
 /* ---------- Sound (generated with Web Audio, no files needed) ---------- */
 let outCtx = null;
@@ -17,9 +18,9 @@ export function unlockAudio() {
     o.start();
     o.stop(outCtx.currentTime + 0.01);
   } catch { /* no audio */ }
-  // Unlock speech too (iOS needs the first utterance inside a gesture).
+  // Unlock speech too (iOS needs the first utterance inside a gesture). The app uses the phone's own engine.
   try {
-    if ('speechSynthesis' in window) {
+    if (!isNative && 'speechSynthesis' in window) {
       const u = new SpeechSynthesisUtterance(' ');
       u.volume = 0;
       speechSynthesis.speak(u);
@@ -56,7 +57,8 @@ let alarmVoiceLine = null;
 export function startAlarm(lang, kind = 'gasOff', prefix = '') {
   stopAlarm();
   if (outCtx?.state === 'suspended') outCtx.resume();
-  alarmVoiceLine = (prefix ? prefix + '. ' : '') + (VOICE[lang]?.[kind] ?? VOICE.en[kind]);
+  const vl = voiceLang(lang);
+  alarmVoiceLine = (prefix ? prefix + '. ' : '') + (VOICE[vl]?.[kind] ?? VOICE.en[kind]);
   const started = Date.now();
   let round = 0;
   const loop = () => {
@@ -68,7 +70,7 @@ export function startAlarm(lang, kind = 'gasOff', prefix = '') {
       tone(1568, i * 0.42 + 0.2, 0.18, vol);
     }
     vibrate(urgent ? [800, 100, 800, 100, 800] : [500, 150, 500, 150, 500]);
-    if (urgent || round % 2 === 0) setTimeout(() => speak(alarmVoiceLine, lang), 1400);
+    if (urgent || round % 2 === 0) setTimeout(() => speak(alarmVoiceLine, vl), 1400);
     round++;
   };
   loop();
@@ -79,7 +81,8 @@ export function stopAlarm() {
   if (alarmTimer) clearInterval(alarmTimer);
   alarmTimer = null;
   vibrate(0);
-  try { speechSynthesis.cancel(); } catch { /* ignore */ }
+  if (isNative) TextToSpeech.stop().catch(() => {});
+  else try { speechSynthesis.cancel(); } catch { /* ignore */ }
 }
 
 /* ---------- Vibration ---------- */
@@ -98,11 +101,42 @@ if ('speechSynthesis' in window) {
   speechSynthesis.addEventListener?.('voiceschanged', refreshVoices);
 }
 
+// Which voice languages this phone can actually speak (filled in by refreshVoiceSupport()).
+const voiceOK = { en: true, hi: null, gu: null };
+
+/** Ask the phone which voices it has. Call once at start and when the language changes. */
+export async function refreshVoiceSupport() {
+  for (const l of LANGS) {
+    if (l.id === 'en') continue;
+    try {
+      if (isNative) {
+        voiceOK[l.id] = (await TextToSpeech.isLanguageSupported({ lang: l.bcp })).supported;
+      } else if ('speechSynthesis' in window) {
+        refreshVoices();
+        voiceOK[l.id] = voices.length ? voices.some((v) => v.lang?.replace('_', '-').startsWith(l.bcp.split('-')[0])) : null;
+      }
+    } catch { voiceOK[l.id] = null; }
+  }
+  return { ...voiceOK };
+}
+
+/** The language the voice will really use: the chosen one, or English if the phone lacks that voice. */
+export const voiceLang = (lang) => (voiceOK[lang] === false ? 'en' : lang);
+export const voiceMissing = (lang) => voiceOK[lang] === false;
+
 export function speak(text, lang) {
-  if (!('speechSynthesis' in window) || !text) return;
+  if (!text) return;
   const bcp = LANGS.find((l) => l.id === lang)?.bcp ?? 'en-IN';
   // Strip symbols some voices read aloud ("exclamation point").
-  const u = new SpeechSynthesisUtterance(String(text).replace(/[!?¡¿*#~_]/g, ' ').replace(/\s+/g, ' ').trim());
+  const clean = String(text).replace(/[!?¡¿*#~_]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (isNative) {
+    // Phone's own speech engine (Android/iPhone) — has proper Hindi and Gujarati voices.
+    TextToSpeech.stop().catch(() => {}).finally(() =>
+      TextToSpeech.speak({ text: clean, lang: bcp, rate: 0.95, pitch: 1, volume: 1, category: 'playback' }).catch(() => {}));
+    return;
+  }
+  if (!('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(clean);
   u.lang = bcp;
   const base = bcp.split('-')[0];
   const voice = voices.find((v) => v.lang?.replace('_', '-') === bcp) || voices.find((v) => v.lang?.startsWith(base));

@@ -54,3 +54,13 @@ export async function cancelAlert(id) {
   if (!isNative) return;
   try { await LocalNotifications.cancel({ notifications: [{ id }] }); } catch { /* ignore */ }
 }
+
+/** Open this app's page in the phone's Settings (to allow the microphone). Returns false on the website. */
+export async function openAppSettings() {
+  if (!isNative) return false;
+  try {
+    const { NativeSettings, AndroidSettings, IOSSettings } = await import('capacitor-native-settings');
+    await NativeSettings.open({ optionAndroid: AndroidSettings.ApplicationDetails, optionIOS: IOSSettings.App });
+    return true;
+  } catch { return false; }
+}

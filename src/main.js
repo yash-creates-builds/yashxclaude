@@ -6,13 +6,14 @@ import './style.css';
 
 import { getDishes, setDishCount, resetDishes, MIN_COUNT, MAX_COUNT } from './presets.js';
 import { load, save, remove } from './store.js';
-import { LANGS, VOICE, ordinal } from './i18n.js';
-import { unlockAudio, chime, startAlarm, stopAlarm, vibrate, speak, keepAwake, isAwake, hasVoiceFor } from './alerts.js';
+import { LANGS, VOICE } from './i18n.js';
+import { t, setLang, dishName } from './strings.js';
+import { unlockAudio, chime, startAlarm, stopAlarm, vibrate, speak, keepAwake, isAwake, hasVoiceFor, refreshVoiceSupport, voiceLang, voiceMissing } from './alerts.js';
 import { openMic } from './audio.js';
 import { WhistleDetector, buildParams, calibrate } from './detector.js';
 import { cookerSVG, puff } from './cooker.js';
 import { I } from './icons.js';
-import { isNative, prepareNotifications, scheduleAlert, cancelAlert } from './native.js';
+import { isNative, prepareNotifications, scheduleAlert, cancelAlert, openAppSettings } from './native.js';
 
 /*
   Look: warm storybook (cream, white cards, brown sheet, leaf + turmeric).
@@ -35,7 +36,8 @@ const state = {
   screen: 'home',
   dishes: getDishes(),
   selectedId: load('lastDish', 'dal'),
-  settings: { lang: 'hi', releaseOn: true, releaseMin: 10, sens: 'normal', ai: true, ...load('settings', {}) },
+  settings: { lang: null, releaseOn: true, releaseMin: 10, sens: 'normal', ai: true, ...load('settings', {}) },
+  mic: load('micOk', false) ? 'granted' : 'unknown', // granted | denied | unknown
   calib: load('calib', null),
   history: load('history', []),
   session: null,
@@ -57,9 +59,11 @@ const $ = (sel, root = app) => root.querySelector(sel);
 const $$ = (sel, root = app) => [...root.querySelectorAll(sel)];
 const selected = () => state.dishes.find((d) => d.id === state.selectedId) || state.dishes[0];
 const saveSettings = () => save('settings', state.settings);
-const fmtTime = (d) => new Date(d).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+const LOCALE = () => LANGS.find((l) => l.id === state.settings.lang)?.bcp ?? 'en-IN';
+const fmtTime = (d) => new Date(d).toLocaleTimeString(LOCALE(), { hour: 'numeric', minute: '2-digit' });
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const plural = (n) => (n === 1 ? 'whistle' : 'whistles');
+const plural = (n) => t('whistles', n);   // "3 whistles" / "3 सीटी" / "3 સીટી"
+const dn = (d) => dishName(d.id, d.name); // dish name in the chosen language
 const tick = () => vibrate(8); // tiny haptic on taps (Android)
 const DISH_BG = { dal: '#FFE08A', rice: '#CFE8F7', rajma: '#F9C4BC', chole: '#FAD3A5', aloo: '#D6EBC0', khichdi: '#E2D6F3', custom: '#F3EDE5' };
 const TABS = ['home', 'history', 'settings'];
@@ -74,7 +78,9 @@ function go(screen, { back = false } = {}) {
 
 function render() {
   cancelAnimationFrame(meterRaf);
-  const views = { home, history, settings, permission, listen, done, release, calibrate: calibrateView };
+  setLang(state.settings.lang || 'en');
+  document.documentElement.lang = LOCALE();
+  const views = { home, history, settings, permission, listen, done, release, calibrate: calibrateView, language };
   app.innerHTML = views[state.screen]();
   app.firstElementChild?.classList.add(state.navBack ? 'screen-back' : 'screen-in');
   state.navBack = false;
@@ -88,14 +94,14 @@ function bottomNav(active) {
       <span class="text-[14px] ${active === id ? 'font-bold' : 'font-semibold'}">${label}</span></button>`;
   return `<nav class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper" style="padding-bottom:env(safe-area-inset-bottom)">
     <div class="mx-auto flex max-w-md px-2 py-1">
-      ${item('home', I.pot(), 'Cook')}${item('history', I.history(), 'History')}${item('settings', I.gear(), 'Settings')}
+      ${item('home', I.pot(), t('tabCook'))}${item('history', I.history(), t('tabHistory'))}${item('settings', I.gear(), t('tabSettings'))}
     </div></nav>`;
 }
 const NAV_H = 'calc(72px + env(safe-area-inset-bottom))';
 
 function topBar(title, { back = false, sub = '' } = {}) {
   return `<header class="flex items-center gap-3 px-4 pb-2" style="padding-top:max(1rem,env(safe-area-inset-top))">
-    ${back ? `<button data-back class="tap flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-paper shadow-sm" aria-label="Back">${I.back('h-6 w-6')}</button>` : ''}
+    ${back ? `<button data-back class="tap flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-paper shadow-sm" aria-label="${t('back')}">${I.back('h-6 w-6')}</button>` : ''}
     <div class="min-w-0"><h1 class="text-[26px] font-extrabold leading-tight">${title}</h1>${sub ? `<p class="text-[16px] text-muted">${sub}</p>` : ''}</div>
   </header>`;
 }
@@ -150,13 +156,13 @@ function actionSheet({ title, text, actions }) {
   });
 }
 
-async function confirmSheet({ title, text, yes, no = 'Cancel', danger = false }) {
+async function confirmSheet({ title, text, yes, no = t('cancel'), danger = false }) {
   const v = await actionSheet({ title, text, actions: [{ label: yes, value: true, primary: !danger, danger }, { label: no, value: false }] });
   return v === true;
 }
 
 // Snackbar with an optional action (e.g. Undo), auto-hides.
-const PANEL_HINT = 'Missed a whistle? Tap <b class="mx-1">+</b> Wrong sound? Tap <b class="ml-1">−</b>';
+const PANEL_HINT = () => t('panelHint');
 
 function snackbar(text, action, onAction, ms = 6000) {
   document.querySelector('.snack')?.remove();
@@ -165,8 +171,8 @@ function snackbar(text, action, onAction, ms = 6000) {
   const slot = document.getElementById('panelMsg');
   if (slot) {
     slot.innerHTML = `<span class="snack flex w-full items-center gap-3 rounded-2xl bg-ink px-4 py-2 text-left text-cream"><span class="flex-1 text-[16px] font-semibold">${esc(text)}</span>${action ? `<button class="tap flex min-h-10 items-center gap-1.5 rounded-full px-2 text-[16px] font-extrabold text-haldi">${I.undo('h-5 w-5')}${esc(action)}</button>` : ''}</span>`;
-    slot.querySelector('button')?.addEventListener('click', () => { tick(); slot.innerHTML = PANEL_HINT; onAction?.(); });
-    snackTimer = setTimeout(() => { if (document.getElementById('panelMsg') === slot) slot.innerHTML = PANEL_HINT; }, ms);
+    slot.querySelector('button')?.addEventListener('click', () => { tick(); slot.innerHTML = PANEL_HINT(); onAction?.(); });
+    snackTimer = setTimeout(() => { if (document.getElementById('panelMsg') === slot) slot.innerHTML = PANEL_HINT(); }, ms);
     return;
   }
   const el = document.createElement('div');
@@ -187,12 +193,15 @@ function home() {
   <main class="relative overflow-hidden" style="padding-bottom:calc(170px + env(safe-area-inset-bottom))">
     <div class="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-leaf" aria-hidden="true"></div>
     <header class="relative px-5" style="padding-top:max(1.5rem,env(safe-area-inset-top))">
-      <h1 class="text-[44px] font-extrabold leading-none tracking-tight">Seeti</h1>
-      <p class="mt-2 max-w-[14rem] text-[17px] font-semibold text-muted">Cooker ki seeti, hum ginenge.</p>
+      <div class="flex items-start justify-between gap-3">
+        <h1 class="text-[44px] font-extrabold leading-none tracking-tight">Seeti</h1>
+        <button data-lang-quick class="tap relative z-10 flex min-h-12 items-center gap-1.5 rounded-full bg-paper px-4 text-[16px] font-bold shadow-sm" aria-label="${t('langTitle')}">${I.voice('h-5 w-5')}${LANGS.find((l) => l.id === state.settings.lang)?.label}</button>
+      </div>
+      <p class="mt-2 max-w-[15rem] text-[17px] font-semibold text-muted">${t('tagline')}</p>
     </header>
 
     <section class="mt-7 px-5">
-      <h2 class="text-[21px] font-extrabold">What are you cooking?</h2>
+      <h2 class="text-[21px] font-extrabold">${t('whatCooking')}</h2>
       <div class="mt-3 grid grid-cols-3 gap-x-3 gap-y-4" role="radiogroup" aria-label="Dish">
         ${state.dishes.map((x) => `
           <button class="dish tap text-left ${x.id === 'custom' ? 'col-span-3 flex items-center gap-4' : ''}" data-dish="${x.id}" role="radio" aria-checked="${x.id === d.id}">
@@ -201,27 +210,27 @@ function home() {
               <span class="relative text-[44px] leading-none">${x.emoji}</span>
               ${x.id === d.id ? `<span class="absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-ink text-cream">${I.check('h-4 w-4')}</span>` : ''}
             </span>
-            <span class="${x.id === 'custom' ? '' : 'mt-1.5 block'}"><span class="block text-[17px] font-bold leading-tight">${x.id === 'custom' ? 'Something else' : x.name}</span>
-            <span class="block text-[15px] font-semibold text-muted">${x.count} ${plural(x.count)}${x.id === 'custom' ? ' · set below' : ''}</span></span>
+            <span class="${x.id === 'custom' ? '' : 'mt-1.5 block'}"><span class="block text-[17px] font-bold leading-tight">${dn(x)}</span>
+            <span class="block text-[15px] font-semibold text-muted">${plural(x.count)}${x.id === 'custom' ? ` · ${t('setBelow')}` : ''}</span></span>
           </button>`).join('')}
       </div>
     </section>
 
     <section class="mx-5 mt-6 rounded-3xl bg-paper p-5 shadow-sm">
       <div class="flex items-baseline justify-between gap-2">
-        <h2 class="text-[21px] font-extrabold">How many whistles?</h2>
-        <span class="text-[15px] font-semibold text-muted">for ${esc(d.name)}</span>
+        <h2 class="text-[21px] font-extrabold">${t('howMany')}</h2>
+        <span class="text-[15px] font-semibold text-muted">${esc(t('forDish', dn(d)))}</span>
       </div>
-      <div class="mt-4">${stepper('data-step', d.count, '', 'One less whistle', 'One more whistle')}</div>
-      <p class="mt-3 text-[15px] text-muted">Seeti remembers this for next time.</p>
+      <div class="mt-4">${stepper('data-step', d.count, '', t('lessWhistle'), t('moreWhistle'))}</div>
+      <p class="mt-3 text-[15px] text-muted">${t('remembers')}</p>
     </section>
 
     <div class="fixed inset-x-0 z-20 px-5" style="bottom:calc(80px + env(safe-area-inset-bottom))">
       <div class="mx-auto max-w-md">
         <button data-start class="tap btn-primary flex w-full items-center gap-4 rounded-full p-2 pr-6 shadow-lg">
           <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-cream text-brown">${I.ear('h-7 w-7')}</span>
-          <span class="flex-1 text-left"><span class="block text-[20px] font-extrabold leading-tight">Start listening</span>
-          <span class="block text-[15px] font-semibold text-sand">${esc(d.name)} · ${d.count} ${plural(d.count)}</span></span>
+          <span class="flex-1 text-left"><span class="block text-[20px] font-extrabold leading-tight">${t('startListening')}</span>
+          <span class="block text-[15px] font-semibold text-sand">${esc(dn(d))} · ${plural(d.count)}</span></span>
           <span class="text-2xl" aria-hidden="true">→</span>
         </button>
       </div>
@@ -257,6 +266,7 @@ bind.home = () => {
     window.scrollTo({ top: y });
   }));
   $('[data-start]').addEventListener('click', () => { tick(); unlockAudio(); needMic(() => startSession()); });
+  $('[data-lang-quick]').addEventListener('click', () => { tick(); go('language'); });
 };
 
 /* ---------------------------------------------------------------- HISTORY */
@@ -265,32 +275,32 @@ function relDay(t) {
   const today = new Date();
   const y = new Date(); y.setDate(today.getDate() - 1);
   const same = (a, b) => a.toDateString() === b.toDateString();
-  return same(d, today) ? 'Today' : same(d, y) ? 'Yesterday' : d.toLocaleDateString([], { day: 'numeric', month: 'short' });
+  return same(d, today) ? t('today') : same(d, y) ? t('yesterday') : d.toLocaleDateString(LOCALE(), { day: 'numeric', month: 'short' });
 }
 
 function history() {
   const h = state.history;
   return `
   <main style="padding-bottom:calc(96px + env(safe-area-inset-bottom))">
-    ${topBar('History', { sub: 'Your recent cooking' })}
+    ${topBar(t('tabHistory'), { sub: t('historySub') })}
     ${h.length ? `<section class="mx-4 mt-2 overflow-hidden rounded-3xl bg-paper shadow-sm">
       ${h.map((e, i) => {
         const dish = state.dishes.find((x) => x.id === e.dishId) || { emoji: '🍲', name: e.name, id: 'custom' };
         return `<div class="flex items-center gap-3 px-4 py-3 ${i ? 'border-t border-line' : ''}">
           <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-3xl" style="background:${DISH_BG[dish.id] || DISH_BG.custom}">${dish.emoji}</span>
           <div class="min-w-0 flex-1">
-            <p class="text-[19px] font-bold leading-tight">${esc(e.name)}</p>
-            <p class="text-[15px] text-muted">${e.count} ${plural(e.count)} · ${relDay(e.at)} ${fmtTime(e.at)}</p>
+            <p class="text-[19px] font-bold leading-tight">${esc(dishName(e.dishId, e.name))}</p>
+            <p class="text-[15px] text-muted">${plural(e.count)} · ${relDay(e.at)} ${fmtTime(e.at)}</p>
           </div>
-          <button data-again="${i}" class="tap btn-soft min-h-12 shrink-0 rounded-full px-4 text-[16px] font-bold" aria-label="Cook ${esc(e.name)} again">Again</button>
+          <button data-again="${i}" class="tap btn-soft min-h-12 shrink-0 rounded-full px-4 text-[16px] font-bold" aria-label="${t('again')}: ${esc(dishName(e.dishId, e.name))}">${t('again')}</button>
         </div>`;
       }).join('')}
     </section>` : `
     <section class="mx-4 mt-6 rounded-3xl bg-paper p-6 text-center shadow-sm">
       <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-mist text-muted">${I.history('h-8 w-8')}</span>
-      <h2 class="mt-3 text-[21px] font-extrabold">Nothing here yet</h2>
-      <p class="mt-1 text-[17px] text-muted">When you finish cooking, it shows up here. Next time, tap <b>Cook again</b> to start in one tap.</p>
-      <button data-tab-go="home" class="tap btn-primary mt-5 min-h-14 rounded-full px-6 text-[18px] font-bold">Start cooking</button>
+      <h2 class="mt-3 text-[21px] font-extrabold">${t('emptyTitle')}</h2>
+      <p class="mt-1 text-[17px] text-muted">${t('emptyText')}</p>
+      <button data-tab-go="home" class="tap btn-primary mt-5 min-h-14 rounded-full px-6 text-[18px] font-bold">${t('startCooking')}</button>
     </section>`}
     ${bottomNav('history')}
   </main>`;
@@ -328,23 +338,24 @@ function settings() {
   const st = state.settings;
   return `
   <main style="padding-bottom:calc(96px + env(safe-area-inset-bottom))">
-    ${topBar('Settings')}
+    ${topBar(t('tabSettings'))}
     <div class="mt-2 space-y-3 px-4">
-      ${settingCard('Voice language', 'Seeti says the count out loud.', '',
-        segmented('lang', st.lang, LANGS.map((l) => [l.id, l.label]), 'Voice language'))}
-      ${settingCard("Learn my cooker's whistle",
-        state.calib ? '<span class="font-bold text-leaf">✓ Done.</span> Seeti knows your cooker.' : 'Optional, 1 minute. Seeti listens to one whistle and counts better after that.',
-        '', `<button data-go="calibrate" class="tap btn-primary min-h-12 rounded-full px-6 text-[17px] font-bold">${state.calib ? 'Do it again' : 'Start'}</button>`)}
-      ${settingCard('Safe-to-open timer', "After the gas is off, steam is still inside. Seeti waits, then tells you when it's safe to open the lid.",
-        toggle('releaseOn', st.releaseOn, 'Safe-to-open timer'),
-        st.releaseOn ? stepper('data-rel', st.releaseMin, 'min', 'Less time', 'More time') : '')}
-      ${settingCard('Where is your phone?', 'Helps Seeti hear the right sounds.', '',
-        segmented('sens', st.sens, [['low', 'Noisy kitchen'], ['normal', 'Near cooker'], ['high', 'Far away']], 'Phone position'))}
-      ${settingCard('Smart listening', 'A free AI helper double-checks each whistle. Needs about 15 MB of internet once.',
-        toggle('ai', st.ai, 'Smart listening'))}
-      ${settingCard('Reset dish whistles', 'Go back to the usual numbers (Dal 3, Rice 2…).', '',
-        '<button data-reset class="tap btn-soft min-h-12 rounded-full px-6 text-[17px] font-bold">Reset</button>')}
-      <p class="flex items-center gap-2 px-1 pb-2 text-[15px] text-muted">${I.lock('h-5 w-5 shrink-0')} Nothing is recorded or uploaded. Sound is checked on your phone only.</p>
+      ${settingCard(t('langTitle'), t('langSub'), '',
+        segmented('lang', st.lang, LANGS.map((l) => [l.id, l.label]), t('langTitle'))
+        + (voiceMissing(st.lang) ? `<p class="mt-3 rounded-2xl bg-mist p-3 text-[15px] text-ink-2">${t('voiceMissing', LANGS.find((l) => l.id === st.lang)?.label)}</p>` : '')
+        + `<button data-voice-test class="tap btn-soft mt-3 flex min-h-12 items-center gap-2 rounded-full px-5 text-[16px] font-bold">${I.voice('h-5 w-5')}${t('hearSample')}</button>`)}
+      ${micCard()}
+      ${settingCard(t('calibTitle'), state.calib ? t('calibDone') : t('calibSub'),
+        '', `<button data-go="calibrate" class="tap btn-primary min-h-12 rounded-full px-6 text-[17px] font-bold">${state.calib ? t('doAgain') : t('start')}</button>`)}
+      ${settingCard(t('safeTitle'), t('safeSub'),
+        toggle('releaseOn', st.releaseOn, t('safeTitle')),
+        st.releaseOn ? stepper('data-rel', st.releaseMin, t('min'), t('lessTime'), t('moreTime')) : '')}
+      ${settingCard(t('phoneTitle'), t('phoneSub'), '',
+        segmented('sens', st.sens, [['low', t('sensLow')], ['normal', t('sensNormal')], ['high', t('sensHigh')]], t('phoneTitle')))}
+      ${settingCard(t('aiTitle'), t('aiSub'), toggle('ai', st.ai, t('aiTitle')))}
+      ${settingCard(t('resetTitle'), t('resetSub'), '',
+        `<button data-reset class="tap btn-soft min-h-12 rounded-full px-6 text-[17px] font-bold">${t('reset')}</button>`)}
+      <p class="flex items-center gap-2 px-1 pb-2 text-[15px] text-muted">${I.lock('h-5 w-5 shrink-0')} ${t('privacyNote')}</p>
     </div>
     ${bottomNav('settings')}
   </main>`;
@@ -353,13 +364,17 @@ function settings() {
 bind.settings = () => {
   bindTabs();
   const rerender = () => { const y = window.scrollY; state.navBack = null; app.innerHTML = settings(); bind.settings(); window.scrollTo({ top: y }); };
+  const before = state.mic;
+  checkMicPermission().then((m) => { if (m !== before && state.screen === 'settings') rerender(); });
   $$('[data-seg]').forEach((b) => b.addEventListener('click', () => {
     tick();
     state.settings[b.dataset.seg] = b.dataset.val;
     saveSettings();
     rerender();
-    if (b.dataset.seg === 'lang') { unlockAudio(); speak(VOICE[state.settings.lang].count(1), state.settings.lang); }
+    if (b.dataset.seg === 'lang') { unlockAudio(); sayLang(state.settings.lang); refreshVoiceSupport().then(rerender); }
   }));
+  $('[data-voice-test]').addEventListener('click', () => { tick(); unlockAudio(); sayLang(state.settings.lang); });
+  bindMicCard(rerender);
   $$('[data-toggle]').forEach((b) => b.addEventListener('click', () => {
     tick();
     state.settings[b.dataset.toggle] = !state.settings[b.dataset.toggle];
@@ -373,13 +388,81 @@ bind.settings = () => {
     rerender();
   }));
   $('[data-reset]').addEventListener('click', async () => {
-    if (!(await confirmSheet({ title: 'Reset all dishes?', text: 'Whistle numbers go back to the usual ones.', yes: 'Yes, reset' }))) return;
+    if (!(await confirmSheet({ title: t('resetConfirmTitle'), text: t('resetConfirmText'), yes: t('yesReset') }))) return;
     resetDishes();
     state.dishes = getDishes();
     rerender();
-    snackbar('Dish whistles reset');
+    snackbar(t('resetDone'));
   });
   $('[data-go="calibrate"]').addEventListener('click', () => { tick(); needMic(() => go('calibrate')); });
+};
+
+// Microphone card: shows whether Seeti may use the mic, with buttons to allow it or open the phone's settings.
+function micCard() {
+  const m = state.mic;
+  const sub = m === 'granted' ? t('micAllowed') : m === 'denied' ? t('micBlocked') : t('micAsk');
+  const btn = (attr, label, primary) => `<button ${attr} class="tap ${primary ? 'btn-primary' : 'btn-soft'} min-h-12 rounded-full px-5 text-[16px] font-bold">${label}</button>`;
+  const buttons = [
+    m !== 'granted' ? btn('data-mic-allow', t('micAllowBtn'), true) : '',
+    isNative ? btn('data-mic-settings', t('micOpenSettings'), m === 'denied') : '',
+  ].join('');
+  const help = isNative ? (m === 'denied' ? t('micSettingsHelp') : '') : t('micWebHelp');
+  return settingCard(t('micTitle'), sub, `<span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-mist">${I.mic('h-6 w-6')}</span>`,
+    `${buttons ? `<div class="flex flex-wrap gap-2">${buttons}</div>` : ''}${help ? `<p class="mt-3 text-[15px] text-muted">${help}</p>` : ''}`);
+}
+
+async function checkMicPermission() {
+  try {
+    const p = await navigator.permissions?.query({ name: 'microphone' });
+    if (p?.state === 'granted') state.mic = 'granted';
+    else if (p?.state === 'denied') state.mic = 'denied';
+  } catch { /* not supported everywhere */ }
+  return state.mic;
+}
+
+function bindMicCard(rerender) {
+  $('[data-mic-allow]')?.addEventListener('click', async () => {
+    tick();
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ audio: true });
+      s.getTracks().forEach((tr) => tr.stop());
+      save('micOk', true);
+      state.mic = 'granted';
+    } catch (e) {
+      snackbar(micErrorText(e));
+    }
+    rerender();
+  });
+  $('[data-mic-settings]')?.addEventListener('click', () => { tick(); openAppSettings(); });
+}
+
+/* ------------------------------------------------------------- LANGUAGE (first launch + home button) */
+function language() {
+  const samples = { hi: 'नमस्ते 🙏', en: 'Hello 👋', gu: 'નમસ્તે 🙏' };
+  return `
+  <main class="flex min-h-dvh flex-col px-5" style="padding-top:max(1.5rem,env(safe-area-inset-top));padding-bottom:max(1.5rem,env(safe-area-inset-bottom))">
+    ${state.settings.lang ? `<button data-back class="tap flex h-12 w-12 items-center justify-center rounded-full bg-paper shadow-sm" aria-label="${t('back')}">${I.back('h-6 w-6')}</button>` : ''}
+    <div class="mx-auto mt-6 w-40 overflow-hidden rounded-3xl bg-[#FFD98E]">${cookerSVG({ flame: true })}</div>
+    <h1 class="mt-6 text-center text-[26px] font-extrabold leading-snug">अपनी भाषा चुनें<br>Choose your language<br>તમારી ભાષા પસંદ કરો</h1>
+    <div class="mt-6 grid gap-3">
+      ${LANGS.map((l) => `<button data-pick-lang="${l.id}" class="tap flex min-h-16 items-center justify-between rounded-3xl px-6 text-left ${state.settings.lang === l.id ? 'btn-primary' : 'bg-paper shadow-sm'}">
+        <span class="text-[24px] font-extrabold">${l.label}</span><span class="text-[17px] font-semibold opacity-80">${samples[l.id]}</span></button>`).join('')}
+    </div>
+    <p class="mt-auto pt-6 text-center text-[15px] text-muted">${state.settings.lang ? t('chooseLangSub') : 'बाद में बदल सकते हैं · You can change it later · પછી બદલી શકો છો'}</p>
+  </main>`;
+}
+
+bind.language = () => {
+  $('[data-back]')?.addEventListener('click', () => go('home', { back: true }));
+  $$('[data-pick-lang]').forEach((b) => b.addEventListener('click', async () => {
+    tick();
+    unlockAudio();
+    state.settings.lang = b.dataset.pickLang;
+    saveSettings();
+    await refreshVoiceSupport();
+    sayLang(state.settings.lang);
+    go('home', { back: true });
+  }));
 };
 
 /* ------------------------------------------------------------- PERMISSION */
@@ -390,7 +473,7 @@ async function needMic(next) {
   let granted = load('micOk', false);
   try {
     const p = await navigator.permissions?.query({ name: 'microphone' });
-    if (p) granted = p.state === 'granted';
+    if (p) { granted = p.state === 'granted'; if (p.state === 'denied') state.mic = 'denied'; }
   } catch { /* not supported everywhere */ }
   if (granted) return next();
   afterPermission = next;
@@ -402,19 +485,20 @@ function permission() {
     <div><p class="text-[19px] font-extrabold">${title}</p><p class="text-[17px] text-muted">${text}</p></div></li>`;
   return `
   <main class="flex min-h-dvh flex-col">
-    ${topBar('Allow microphone', { back: true })}
+    ${topBar(t('permTitle'), { back: true })}
     <div class="flex flex-1 flex-col px-5">
       <div class="mx-auto mt-2 w-48 overflow-hidden rounded-3xl bg-[#FFD98E]">${cookerSVG({ flame: false })}</div>
-      <h2 class="mt-5 text-center text-[26px] font-extrabold leading-tight">Seeti needs to hear your cooker</h2>
+      <h2 class="mt-5 text-center text-[26px] font-extrabold leading-tight">${t('permHead')}</h2>
       <ul class="mt-6 space-y-5">
-        ${row(I.bell(), 'Why?', 'To hear each whistle and count it for you.')}
-        ${row(I.lock(), 'Private', 'Nothing is recorded, saved or sent anywhere.')}
-        ${row(I.phone(), 'Keep Seeti open', 'Leave the app on the screen while cooking.')}
+        ${row(I.bell(), t('whyT'), t('whyX'))}
+        ${row(I.lock(), t('privT'), t('privX'))}
+        ${row(I.phone(), t('openT'), t('openX'))}
       </ul>
       <p id="permErr" class="mt-5 hidden rounded-2xl bg-[#FDECEA] p-4 text-[17px] text-[#B3121C]"></p>
+      ${isNative ? `<button data-open-settings class="tap btn-soft mt-3 hidden min-h-12 rounded-full px-5 text-[17px] font-bold">${t('micOpenSettings')}</button>` : ''}
       <div class="mt-auto py-5" style="padding-bottom:max(1.25rem,env(safe-area-inset-bottom))">
-        <button data-allow class="tap btn-primary min-h-14 w-full rounded-full text-[20px] font-extrabold">Allow microphone</button>
-        <p class="mt-3 text-center text-[15px] text-muted">Your phone will ask. Tap <b>Allow</b>.</p>
+        <button data-allow class="tap btn-primary min-h-14 w-full rounded-full text-[20px] font-extrabold">${t('permTitle')}</button>
+        <p class="mt-3 text-center text-[15px] text-muted">${t('phoneWillAsk')}</p>
       </div>
     </div>
   </main>`;
@@ -429,6 +513,7 @@ bind.permission = () => {
       const s = await navigator.mediaDevices.getUserMedia({ audio: true });
       s.getTracks().forEach((t) => t.stop());
       save('micOk', true);
+      state.mic = 'granted';
       const next = afterPermission;
       afterPermission = null;
       next ? next() : go('home');
@@ -436,17 +521,19 @@ bind.permission = () => {
       const el = $('#permErr');
       el.classList.remove('hidden');
       el.textContent = micErrorText(e);
+      if (e?.name === 'NotAllowedError') $('[data-open-settings]')?.classList.remove('hidden');
     }
   });
+  $('[data-open-settings]')?.addEventListener('click', () => { tick(); openAppSettings(); });
 };
 
 function micErrorText(e) {
-  if (PREVIEW) return 'This is a design preview, so the mic is off here. Tap "Count by hand" to try the app.';
-  if (!window.isSecureContext) return 'The mic only works on a secure link (starting with https://).';
-  if (e?.name === 'NotAllowedError') return 'The mic is blocked. Open phone Settings → your browser → Microphone → Allow. Then try again.';
-  if (e?.name === 'NotFoundError') return 'No microphone was found on this phone.';
-  if (e?.name === 'NotReadableError') return 'Another app is using the mic (a call or voice note). Close it and try again.';
-  return 'Could not start the mic. Please try again.';
+  if (PREVIEW) return t('errPreview');
+  if (!window.isSecureContext) return t('errSecure');
+  if (e?.name === 'NotAllowedError') { state.mic = 'denied'; save('micOk', false); return isNative ? t('errBlocked') : `${t('errBlocked')} ${t('micWebHelp')}`; }
+  if (e?.name === 'NotFoundError') return t('errNotFound');
+  if (e?.name === 'NotReadableError') return t('errBusy');
+  return t('errGeneric');
 }
 
 /* --------------------------------------------------------------- SESSION */
@@ -454,7 +541,10 @@ const newCooker = (dish, target) => ({ dish, target, count: 0, finishedAt: null,
 const openCookers = (s = state.session) => s.cookers.map((c, i) => i).filter((i) => s.cookers[i].count < s.cookers[i].target);
 const isMulti = (s = state.session) => s.cookers.length > 1;
 const say = (text) => speak(text, state.settings.lang);
-const V = () => VOICE[state.settings.lang];
+const V = () => VOICE[voiceLang(state.settings.lang)];
+// Dish name in the language the voice will actually speak.
+const sayDish = (d) => { const vl = voiceLang(state.settings.lang); setLang(vl); const n = dn(d); setLang(state.settings.lang || 'en'); return n; };
+const sayLang = (lang) => speak(VOICE[voiceLang(lang)].count(1), voiceLang(lang));
 
 let watchTimer = null;
 let releaseTicker = null;
@@ -472,13 +562,14 @@ async function startSession(targetOverride) {
   try {
     mic = await openMic();
     save('micOk', true);
+    state.mic = 'granted';
   } catch (e) {
     state.session.error = micErrorText(e);
     render();
     return;
   }
   mic.stream.getAudioTracks()[0]?.addEventListener('ended', () => {
-    if (state.screen === 'listen') addNote('The phone stopped the mic. Tap Stop and start again.');
+    if (state.screen === 'listen') addNote(t('noteMicStopped'));
   });
   detector = new WhistleDetector(mic, buildParams(state.calib, state.settings.sens), {
     onWhistle: ({ source, at }) => onDetected(source, at),
@@ -493,7 +584,7 @@ async function startSession(targetOverride) {
   watchTimer = setInterval(watchdog, 1000);
   try {
     const b = await navigator.getBattery?.();
-    if (b && !b.charging && b.level < 0.15) addNote('Battery low. Plug in so Seeti keeps listening.');
+    if (b && !b.charging && b.level < 0.15) addNote(t('noteBattery'));
   } catch { /* not supported */ }
 }
 
@@ -510,9 +601,7 @@ async function startAiLayer() {
   } catch (e) {
     console.warn('AI layer unavailable', e);
     state.aiStatus = 'error';
-    if (!PREVIEW) addNote(navigator.onLine
-      ? 'Smart listening could not start on this phone. Normal listening still works.'
-      : 'Smart listening needs internet once. Normal listening still works.');
+    if (!PREVIEW) addNote(navigator.onLine ? t('noteAiFail') : t('noteAiOffline'));
   }
   updateStatus();
 }
@@ -549,8 +638,8 @@ function watchdog() {
   if (L.deadFor >= 30 && !s.flags.dead) {
     s.flags.dead = true;
     vibrate([300, 100, 300]);
-    addNote("I can't hear anything. Is something covering the mic?");
-    snackbar("I can't hear anything. Check the mic.");
+    addNote(t('noteDead'));
+    snackbar(t('snackDead'));
   } else if (L.deadFor === 0) {
     s.flags.dead = false;
   }
@@ -579,39 +668,39 @@ async function nudgeSheet() {
   chime();
   say(V().noWhistle);
   const v = await actionSheet({
-    title: 'No whistle yet',
-    text: 'Is the gas on? Is the phone near the cooker?',
+    title: t('nudgeTitle'),
+    text: t('nudgeText'),
     actions: [
-      { label: 'Keep listening', value: 'keep', primary: true },
-      { label: 'Move phone closer', value: 'closer' },
-      { label: 'Count by hand', value: 'hand' },
+      { label: t('keepListening'), value: 'keep', primary: true },
+      { label: t('moveCloser'), value: 'closer' },
+      { label: t('countByHand'), value: 'hand' },
     ],
   });
-  if (v === 'closer') snackbar('Keep the phone 1–2 metres from the cooker, mic facing it.');
+  if (v === 'closer') snackbar(t('closerTip'));
   if (v === 'hand') {
     stopListening();
     state.session.phase = 'manual';
     keepAwake(true);
     render();
-    addNote('Counting by hand. Tap +1 for each whistle.');
+    addNote(t('noteByHand'));
   }
 }
 
 async function noisySheet() {
   vibrate(200);
   const v = await actionSheet({
-    title: "It's very noisy",
-    text: 'I may miss a whistle or count a wrong sound. A stricter setting can help.',
+    title: t('noisyTitle'),
+    text: t('noisyText'),
     actions: [
-      { label: 'Use "Noisy kitchen" setting', value: 'low', primary: true },
-      { label: 'Keep as it is', value: 'keep' },
+      { label: t('useNoisy'), value: 'low', primary: true },
+      { label: t('keepAsIs'), value: 'keep' },
     ],
   });
   if (v === 'low') {
     state.settings.sens = 'low';
     saveSettings();
     detector?.setParams(buildParams(state.calib, 'low'));
-    snackbar('Switched to Noisy kitchen');
+    snackbar(t('switchedNoisy'));
   }
 }
 
@@ -641,15 +730,15 @@ function askWhich(source, at, fromChip = false) {
   if (!fromChip) { chime(); say(V().which); }
   const el = document.createElement('div');
   el.className = 'sheet-bg fixed inset-0 z-40 flex items-end justify-center bg-ink/40';
-  el.innerHTML = `<div class="sheet w-full max-w-md rounded-t-[32px] bg-paper px-6 pt-3 text-ink" role="dialog" aria-modal="true" aria-label="Which cooker whistled?" style="padding-bottom:max(1.5rem,env(safe-area-inset-bottom))">
+  el.innerHTML = `<div class="sheet w-full max-w-md rounded-t-[32px] bg-paper px-6 pt-3 text-ink" role="dialog" aria-modal="true" aria-label="${t('whichTitle')}" style="padding-bottom:max(1.5rem,env(safe-area-inset-bottom))">
     <div class="mx-auto mb-4 h-1.5 w-12 rounded-full bg-sand"></div>
-    <h2 class="text-[24px] font-extrabold">Which cooker whistled?</h2>
+    <h2 class="text-[24px] font-extrabold">${t('whichTitle')}</h2>
     <div class="mt-4 grid grid-cols-2 gap-3">
       ${open.map((i) => { const c = s.cookers[i]; return `<button data-pick="${i}" class="tap flex flex-col items-center gap-1 rounded-3xl p-4" style="background:${DISH_BG[c.dish.id] || DISH_BG.custom}">
-        <span class="text-[44px] leading-none">${c.dish.emoji}</span><span class="text-[19px] font-extrabold">${esc(c.dish.name)}</span><span class="text-[15px] font-semibold text-ink-2">${c.count} of ${c.target}</span></button>`; }).join('')}
+        <span class="text-[44px] leading-none">${c.dish.emoji}</span><span class="text-[19px] font-extrabold">${esc(dn(c.dish))}</span><span class="text-[15px] font-semibold text-ink-2">${t('ofN', c.count, c.target)}</span></button>`; }).join('')}
     </div>
-    <button data-pick="none" class="tap btn-soft mt-3 min-h-14 w-full rounded-full text-[18px] font-bold">Neither, it wasn't a whistle</button>
-    ${fromChip ? '' : '<p class="mt-3 text-center text-[15px] text-muted">No answer in 15 seconds? I\'ll keep it for later.</p>'}
+    <button data-pick="none" class="tap btn-soft mt-3 min-h-14 w-full rounded-full text-[18px] font-bold">${t('neither')}</button>
+    ${fromChip ? '' : `<p class="mt-3 text-center text-[15px] text-muted">${t('whichLater')}</p>`}
   </div>`;
   document.body.appendChild(el);
   whichSheet = { el, timer: null };
@@ -674,13 +763,13 @@ function countWhistle(i, source = 'sound', at = new Date(), chosen = false) {
   puff($('#liveCooker'));
   updateCount(true);
   renderLog();
-  const prefix = isMulti() ? `${c.dish.name}. ` : '';
+  const prefix = isMulti() ? `${sayDish(c.dish)}. ` : '';
   if (c.count >= c.target) { cookerDone(i); return; }
   chime();
   const left = c.target - c.count;
   setTimeout(() => say(prefix + V().count(c.count) + (left === 1 ? '. ' + V().oneLeft : '')), 350);
   if (source !== 'manual' && !chosen) {
-    snackbar(`${isMulti() ? c.dish.name + ': ' : ''}${ordinal(c.count)} whistle counted`, 'Undo', () => undoWhistle(i));
+    snackbar(`${isMulti() ? dn(c.dish) + ': ' : ''}${t('counted', t('nth', c.count))}`, t('undo'), () => undoWhistle(i));
   }
 }
 
@@ -710,10 +799,9 @@ function cookerDone(i) {
   addHistory(c, s);
   if (!openCookers().length) stopListening();
   queueAlarm({
-    title: { hi: 'Gas band karo!', en: 'Turn off the gas!', gu: 'ગેસ બંધ કરો!' },
-    sub: 'Turn off the gas!',
+    title: 'gasOffTitle',
     kind: 'gasOff',
-    dish: c.dish.name,
+    dish: c.dish,
     onStop: () => afterGasOff(i),
   });
 }
@@ -723,7 +811,7 @@ function afterGasOff(i) {
   const c = s.cookers[i];
   if (state.settings.releaseOn) {
     c.releaseEnd = Date.now() + state.settings.releaseMin * 60_000;
-    scheduleAlert(100 + i, `${c.dish.name}: safe to open now`, 'The pressure is out. Check the cooker, then open it.', new Date(c.releaseEnd));
+    scheduleAlert(100 + i, t('safeNotifTitle', dn(c.dish)), t('safeNotifBody'), new Date(c.releaseEnd));
   } else c.released = true;
   if (!isMulti()) {
     if (c.releaseEnd) { keepAwake(true); go('release'); } else { endSession(); go('done'); }
@@ -748,10 +836,9 @@ function startReleaseTicker() {
       if (left <= 0) {
         c.released = true;
         queueAlarm({
-          title: { hi: 'Cooker khol sakte ho!', en: 'Safe to open now!', gu: 'કૂકર ખોલી શકો!' },
-          sub: 'Safe to open now!',
+          title: 'openNowTitle',
           kind: 'released',
-          dish: c.dish.name,
+          dish: c.dish,
           onStop: () => { renderCards(); maybeAllDone(); },
         });
       }
@@ -771,14 +858,14 @@ const fmtLeft = (ms) => { const t = Math.max(0, ms); return `${String(Math.floor
 /* ---------------------------------------------------------------- LISTEN */
 function logList(log) {
   const multi = isMulti();
-  if (!log.length) return `<p class="py-2 text-[16px] text-sand">Each whistle shows up here with its time.</p>`;
+  if (!log.length) return `<p class="py-2 text-[16px] text-sand">${t('emptyLog')}</p>`;
   return `<ol class="space-y-2">${log.map((e, i) => {
     const fresh = i === log.length - 1 ? 'arrive' : '';
     if (e.type === 'note') return `<li class="${fresh} rounded-2xl bg-brown-2 px-4 py-2.5 text-[16px] text-cream">${esc(e.text)}</li>`;
     const dish = multi ? state.session.cookers[e.ci].dish : null;
     return `<li class="${fresh} flex items-center gap-3 rounded-2xl bg-brown-2 px-4 py-2.5">
         <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-haldi text-ink">${dish ? `<span class="text-[17px]">${dish.emoji}</span>` : I.check('h-5 w-5')}</span>
-        <span class="flex-1 text-[18px] font-bold">${dish ? `${esc(dish.name)} · ` : ''}${ordinal(e.n)} whistle${e.source === 'manual' ? ' <span class="text-[15px] font-semibold text-sand">· by you</span>' : ''}</span>
+        <span class="flex-1 text-[18px] font-bold">${dish ? `${esc(dn(dish))} · ` : ''}${t('nth', e.n)}${e.source === 'manual' ? ` <span class="text-[15px] font-semibold text-sand">· ${t('byYou')}</span>` : ''}</span>
         <span class="text-[15px] text-sand">${fmtTime(e.time)}</span>
       </li>`;
   }).join('')}</ol>`;
@@ -786,21 +873,21 @@ function logList(log) {
 
 function cookerCard(c, i) {
   const open = c.count < c.target;
-  const status = open ? `${c.target - c.count} to go`
-    : c.released ? 'Ready ✓'
-    : c.releaseEnd ? `Safe in <span data-rel-left="${i}" class="tabular-nums">${fmtLeft(c.releaseEnd - Date.now())}</span>`
-    : 'Gas off now';
+  const status = open ? t('toGo', c.target - c.count)
+    : c.released ? t('ready')
+    : c.releaseEnd ? t('safeIn', `<span data-rel-left="${i}" class="tabular-nums">${fmtLeft(c.releaseEnd - Date.now())}</span>`)
+    : t('gasOffNow');
   return `<div class="rounded-[28px] bg-paper p-4 text-ink ${open ? '' : 'ring-4 ring-leaf'}">
     <div class="flex items-center gap-2">
       <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-2xl" style="background:${DISH_BG[c.dish.id] || DISH_BG.custom}">${c.dish.emoji}</span>
-      <span class="min-w-0 truncate text-[19px] font-extrabold">${esc(c.dish.name)}</span>
+      <span class="min-w-0 truncate text-[19px] font-extrabold">${esc(dn(c.dish))}</span>
     </div>
     <p class="mt-3 leading-none"><span class="text-[64px] font-extrabold tabular-nums">${c.count}</span><span class="text-[22px] font-extrabold text-muted"> / ${c.target}</span></p>
     <div class="mt-3">${segProgress(c.count, c.target, false, true)}</div>
     <p class="mt-2 text-[16px] font-bold text-ink-2">${status}</p>
     ${open ? `<div class="mt-3 grid grid-cols-2 gap-2">
-      <button data-cminus="${i}" class="tap btn-soft flex h-12 items-center justify-center rounded-xl text-2xl font-bold" aria-label="Remove one whistle from ${esc(c.dish.name)}">−</button>
-      <button data-cplus="${i}" class="tap btn-soft flex h-12 items-center justify-center rounded-xl text-2xl font-bold" aria-label="Add one whistle to ${esc(c.dish.name)}">+</button></div>` : ''}
+      <button data-cminus="${i}" class="tap btn-soft flex h-12 items-center justify-center rounded-xl text-2xl font-bold" aria-label="− ${esc(dn(c.dish))}">−</button>
+      <button data-cplus="${i}" class="tap btn-soft flex h-12 items-center justify-center rounded-xl text-2xl font-bold" aria-label="+ ${esc(dn(c.dish))}">+</button></div>` : ''}
   </div>`;
 }
 
@@ -812,7 +899,7 @@ function renderCards() {
   if (chip && s) {
     chip.classList.toggle('hidden', !s.unassigned || !openCookers().length);
     chip.classList.toggle('flex', !!s.unassigned && !!openCookers().length);
-    chip.querySelector('span').textContent = `${s.unassigned} whistle${s.unassigned === 1 ? '' : 's'} not assigned · tap to choose`;
+    chip.querySelector('span').textContent = t('unassigned', s.unassigned);
   }
 }
 
@@ -828,14 +915,15 @@ function listen() {
   if (s.error) {
     return `
     <main class="flex min-h-dvh flex-col">
-      ${topBar(esc(s.cookers[0].dish.name), { back: true })}
+      ${topBar(esc(dn(s.cookers[0].dish)), { back: true })}
       <div class="flex flex-1 flex-col px-5">
         <span class="mx-auto mt-4 flex h-20 w-20 items-center justify-center rounded-full bg-[#FDECEA] text-[#B3121C]">${I.mic('h-10 w-10')}</span>
-        <h2 class="mt-4 text-center text-[24px] font-extrabold">The mic did not start</h2>
+        <h2 class="mt-4 text-center text-[24px] font-extrabold">${t('micDidNotStart')}</h2>
         <p class="mt-2 text-center text-[18px] text-ink-2">${esc(s.error)}</p>
         <div class="mt-auto grid gap-3 py-5" style="padding-bottom:max(1.25rem,env(safe-area-inset-bottom))">
-          <button data-manual class="tap btn-primary min-h-14 rounded-full text-[19px] font-extrabold">Count by hand</button>
-          <button data-retry class="tap btn-soft min-h-14 rounded-full text-[18px] font-bold">Try the mic again</button>
+          <button data-manual class="tap btn-primary min-h-14 rounded-full text-[19px] font-extrabold">${t('countByHand')}</button>
+          ${isNative && state.mic === 'denied' ? `<button data-open-settings class="tap btn-soft min-h-14 rounded-full text-[18px] font-bold">${t('micOpenSettings')}</button>` : ''}
+          <button data-retry class="tap btn-soft min-h-14 rounded-full text-[18px] font-bold">${t('tryMicAgain')}</button>
         </div>
       </div>
     </main>`;
@@ -849,8 +937,8 @@ function listen() {
   <main class="flex min-h-dvh flex-col bg-brown text-cream">
     <div class="relative overflow-hidden bg-[#FFD98E]">
       <div class="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-4" style="padding-top:max(.75rem,env(safe-area-inset-top))">
-        <button data-stop class="tap flex min-h-12 items-center gap-2 rounded-full bg-white/90 px-4 text-[17px] font-bold text-ink shadow-sm" aria-label="Stop listening">${I.back('h-5 w-5')} Stop</button>
-        <span id="aiBadge" class="hidden rounded-full bg-white/90 px-3 py-2 text-[14px] font-bold text-ink shadow-sm">✦ Smart listening</span>
+        <button data-stop class="tap flex min-h-12 items-center gap-2 rounded-full bg-white/90 px-4 text-[17px] font-bold text-ink shadow-sm" aria-label="${t('stop')}">${I.back('h-5 w-5')} ${t('stop')}</button>
+        <span id="aiBadge" class="hidden rounded-full bg-white/90 px-3 py-2 text-[14px] font-bold text-ink shadow-sm">${t('smartBadge')}</span>
       </div>
       <div class="absolute inset-x-0 bottom-0 border-t-[3px] border-ink bg-brown-3" style="height:calc(32px + ${multi ? 'min(240px, 26dvh)' : 'min(290px, 30dvh)'} * 0.1)" aria-hidden="true"></div>
       <div id="cookerWrap" class="relative mx-auto w-full pb-8 pt-14" style="max-width:${multi ? 'min(240px, 26dvh)' : 'min(290px, 30dvh)'}">${cookerSVG({ scene: true, id: 'liveCooker' })}</div>
@@ -859,17 +947,17 @@ function listen() {
     <section class="relative -mt-10 flex-1 rounded-t-[36px] bg-brown px-6 pt-7" style="padding-bottom:calc(${multi ? 32 : 168}px + env(safe-area-inset-bottom))">
       ${multi ? `
         <div class="flex items-center justify-between gap-4">
-          <div><h1 class="text-[30px] font-extrabold leading-tight">Two cookers</h1>
-          <p class="text-[17px] font-semibold text-sand">Seeti asks which one whistled.</p></div>
+          <div><h1 class="text-[30px] font-extrabold leading-tight">${t('twoCookers')}</h1>
+          <p class="text-[17px] font-semibold text-sand">${t('asksWhich')}</p></div>
           ${earButton()}
         </div>
         <button id="unassigned" class="tap mt-4 hidden w-full items-center gap-2 rounded-2xl bg-haldi px-4 py-3 text-left text-[17px] font-bold text-ink">${I.bell('h-5 w-5 shrink-0')}<span></span></button>
         <div id="cards" class="mt-4 grid grid-cols-2 gap-3"></div>` : `
         <div class="flex items-end justify-between gap-4">
           <div class="min-w-0">
-            <p class="text-[19px] font-bold text-sand">${c0.dish.emoji} ${esc(c0.dish.name)}</p>
+            <p class="text-[19px] font-bold text-sand">${c0.dish.emoji} ${esc(dn(c0.dish))}</p>
             <p class="mt-1 leading-none" aria-live="polite"><span id="bigCount" class="text-[112px] font-extrabold tabular-nums tracking-tight">${c0.count}</span><span class="text-[30px] font-extrabold text-sand"> / ${c0.target}</span></p>
-            <p class="mt-1 text-[19px] font-bold">whistles</p>
+            <p class="mt-1 text-[19px] font-bold">${t('whistlesWord')}</p>
           </div>
           ${earButton()}
         </div>
@@ -877,26 +965,26 @@ function listen() {
 
       <div class="mt-5 flex flex-wrap gap-2">
         ${chip(`<span class="live-dot ${listening ? '' : 'hidden'}"></span><span id="status"></span><span id="dots" class="dots"><span></span><span></span><span></span></span>`)}
-        ${multi ? '' : chip(`<span id="toGo">${c0.target - c0.count} to go</span>`)}
+        ${multi ? '' : chip(`<span id="toGo">${t('toGo', c0.target - c0.count)}</span>`)}
       </div>
 
       <div class="mt-5 grid grid-cols-2 border-y border-brown-2 py-4">
-        <div class="flex items-center gap-3">${I.clock('h-6 w-6 text-sand')}<div><p class="text-[18px] font-extrabold leading-tight">${fmtTime(s.startedAt)}</p><p class="text-[14px] font-semibold text-sand">Started</p></div></div>
-        <div class="flex items-center gap-3 border-l border-brown-2 pl-4">${I.bell('h-6 w-6 text-sand')}<div><p id="lastAt" class="text-[18px] font-extrabold leading-tight">${lastWhistleText(s)}</p><p class="text-[14px] font-semibold text-sand">Last whistle</p></div></div>
+        <div class="flex items-center gap-3">${I.clock('h-6 w-6 text-sand')}<div><p class="text-[18px] font-extrabold leading-tight">${fmtTime(s.startedAt)}</p><p class="text-[14px] font-semibold text-sand">${t('started')}</p></div></div>
+        <div class="flex items-center gap-3 border-l border-brown-2 pl-4">${I.bell('h-6 w-6 text-sand')}<div><p id="lastAt" class="text-[18px] font-extrabold leading-tight">${lastWhistleText(s)}</p><p class="text-[14px] font-semibold text-sand">${t('lastWhistle')}</p></div></div>
       </div>
 
       <div class="mt-5 ${listening ? '' : 'hidden'}">
-        <div class="flex items-center justify-between"><h2 class="text-[17px] font-extrabold">Sound</h2><span class="text-[14px] font-semibold text-sand">whistle must pass the yellow line</span></div>
+        <div class="flex items-center justify-between"><h2 class="text-[17px] font-extrabold">${t('sound')}</h2><span class="text-[14px] font-semibold text-sand">${t('passLine')}</span></div>
         <div class="relative mt-2 h-4 overflow-hidden rounded-full bg-brown-2" aria-hidden="true">
           <div id="meterLevel" class="h-full w-0 rounded-full bg-sand transition-[width] duration-75"></div>
           <div id="meterThr" class="absolute top-0 h-full w-1.5 rounded bg-haldi" style="left:0"></div>
         </div>
-        <p id="meterNote" class="mt-2 text-[17px] text-sand">Getting ready…</p>
+        <p id="meterNote" class="mt-2 text-[17px] text-sand">${t('gettingReady')}</p>
       </div>
 
-      ${!multi && listening ? '<button data-add class="tap mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-brown-2 text-[17px] font-bold">+ Add a second cooker</button>' : ''}
+      ${!multi && listening ? `<button data-add class="tap mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-brown-2 text-[17px] font-bold">${t('addSecond')}</button>` : ''}
 
-      <h2 class="mt-7 text-[19px] font-extrabold">Whistles</h2>
+      <h2 class="mt-7 text-[19px] font-extrabold">${t('whistlesHeading')}</h2>
       <div id="log" class="mt-3">${logList(s.log)}</div>
     </section>
 
@@ -904,14 +992,14 @@ function listen() {
     <div class="fixed inset-x-0 bottom-0 z-20" style="padding-bottom:env(safe-area-inset-bottom)">
       <div class="mx-auto max-w-md rounded-t-[28px] bg-paper px-5 pb-4 pt-4 text-ink shadow-[0_-8px_24px_rgba(59,35,20,.18)]">
         <div class="flex items-center gap-3">
-          <button data-minus class="tap btn-soft flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-3xl font-bold" aria-label="Remove one whistle">−</button>
+          <button data-minus class="tap btn-soft flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-3xl font-bold" aria-label="${t('lessWhistle')}">−</button>
           <div class="flex h-16 flex-1 flex-col items-center justify-center rounded-2xl bg-mist">
-            <span id="panelCount" class="text-[24px] font-extrabold leading-none tabular-nums">${c0.count} of ${c0.target}</span>
-            <span class="text-[13px] font-semibold text-muted">fix the count</span>
+            <span id="panelCount" class="text-[24px] font-extrabold leading-none tabular-nums">${t('ofN', c0.count, c0.target)}</span>
+            <span class="text-[13px] font-semibold text-muted">${t('fixCount')}</span>
           </div>
-          <button data-plus class="tap btn-primary flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-3xl font-bold" aria-label="Add one whistle">+</button>
+          <button data-plus class="tap btn-primary flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-3xl font-bold" aria-label="${t('moreWhistle')}">+</button>
         </div>
-        <div id="panelMsg" class="mt-2 flex min-h-12 items-center justify-center text-center text-[15px] text-muted" aria-live="polite">Missed a whistle? Tap <b class="mx-1">+</b> Wrong sound? Tap <b class="ml-1">−</b></div>
+        <div id="panelMsg" class="mt-2 flex min-h-12 items-center justify-center text-center text-[15px] text-muted" aria-live="polite">${PANEL_HINT()}</div>
       </div>
     </div>`}
   </main>`;
@@ -936,22 +1024,23 @@ bind.listen = () => {
     $('[data-back]').addEventListener('click', () => { endSession(); go('home', { back: true }); });
     $('[data-retry]').addEventListener('click', () => startSession(s.cookers[0].target));
     $('[data-manual]').addEventListener('click', () => { s.error = null; s.phase = 'manual'; render(); keepAwake(true); });
+    $('[data-open-settings]')?.addEventListener('click', () => { tick(); openAppSettings(); });
     return;
   }
   $('[data-stop]').addEventListener('click', async () => {
     tick();
     const counted = s.cookers.reduce((a, c) => a + c.count, 0);
     const unfinished = openCookers().length;
-    if (counted > 0 && unfinished && !(await confirmSheet({ title: 'Stop counting?', text: 'The whistles counted so far will be lost.', yes: 'Yes, stop', no: 'Keep counting', danger: true }))) return;
+    if (counted > 0 && unfinished && !(await confirmSheet({ title: t('stopTitle'), text: t('stopText'), yes: t('yesStop'), no: t('keepCounting'), danger: true }))) return;
     endSession();
     go('home', { back: true });
   });
   const manualPlus = (i) => { detector?.pauseFor(6); s.lastWhistleAt = Date.now(); countWhistle(i, 'manual'); };
   const manualMinus = (i) => {
     const c = s.cookers[i];
-    if (!c.count) return snackbar('Nothing to remove yet');
+    if (!c.count) return snackbar(t('nothingToRemove'));
     undoWhistle(i);
-    snackbar(`Removed. ${isMulti() ? c.dish.name + ': ' : 'Now '}${c.count} of ${c.target}`);
+    snackbar(`${isMulti() ? dn(c.dish) + ': ' : ''}${t('removed', c.count, c.target)}`);
   };
   $('[data-plus]')?.addEventListener('click', () => manualPlus(0));
   $('[data-minus]')?.addEventListener('click', () => manualMinus(0));
@@ -975,15 +1064,15 @@ function addCookerSheet() {
   tick();
   const el = document.createElement('div');
   el.className = 'sheet-bg fixed inset-0 z-40 flex items-end justify-center bg-ink/40';
-  el.innerHTML = `<div class="sheet w-full max-w-md rounded-t-[32px] bg-paper px-6 pt-3 text-ink" role="dialog" aria-modal="true" aria-label="Add a second cooker" style="padding-bottom:max(1.5rem,env(safe-area-inset-bottom))">
+  el.innerHTML = `<div class="sheet w-full max-w-md rounded-t-[32px] bg-paper px-6 pt-3 text-ink" role="dialog" aria-modal="true" aria-label="${t('addSecond')}" style="padding-bottom:max(1.5rem,env(safe-area-inset-bottom))">
     <div class="mx-auto mb-4 h-1.5 w-12 rounded-full bg-sand"></div>
-    <h2 class="text-[22px] font-extrabold">What's in the second cooker?</h2>
-    <p class="mt-1 text-[16px] text-muted">When a whistle comes, Seeti will ask which cooker it was.</p>
+    <h2 class="text-[22px] font-extrabold">${t('addSheetTitle')}</h2>
+    <p class="mt-1 text-[16px] text-muted">${t('addSheetText')}</p>
     <div class="mt-4 grid grid-cols-3 gap-3">
       ${state.dishes.map((x) => `<button data-adddish="${x.id}" class="tap flex flex-col items-center gap-1 rounded-3xl p-3" style="background:${DISH_BG[x.id]}">
-        <span class="text-[36px] leading-none">${x.emoji}</span><span class="text-[16px] font-bold leading-tight">${x.id === 'custom' ? 'Other' : x.name}</span><span class="text-[14px] font-semibold text-ink-2">${x.count} whistles</span></button>`).join('')}
+        <span class="text-[36px] leading-none">${x.emoji}</span><span class="text-[16px] font-bold leading-tight">${dn(x)}</span><span class="text-[14px] font-semibold text-ink-2">${plural(x.count)}</span></button>`).join('')}
     </div>
-    <button data-addcancel class="tap btn-soft mt-4 min-h-14 w-full rounded-full text-[18px] font-bold">Cancel</button>
+    <button data-addcancel class="tap btn-soft mt-4 min-h-14 w-full rounded-full text-[18px] font-bold">${t('cancel')}</button>
   </div>`;
   document.body.appendChild(el);
   const close = () => el.remove();
@@ -995,26 +1084,19 @@ function addCookerSheet() {
     state.session.cookers.push(newCooker(d, d.count));
     close();
     render();
-    snackbar(`${d.name} added. Seeti will ask which cooker whistled.`);
+    snackbar(t('added', dn(d)));
   }));
 }
 
-const STATUS = {
-  learning: 'Getting ready',
-  listening: 'Listening',
-  hearing: 'Hearing something',
-  cooldown: 'Whistle counted ✓',
-  manual: 'Tap +1 for each whistle',
-};
 
 function updateStatus() {
   const s = state.session;
   const el = $('#status');
   if (!el || !s) return;
-  let text = STATUS[s.phase] || STATUS.listening;
-  if (!detector && s.phase !== 'manual') text = openCookers().length ? 'Mic off' : 'All whistles done';
+  let text = t(`st_${s.phase}`) || t('st_listening');
+  if (!detector && s.phase !== 'manual') text = openCookers().length ? t('st_micOff') : t('st_allDone');
   const c0 = s.cookers[0];
-  if (!isMulti() && s.phase === 'listening' && c0.target - c0.count === 1) text = 'Bas ek aur · one more';
+  if (!isMulti() && s.phase === 'listening' && c0.target - c0.count === 1) text = t('st_oneMore');
   el.textContent = text;
   $('#dots')?.classList.toggle('hidden', !detector || ['cooldown', 'manual'].includes(s.phase));
   $('#aiBadge')?.classList.toggle('hidden', state.aiStatus !== 'on');
@@ -1036,9 +1118,9 @@ function updateCount(added = false) {
     big.style.display = 'inline-block';
   }
   const pc = $('#panelCount');
-  if (pc) pc.textContent = `${c.count} of ${c.target}`;
+  if (pc) pc.textContent = t('ofN', c.count, c.target);
   const tg = $('#toGo');
-  if (tg) tg.textContent = c.count >= c.target ? 'Done' : `${c.target - c.count} to go`;
+  if (tg) tg.textContent = c.count >= c.target ? t('done') : t('toGo', c.target - c.count);
   const pg = $('#progress');
   if (pg) pg.innerHTML = segProgress(c.count, c.target, added);
   updateStatus();
@@ -1053,7 +1135,7 @@ function updateWakeNote() {
   const s = state.session;
   if (state.screen !== 'listen' || !s || isAwake() || s.wakeNoted) return;
   s.wakeNoted = true;
-  addNote('Tip: this phone may lock the screen. Keep Seeti open and turn off auto-lock while cooking.');
+  addNote(t('noteWake'));
 }
 
 const dbToPct = (db) => Math.max(0, Math.min(100, ((db + 90) / 80) * 100));
@@ -1071,12 +1153,12 @@ function meterLoop() {
     $('#earDot').style.transform = `scale(${0.6 + loud * 0.5})`;
     const note = $('#meterNote');
     if (note) {
-      note.textContent = L.phase === 'learning' ? `Getting to know your kitchen… ${Math.round(L.learnProgress * 100)}%`
-        : L.deadFor > 5 ? "I can't hear anything"
-        : L.phase === 'cooldown' ? `Listening again in ${Math.ceil(L.cooldownLeft)} sec`
-        : L.hot ? 'Sounds like a whistle. Keep going…'
-        : L.levelDb > L.baseline + 4 ? 'Some sound, not a whistle'
-        : 'Quiet kitchen';
+      note.textContent = L.phase === 'learning' ? t('learnPct', Math.round(L.learnProgress * 100))
+        : L.deadFor > 5 ? t('cantHear')
+        : L.phase === 'cooldown' ? t('againIn', Math.ceil(L.cooldownLeft))
+        : L.hot ? t('soundsLike')
+        : L.levelDb > L.baseline + 4 ? t('someSound')
+        : t('quiet');
     }
   }
   meterRaf = requestAnimationFrame(meterLoop);
@@ -1090,27 +1172,30 @@ function queueAlarm(opts) {
   showAlarm(opts);
 }
 
-function showAlarm({ title, sub, kind, dish, onStop }) {
-  const lang = state.settings.lang;
+// title = string key; shown in the chosen language, with English underneath for non-English users.
+function showAlarm({ title, kind, dish, onStop }) {
+  const lang = state.settings.lang || 'en';
+  const titleText = t(title);
+  setLang('en'); const sub = t(title); setLang(lang);
   const multi = state.session && isMulti();
   const overlay = document.createElement('div');
   overlay.className = 'alarm fixed inset-0 z-50 flex flex-col items-center justify-center px-6 text-center text-white';
   overlay.setAttribute('role', 'alertdialog');
-  overlay.setAttribute('aria-label', (multi ? dish + ': ' : '') + title.en);
+  overlay.setAttribute('aria-label', (multi ? dn(dish) + ': ' : '') + titleText);
   overlay.tabIndex = 0;
-  const c = state.session?.cookers.find((x) => x.dish.name === dish);
+  const c = state.session?.cookers.find((x) => x.dish === dish);
   overlay.innerHTML = `
     <span class="shake flex h-28 w-28 items-center justify-center rounded-full bg-white/20">${kind === 'gasOff' ? I.fire('h-16 w-16') : I.bell('h-16 w-16')}</span>
-    ${multi ? `<p class="mt-6 rounded-full bg-white/20 px-5 py-2 text-[24px] font-extrabold">${esc(dish)}</p>` : ''}
-    <h1 class="mt-4 text-[46px] font-extrabold leading-tight">${esc(title[lang] || title.en)}</h1>
+    ${multi ? `<p class="mt-6 rounded-full bg-white/20 px-5 py-2 text-[24px] font-extrabold">${esc(dn(dish))}</p>` : ''}
+    <h1 class="mt-4 text-[46px] font-extrabold leading-tight">${esc(titleText)}</h1>
     ${lang !== 'en' ? `<p class="mt-2 text-[24px] font-bold">${esc(sub)}</p>` : ''}
-    ${c ? `<p class="mt-4 text-[19px] font-semibold">${esc(c.dish.name)} · ${c.count} ${plural(c.count)}</p>` : ''}
-    <button class="tap mt-10 min-h-16 rounded-full bg-white px-10 text-[22px] font-extrabold text-[#B3121C]">OK, done ✓</button>
-    <p class="mt-3 text-[16px] font-semibold text-white/90">Tap anywhere to stop the sound</p>`;
+    ${c ? `<p class="mt-4 text-[19px] font-semibold">${esc(dn(c.dish))} · ${plural(c.count)}</p>` : ''}
+    <button class="tap mt-10 min-h-16 rounded-full bg-white px-10 text-[22px] font-extrabold text-[#B3121C]">${t('okDone')}</button>
+    <p class="mt-3 text-[16px] font-semibold text-white/90">${t('tapStop')}</p>`;
   document.body.appendChild(overlay);
   overlay.focus();
-  startAlarm(lang, kind, multi ? dish : '');
-  if (document.hidden) scheduleAlert(kind === 'gasOff' ? 300 : 301, `${dish}: ${title.en}`, sub);
+  startAlarm(lang, kind, multi ? sayDish(dish) : '');
+  if (document.hidden) scheduleAlert(kind === 'gasOff' ? 300 : 301, `${dn(dish)}: ${titleText}`, sub);
   detector?.pauseFor(3600); // don't count the alarm's own beeps as a whistle
   let stopped = false;
   const stop = () => {
@@ -1131,10 +1216,10 @@ function showAlarm({ title, sub, kind, dish, onStop }) {
 function release() {
   return `
   <main class="flex min-h-dvh flex-col">
-    ${topBar('Safe-to-open timer', { sub: 'Steam is still inside' })}
+    ${topBar(t('safeTitle'), { sub: t('steamInside') })}
     <div class="flex flex-1 flex-col items-center px-5 text-center">
-      <h2 class="mt-2 text-[24px] font-extrabold">Don't open the cooker yet</h2>
-      <p class="mt-1 text-[18px] text-muted">Seeti will tell you when it's safe.</p>
+      <h2 class="mt-2 text-[24px] font-extrabold">${t('dontOpen')}</h2>
+      <p class="mt-1 text-[18px] text-muted">${t('willTell')}</p>
       <div class="relative mt-6 aspect-square w-64 max-w-full">
         <svg viewBox="0 0 100 100" class="h-full w-full -rotate-90" aria-hidden="true">
           <circle cx="50" cy="50" r="44" fill="none" stroke="var(--mist)" stroke-width="7"/>
@@ -1142,14 +1227,14 @@ function release() {
         </svg>
         <div class="absolute inset-0 flex flex-col items-center justify-center">
           <span id="clock" class="text-[56px] font-extrabold tabular-nums">--:--</span>
-          <span class="text-[17px] font-semibold text-muted">minutes left</span>
+          <span class="text-[17px] font-semibold text-muted">${t('minutesLeft')}</span>
         </div>
       </div>
       <div class="mt-6 grid w-full grid-cols-2 gap-3">
-        <button data-addmin class="tap btn-soft min-h-14 rounded-2xl text-[19px] font-bold">+1 minute</button>
-        <button data-skip class="tap btn-soft min-h-14 rounded-2xl text-[19px] font-bold">Skip</button>
+        <button data-addmin class="tap btn-soft min-h-14 rounded-2xl text-[19px] font-bold">${t('plus1min')}</button>
+        <button data-skip class="tap btn-soft min-h-14 rounded-2xl text-[19px] font-bold">${t('skip')}</button>
       </div>
-      <p class="mt-6 rounded-2xl bg-mist p-4 text-[16px] text-ink-2">Keep Seeti open so the timer can ring. Always check the cooker yourself before opening.</p>
+      <p class="mt-6 rounded-2xl bg-mist p-4 text-[16px] text-ink-2">${t('keepOpenTimer')}</p>
     </div>
   </main>`;
 }
@@ -1169,10 +1254,9 @@ bind.release = () => {
       if (document.querySelector('.alarm')) return;
       c.released = true;
       showAlarm({
-        title: { hi: 'Cooker khol sakte ho!', en: 'Safe to open now!', gu: 'કૂકર ખોલી શકો!' },
-        sub: 'Safe to open now!',
+        title: 'openNowTitle',
         kind: 'released',
-        dish: c.dish.name,
+        dish: c.dish,
         onStop: () => { endSession(); go('done'); },
       });
     }
@@ -1181,7 +1265,7 @@ bind.release = () => {
   releaseTimer = setInterval(tickClock, 250);
   document.addEventListener('visibilitychange', tickClock);
   tickClock();
-  $('[data-addmin]').addEventListener('click', () => { tick(); c.releaseEnd += 60_000; c.extraMs = (c.extraMs || 0) + 60_000; scheduleAlert(100, `${c.dish.name}: safe to open now`, 'The pressure is out. Check the cooker, then open it.', new Date(c.releaseEnd)); tickClock(); snackbar('Added 1 minute'); });
+  $('[data-addmin]').addEventListener('click', () => { tick(); c.releaseEnd += 60_000; c.extraMs = (c.extraMs || 0) + 60_000; scheduleAlert(100, t('safeNotifTitle', dn(c.dish)), t('safeNotifBody'), new Date(c.releaseEnd)); tickClock(); snackbar(t('added1')); });
   $('[data-skip]').addEventListener('click', () => { tick(); clearInterval(releaseTimer); document.removeEventListener('visibilitychange', tickClock); endSession(); go('done'); });
 };
 
@@ -1190,17 +1274,17 @@ function done() {
   const s = state.session;
   const lines = s.cookers.map((c) => {
     const mins = c.finishedAt ? Math.max(1, Math.round((c.finishedAt - s.startedAt) / 60000)) : null;
-    return `${esc(c.dish.name)} · ${c.count} ${plural(c.count)}${mins ? ` · ${mins} min` : ''}`;
+    return `${esc(dn(c.dish))} · ${plural(c.count)}${mins ? ` · ${t('minShort', mins)}` : ''}`;
   });
   return `
   <main class="flex min-h-dvh flex-col bg-brown text-cream">
     <div class="overflow-hidden bg-[#FFD98E] pt-6">${cookerSVG({ count: isMulti() ? null : s.cookers[0].count, scene: true, flame: false })}</div>
     <section class="relative -mt-8 flex flex-1 flex-col rounded-t-[32px] bg-brown px-5 pt-6" style="padding-bottom:max(1.25rem,env(safe-area-inset-bottom))">
-      <h1 class="text-[32px] font-extrabold">Ho gaya! Khana tayyar.</h1>
+      <h1 class="text-[32px] font-extrabold">${t('doneTitle')}</h1>
       ${lines.map((l) => `<p class="mt-1 text-[18px] text-sand">${l}</p>`).join('')}
       <div class="mt-5">${logList(s.log)}</div>
       <div class="mt-auto grid gap-3 pt-6">
-        <button data-home class="tap min-h-14 rounded-full bg-cream text-[19px] font-extrabold text-brown">Done</button>
+        <button data-home class="tap min-h-14 rounded-full bg-cream text-[19px] font-extrabold text-brown">${t('done')}</button>
       </div>
     </section>
   </main>`;
@@ -1215,47 +1299,45 @@ const cal = { step: 'intro', result: null, error: null };
 
 function calibrateView() {
   const r = cal.result;
-  const steps = ['Put your phone where it will be while cooking.', 'Tap Start and stay quiet for 3 seconds.', 'Wait for one whistle. Seeti learns its sound.'];
+  const steps = [t('calStep1'), t('calStep2'), t('calStep3')];
   const body = {
     intro: `
       <ol class="mt-2 space-y-3">
         ${steps.map((t, i) => `<li class="flex items-center gap-4 rounded-3xl bg-paper p-4 shadow-sm"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-mist text-[20px] font-extrabold">${i + 1}</span><p class="text-[18px] font-semibold">${t}</p></li>`).join('')}
       </ol>
       <div class="mt-auto grid gap-3 py-5">
-        <button data-cal-start class="tap btn-primary min-h-14 rounded-full text-[20px] font-extrabold">Start</button>
-        ${state.calib ? '<button data-cal-clear class="tap btn-soft min-h-14 rounded-full text-[18px] font-bold">Forget my cooker</button>' : ''}
+        <button data-cal-start class="tap btn-primary min-h-14 rounded-full text-[20px] font-extrabold">${t('start')}</button>
+        ${state.calib ? `<button data-cal-clear class="tap btn-soft min-h-14 rounded-full text-[18px] font-bold">${t('forget')}</button>` : ''}
       </div>`,
     run: `
-      <p id="calStatus" class="mt-2 text-center text-[24px] font-extrabold">Stay quiet for 3 seconds…</p>
+      <p id="calStatus" class="mt-2 text-center text-[24px] font-extrabold">${t('stayQuiet')}</p>
       <div class="mx-auto mt-3 w-56 overflow-hidden rounded-3xl bg-[#FFD98E]">${cookerSVG({ flame: true, id: 'calSvg' })}</div>
       <div class="mt-5 h-3 overflow-hidden rounded-full bg-mist"><div id="calLevel" class="h-full w-0 rounded-full bg-brown transition-[width] duration-75"></div></div>
       <p id="calNote" class="mt-2 text-center text-[17px] text-muted"></p>
       <div class="mt-auto grid gap-3 py-5">
-        <button data-cal-now disabled class="tap btn-primary min-h-14 rounded-full text-[19px] font-extrabold disabled:opacity-40">That was the whistle</button>
-        <button data-cal-cancel class="tap btn-soft min-h-14 rounded-full text-[18px] font-bold">Cancel</button>
+        <button data-cal-now disabled class="tap btn-primary min-h-14 rounded-full text-[19px] font-extrabold disabled:opacity-40">${t('thatWas')}</button>
+        <button data-cal-cancel class="tap btn-soft min-h-14 rounded-full text-[18px] font-bold">${t('cancel')}</button>
       </div>`,
     result: r ? `
       <span class="mx-auto mt-6 flex h-20 w-20 items-center justify-center rounded-full bg-leaf text-white">${I.check('h-12 w-12')}</span>
-      <h2 class="mt-4 text-center text-[26px] font-extrabold">Got it</h2>
-      <p class="mt-1 text-center text-[19px]">Seeti learned how your cooker sounds.</p>
-      ${r.snrDb < 8
-        ? '<p class="mt-4 rounded-2xl bg-mist p-4 text-[17px]">The whistle was quite soft. Keep the phone a little closer to the cooker for best results.</p>'
-        : '<p class="mt-4 rounded-2xl bg-mist p-4 text-[17px]">The whistle was loud and clear ✓</p>'}
+      <h2 class="mt-4 text-center text-[26px] font-extrabold">${t('gotIt')}</h2>
+      <p class="mt-1 text-center text-[19px]">${t('learned')}</p>
+      <p class="mt-4 rounded-2xl bg-mist p-4 text-[17px]">${r.snrDb < 8 ? t('soft') : t('clear')}</p>
       <div class="mt-auto grid gap-3 py-5">
-        <button data-cal-save class="tap btn-primary min-h-14 rounded-full text-[20px] font-extrabold">Save</button>
-        <button data-cal-start class="tap btn-soft min-h-14 rounded-full text-[18px] font-bold">Try again</button>
+        <button data-cal-save class="tap btn-primary min-h-14 rounded-full text-[20px] font-extrabold">${t('save')}</button>
+        <button data-cal-start class="tap btn-soft min-h-14 rounded-full text-[18px] font-bold">${t('tryAgain')}</button>
       </div>` : '',
     fail: `
-      <h2 class="mt-8 text-center text-[24px] font-extrabold">Seeti didn't hear a whistle</h2>
+      <h2 class="mt-8 text-center text-[24px] font-extrabold">${t('didntHear')}</h2>
       <p class="mt-2 text-center text-[18px] text-ink-2">${esc(cal.error || '')}</p>
       <div class="mt-auto grid gap-3 py-5">
-        <button data-cal-start class="tap btn-primary min-h-14 rounded-full text-[20px] font-extrabold">Try again</button>
-        <button data-cal-cancel class="tap btn-soft min-h-14 rounded-full text-[18px] font-bold">Back</button>
+        <button data-cal-start class="tap btn-primary min-h-14 rounded-full text-[20px] font-extrabold">${t('tryAgain')}</button>
+        <button data-cal-cancel class="tap btn-soft min-h-14 rounded-full text-[18px] font-bold">${t('back')}</button>
       </div>`,
   }[cal.step];
   return `
   <main class="flex min-h-dvh flex-col">
-    ${topBar("Learn my cooker's whistle", { back: true, sub: 'Takes about 1 minute' })}
+    ${topBar(t('calibTitle'), { back: true, sub: t('takes1') })}
     <div class="flex flex-1 flex-col px-5" style="padding-bottom:env(safe-area-inset-bottom)">${body}</div>
   </main>`;
 }
@@ -1272,11 +1354,11 @@ bind.calibrate = () => {
   $('[data-back]')?.addEventListener('click', back);
   $$('[data-cal-cancel]').forEach((b) => b.addEventListener('click', back));
   $('[data-cal-clear]')?.addEventListener('click', async () => {
-    if (!(await confirmSheet({ title: 'Forget your cooker?', text: 'Seeti will go back to its normal listening.', yes: 'Yes, forget' }))) return;
+    if (!(await confirmSheet({ title: t('forgetTitle'), text: t('forgetText'), yes: t('yesForget') }))) return;
     remove('calib');
     state.calib = null;
     go('settings', { back: true });
-    snackbar('Cooker forgotten');
+    snackbar(t('forgotten'));
   });
   $('[data-cal-save]')?.addEventListener('click', () => {
     state.calib = cal.result;
@@ -1286,7 +1368,7 @@ bind.calibrate = () => {
     endCalMic();
     keepAwake(false);
     go('settings', { back: true });
-    snackbar("Saved. Seeti knows your cooker's whistle");
+    snackbar(t('savedCal'));
   });
   $$('[data-cal-start]').forEach((b) => b.addEventListener('click', async () => {
     tick();
@@ -1307,13 +1389,13 @@ bind.calibrate = () => {
       onUpdate: (u) => {
         const st = $('#calStatus');
         if (!st) return;
-        st.textContent = u.phase === 'learning' ? 'Stay quiet for 3 seconds…' : u.phase === 'hearing' ? 'I hear it. Keep going…' : 'Ready. Waiting for a whistle…';
+        st.textContent = u.phase === 'learning' ? t('stayQuiet') : u.phase === 'hearing' ? t('hearIt') : t('waiting');
         $('#calSvg')?.classList.toggle('hearing', u.phase === 'hearing');
         const now = $('[data-cal-now]');
         if (now) now.disabled = (u.heardSec || 0) < 0.5;
         $('#calLevel').style.width = dbToPct(u.levelDb) + '%';
-        $('#calNote').textContent = u.phase === 'learning' ? `${Math.round(u.progress * 100)}% ready`
-          : (u.heardSec || 0) > 0 ? `Heard ${(u.heardSec || 0).toFixed(1)} seconds of whistle` : 'The bar moves when there is sound.';
+        $('#calNote').textContent = u.phase === 'learning' ? t('pctReady', Math.round(u.progress * 100))
+          : (u.heardSec || 0) > 0 ? t('heardSec', (u.heardSec || 0).toFixed(1)) : t('barMoves');
       },
       onDone: (res) => {
         calibRun = null; mic?.close(); mic = null;
@@ -1323,9 +1405,7 @@ bind.calibrate = () => {
       onFail: (why) => {
         calibRun = null; mic?.close(); mic = null;
         cal.step = 'fail';
-        cal.error = why === 'timeout'
-          ? 'No whistle in 90 seconds. Try again when the cooker is about to whistle.'
-          : 'The sound was too short. Wait for a full whistle (about 1 second or more).';
+        cal.error = why === 'timeout' ? t('calTimeout') : t('calShort');
         render();
       },
     });
@@ -1340,8 +1420,8 @@ document.addEventListener('visibilitychange', () => {
     hiddenAt = new Date();
   } else if (hiddenAt) {
     mic.resume().catch(() => {});
-    if (mic.stream.getAudioTracks().some((t) => t.readyState === 'ended')) addNote('The phone turned the mic off. Tap Stop and start again.');
-    if ((Date.now() - hiddenAt) / 1000 > 5) addNote(`Listening paused from ${fmtTime(hiddenAt)} to ${fmtTime(new Date())}. Please check the count.`);
+    if (mic.stream.getAudioTracks().some((tr) => tr.readyState === 'ended')) addNote(t('noteMicStopped'));
+    if ((Date.now() - hiddenAt) / 1000 > 5) addNote(t('paused', fmtTime(hiddenAt), fmtTime(new Date())));
     hiddenAt = null;
   }
 });
@@ -1352,7 +1432,16 @@ window.addEventListener('beforeunload', (e) => {
 });
 
 /* ---------------------------------------------------------------- start */
+if (!state.settings.lang) state.screen = 'language';
 render();
+refreshVoiceSupport().then(() => { if (state.screen === 'settings') render(); });
+// Coming back from the phone's Settings app: re-check the microphone permission.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && state.screen === 'settings') {
+    const before = state.mic;
+    checkMicPermission().then((m) => { if (m !== before) render(); });
+  }
+});
 
 if ('serviceWorker' in navigator && import.meta.env.PROD && !PREVIEW && !isNative) {
   window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
