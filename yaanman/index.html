@@ -91,6 +91,10 @@
   .pname{font-size:13px;font-weight:600;margin-top:8px;line-height:1.3}
   .pprice{font-size:13px;margin-top:1px}
   .pprice s{color:var(--muted);margin-left:6px;font-size:12px}
+  .prod{cursor:pointer}
+  .qadd{position:absolute;right:8px;bottom:8px;width:40px;height:40px;background:var(--ivory);color:var(--navy);display:grid;place-items:center;transition:background .2s}
+  .qadd svg{width:20px;height:20px}
+  .qadd.in{background:var(--navy);color:var(--ivory);font-size:13px;font-weight:600}
   .soon{position:absolute;left:10px;top:10px;font-size:9.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;background:var(--ivory);padding:4px 8px}
 
   /* Listing */
@@ -284,6 +288,7 @@ const I = {
   close:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
   minus:'<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',
+  bagplus:'<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M12 11v6M9 14h6"/></svg>',
   bag:'<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
 };
 
@@ -305,14 +310,21 @@ function totals(){let n=0,sub=0,mrp=0;for(const[k,q]of Object.entries(S.cart)){c
 function setQty(k,d){S.cart[k]=(S.cart[k]||0)+d;if(S.cart[k]<=0)delete S.cart[k];save();render();}
 
 /* ===== VIEWS ===== */
-const prodCard=p=>`<button class="prod" onclick="openP('${p.id}')"><div class="pimg">${pic(p.img,500,p.n)}${p.oos?'<span class="soon">Coming back</span>':''}</div>
-  <div class="pname">${esc(p.n)}</div><div class="pprice">${rs(p.p)}<s>${rs(p.m)}</s></div></button>`;
+function cardAdd(p){
+  if(p.oos)return'';
+  const k=keyFor(p,S.shade),q=k&&S.cart[k];
+  return`<button class="qadd ${q?'in':''}" aria-label="Add ${esc(p.n)} to bag" onclick="event.stopPropagation();quickAdd('${p.id}')">${q?`<span>${q}</span>`:I.bagplus}</button>`;}
+function quickAdd(id){const p=P(id),k=keyFor(p,S.shade);
+  if(!k){openP(id);return toast('Pick your shade');}
+  setQty(k,1);toast(p.shade?`Added · ${shadeName(S.shade)} shade`:'Added to bag');}
+const prodCard=p=>`<div class="prod" role="button" tabindex="0" onclick="openP('${p.id}')"><div class="pimg">${pic(p.img,500,p.n)}${p.oos?'<span class="soon">Coming back</span>':''}${cardAdd(p)}</div>
+  <div class="pname">${esc(p.n)}</div><div class="pprice">${rs(p.p)}<s>${rs(p.m)}</s></div></div>`;
 
 function home(){
   const loved=['navigator','tinted','foundation','facewash','eye'].map(P);
   return`<section class="show" id="show">
     ${SLIDES.map((x,i)=>`<img class="${i===slide?'on':''}" src="${IMG(x.img,900)}" alt="" style="object-position:${x.pos}" ${i?'loading="lazy"':''}>`).join('')}
-    <div class="go"><div class="h">Look sharp.<br>Nobody knows why.</div><button class="link" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop now ${I.arrow}</button></div>
+    <div class="go"><div class="h">Look sharp.<br>In 2 mins.</div><button class="link" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop now ${I.arrow}</button></div>
     <div class="cap-row"><span id="slideCap">${SLIDES[slide].cap}</span><span class="idx">${SLIDES.map((x,i)=>`<button class="${i===slide?'on':''}" onclick="setSlide(${i})">${i+1}</button>`).join('')}</span></div>
   </section>
   <div style="padding:22px 20px 0"><div class="cap" style="text-align:center;margin-bottom:10px">India's first men's makeup</div><p class="wordmark">YAAN MAN</p></div>
