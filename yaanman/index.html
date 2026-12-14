@@ -92,9 +92,11 @@
   .pprice{font-size:13px;margin-top:1px}
   .pprice s{color:var(--muted);margin-left:6px;font-size:12px}
   .prod{cursor:pointer}
-  .qadd{position:absolute;right:8px;bottom:8px;width:40px;height:40px;background:var(--ivory);color:var(--navy);display:grid;place-items:center;transition:background .2s}
-  .qadd svg{width:20px;height:20px}
-  .qadd.in{background:var(--navy);color:var(--ivory);font-size:13px;font-weight:600}
+  .cadd{display:flex;align-items:center;justify-content:center;width:100%;height:40px;margin-top:10px;border:1px solid var(--navy);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--navy)}
+  .cadd.muted{border-color:var(--line);color:var(--muted)}
+  .cadd.qty{justify-content:space-between;background:var(--navy);color:var(--ivory);letter-spacing:1px;text-transform:none;font-size:12px}
+  .cadd.qty button{width:40px;height:38px;display:grid;place-items:center;color:var(--ivory)}
+  .cadd.qty svg{width:15px;height:15px}
   .soon{position:absolute;left:10px;top:10px;font-size:9.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;background:var(--ivory);padding:4px 8px}
 
   /* Listing */
@@ -311,14 +313,15 @@ function setQty(k,d){S.cart[k]=(S.cart[k]||0)+d;if(S.cart[k]<=0)delete S.cart[k]
 
 /* ===== VIEWS ===== */
 function cardAdd(p){
-  if(p.oos)return'';
+  if(p.oos)return`<button class="cadd muted" onclick="event.stopPropagation();toast('We will let you know')">Notify me</button>`;
   const k=keyFor(p,S.shade),q=k&&S.cart[k];
-  return`<button class="qadd ${q?'in':''}" aria-label="Add ${esc(p.n)} to bag" onclick="event.stopPropagation();quickAdd('${p.id}')">${q?`<span>${q}</span>`:I.bagplus}</button>`;}
+  if(q)return`<div class="cadd qty" onclick="event.stopPropagation()"><button aria-label="Remove one" onclick="setQty('${k}',-1)">${I.minus}</button><span>${q} in bag</span><button aria-label="Add one" onclick="setQty('${k}',1)">${I.plus}</button></div>`;
+  return`<button class="cadd" onclick="event.stopPropagation();quickAdd('${p.id}')">Add to bag</button>`;}
 function quickAdd(id){const p=P(id),k=keyFor(p,S.shade);
   if(!k){openP(id);return toast('Pick your shade');}
-  setQty(k,1);toast(p.shade?`Added · ${shadeName(S.shade)} shade`:'Added to bag');}
-const prodCard=p=>`<div class="prod" role="button" tabindex="0" onclick="openP('${p.id}')"><div class="pimg">${pic(p.img,500,p.n)}${p.oos?'<span class="soon">Coming back</span>':''}${cardAdd(p)}</div>
-  <div class="pname">${esc(p.n)}</div><div class="pprice">${rs(p.p)}<s>${rs(p.m)}</s></div></div>`;
+  setQty(k,1);}
+const prodCard=p=>`<div class="prod" role="button" tabindex="0" onclick="openP('${p.id}')"><div class="pimg">${pic(p.img,500,p.n)}${p.oos?'<span class="soon">Coming back</span>':''}</div>
+  <div class="pname">${esc(p.n)}</div><div class="pprice">${rs(p.p)}<s>${rs(p.m)}</s></div>${cardAdd(p)}</div>`;
 
 function home(){
   const loved=['navigator','tinted','foundation','facewash','eye'].map(P);
