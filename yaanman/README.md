@@ -1,17 +1,19 @@
-# Yaanman — shopping app concept
+# Yaan Man — shopping app concept
 
-Mobile-first shop for Yaanman (men's grooming), made for buyers in tier 2/3 Indian cities.
+Mobile-first shop for Yaan Man (India's first men's makeup + skin care brand), made for buyers in tier 2/3 Indian cities.
 One file, no build step: open `index.html` in a browser.
 
-**Note:** products and prices are samples. Swap `PRODUCTS` and `COMBOS` at the top of the script for the real catalog, and the `wa.me/910000000000` / `tel:` numbers for real ones.
+## Data
+- Products, prices, MRPs and photos come from yaanman.in (Dec 2026). Photos load from the brand's own site.
+- **Assumptions to confirm:** free delivery above ₹499, ₹49 delivery fee, 5% extra off on UPI, WhatsApp number (`WA_NUM`).
 
 ## Tier 2/3 choices
 - Hindi first, one tap to English
-- Shop by problem (oily skin, dandruff, beard) with big icons
-- COD first; UPI gets 5% off
-- MRP, % off and "You save ₹X" on every price
-- Small sizes from ₹99, combo packs
+- Shop by need (shaadi look, dark circles, pimples, tanning…) with big icons
+- Pick your skin shade once → used in every makeup product; WhatsApp-a-selfie if unsure
+- "New to makeup? 3 easy steps" — first-time buyers
+- Trust: COD, Shark Tank, vegan, made for Indian skin
+- MRP, % off and "You save ₹X" everywhere; kits up front
 - Free-delivery progress bar, pincode check
-- 3-step checkout, no login, no OTP
-- WhatsApp help, one-tap reorder
-- Emoji in place of photos: loads fast on slow data
+- 3-step checkout, no login, no OTP; COD default, UPI gets extra off
+- WhatsApp help, one-tap reorder, "Notify me" for out-of-stock

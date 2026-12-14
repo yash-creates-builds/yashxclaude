@@ -1,137 +1,163 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0F3D2E">
-<title>Yaanman — Men's Grooming</title>
+<meta name="theme-color" content="#5D3A25">
+<title>Yaan Man — India's First Men's Makeup</title>
+<link rel="preconnect" href="https://www.yaanman.in">
 <style>
   :root{
-    --brand:#0F3D2E; --brand-2:#1B5E45; --accent:#F2A93B; --accent-ink:#5A3A00;
-    --bg:#F6F4EF; --card:#fff; --ink:#1B1B1B; --muted:#6B6B6B; --line:#E6E2D8;
-    --good:#1E8E3E; --bad:#C62828; --wa:#25D366;
-    --r:16px; --tap:48px;
+    --brand:#5D3A25; --brand-2:#7A4E33; --sand:#EBD9C6; --accent:#FED716; --accent-ink:#3B2414;
+    --bg:#F7F1EA; --card:#fff; --ink:#1E1510; --muted:#6E625A; --line:#E7DBCF;
+    --good:#1E8E3E; --bad:#C62828; --wa:#25D366; --soft:#F3E6D8;
+    --r:16px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;background:#ddd}
+  html,body{margin:0;background:#d9cfc5}
   body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif;color:var(--ink);font-size:16px;line-height:1.35}
   .app{max-width:440px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:84px}
   button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   input{font:inherit}
+  img{display:block;max-width:100%}
   .hide{display:none!important}
 
-  /* Top bar */
+  /* Top */
+  .strip{background:var(--sand);color:var(--brand);text-align:center;font-size:12.5px;font-weight:700;padding:6px 10px}
   .top{position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;padding:10px 14px 12px}
   .row{display:flex;align-items:center;gap:10px}
-  .logo{font-weight:800;font-size:22px;letter-spacing:.5px}
-  .logo span{color:var(--accent)}
-  .pin{display:flex;align-items:center;gap:4px;font-size:13px;opacity:.95;background:rgba(255,255,255,.12);padding:6px 10px;border-radius:999px}
-  .lang{margin-left:auto;background:#fff;color:var(--brand);font-weight:700;font-size:13px;padding:7px 12px;border-radius:999px}
+  .logo{display:flex;flex-direction:column;align-items:center;border:2px solid #fff;padding:1px 6px 0;line-height:1}
+  .logo b{font-size:17px;letter-spacing:3px;font-weight:600}
+  .logo small{font-size:8px;letter-spacing:2px;align-self:flex-end}
+  .pin{display:flex;align-items:center;gap:4px;font-size:12.5px;background:rgba(255,255,255,.14);padding:7px 10px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+  .lang{margin-left:auto;background:#fff;color:var(--brand);font-weight:800;font-size:13px;padding:7px 12px;border-radius:999px}
   .search{margin-top:10px;display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:0 12px;height:46px;color:var(--muted)}
   .search input{border:0;outline:0;flex:1;height:100%;background:none;color:var(--ink)}
 
-  /* Trust strip */
-  .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
-  .trust div{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:11.5px;font-weight:600;gap:2px}
-  .trust b{font-size:20px}
+  .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:10px 8px;background:#fff;border-bottom:1px solid var(--line)}
+  .trust div{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:11px;font-weight:700;gap:2px}
+  .trust b{font-size:19px}
 
   section{padding:14px}
   h2{font-size:18px;margin:4px 0 10px}
   .sub{color:var(--muted);font-size:13px;margin:-6px 0 10px}
 
-  /* Offer banner */
-  .banner{background:linear-gradient(120deg,var(--brand),var(--brand-2));color:#fff;border-radius:var(--r);padding:16px;display:flex;align-items:center;gap:12px}
-  .banner .big{font-size:22px;font-weight:800;line-height:1.1}
-  .banner .code{display:inline-block;margin-top:8px;background:var(--accent);color:var(--accent-ink);font-weight:800;padding:4px 10px;border-radius:8px;font-size:13px}
-  .banner .art{font-size:54px;margin-left:auto}
+  /* Hero */
+  .hero{border-radius:var(--r);overflow:hidden;background:linear-gradient(135deg,#C8763D,#E9A15F);color:#fff;position:relative;min-height:170px;display:flex}
+  .hero .txt{padding:16px;z-index:1;max-width:62%}
+  .hero .k{font-size:11px;font-weight:800;letter-spacing:1px;background:var(--brand);display:inline-block;padding:3px 8px;border-radius:6px}
+  .hero .big{font-size:23px;font-weight:900;line-height:1.05;margin:8px 0 6px;text-transform:uppercase}
+  .hero .s{font-size:13px;opacity:.95}
+  .hero .cta{margin-top:10px;background:var(--accent);color:var(--accent-ink);font-weight:900;padding:9px 14px;border-radius:10px;font-size:14px}
+  .hero img{position:absolute;right:-12px;bottom:0;height:100%;width:52%;object-fit:cover}
 
-  /* Problem chips (JTBD: "fix my problem") */
-  .probs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-  .prob{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:600;text-align:center}
-  .prob .ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:#fff;border:2px solid var(--line)}
-  .prob.on .ic{border-color:var(--brand);background:#E7F1EC}
+  /* Need chips */
+  .probs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px}
+  .prob{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700;text-align:center;line-height:1.15}
+  .prob .ic{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:#fff;border:2px solid var(--line)}
+  .prob.on .ic{border-color:var(--brand);background:var(--soft)}
+
+  /* Shade chooser */
+  .shadebox{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px}
+  .shades{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .shade{border:2px solid var(--line);border-radius:14px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:13.5px;background:#fff}
+  .shade i{width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.06)}
+  .shade.on{border-color:var(--brand);background:var(--soft)}
+  .shade.on::after{content:'✓';font-size:12px;color:var(--good)}
+  .help-link{font-size:13px;color:var(--brand);font-weight:700;margin-top:10px;display:block;text-decoration:underline}
 
   /* Product cards */
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .card{background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
-  .pimg{aspect-ratio:1/1;display:grid;place-items:center;font-size:64px;position:relative}
-  .tag{position:absolute;top:8px;left:8px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:800;padding:3px 7px;border-radius:6px}
-  .off{position:absolute;top:8px;right:8px;background:var(--good);color:#fff;font-size:11px;font-weight:800;padding:3px 7px;border-radius:6px}
+  .card{background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;cursor:pointer}
+  .pimg{aspect-ratio:1/1;position:relative;background:var(--soft);display:grid;place-items:center;font-size:48px}
+  .pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .tag{position:absolute;top:8px;left:8px;background:var(--accent);color:var(--accent-ink);font-size:10.5px;font-weight:900;padding:3px 7px;border-radius:6px;z-index:1}
+  .off{position:absolute;top:8px;right:8px;background:var(--good);color:#fff;font-size:11px;font-weight:800;padding:3px 7px;border-radius:6px;z-index:1}
+  .oos{position:absolute;inset:auto 0 0 0;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:800;text-align:center;padding:5px;z-index:1}
   .pbody{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}
-  .pname{font-weight:700;font-size:14.5px;line-height:1.25}
+  .pname{font-weight:800;font-size:14.5px;line-height:1.25}
   .pfor{font-size:12px;color:var(--muted)}
   .rate{font-size:12px;color:var(--muted)}
   .rate b{background:var(--good);color:#fff;padding:1px 6px;border-radius:5px;font-size:11.5px}
-  .price{display:flex;align-items:baseline;gap:6px;margin-top:auto;padding-top:4px}
-  .price .now{font-size:18px;font-weight:800}
+  .price{display:flex;align-items:baseline;gap:6px;margin-top:auto;padding-top:4px;flex-wrap:wrap}
+  .price .now{font-size:18px;font-weight:900}
   .price .mrp{font-size:12.5px;color:var(--muted);text-decoration:line-through}
-  .add{margin-top:8px;height:44px;border-radius:12px;background:var(--brand);color:#fff;font-weight:800;font-size:15px;width:100%}
-  .qty{margin-top:8px;height:44px;border-radius:12px;background:#E7F1EC;display:flex;align-items:center;justify-content:space-between;overflow:hidden}
-  .qty button{width:48px;height:44px;font-size:22px;font-weight:800;color:var(--brand)}
-  .qty span{font-weight:800}
+  .chip{font-size:11px;font-weight:800;color:var(--brand);background:var(--soft);border-radius:6px;padding:2px 6px;align-self:flex-start}
+  .add{margin-top:8px;height:44px;border-radius:12px;background:var(--brand);color:#fff;font-weight:900;font-size:15px;width:100%}
+  .add.ghost{background:#fff;border:2px solid var(--line);color:var(--muted)}
+  .qty{margin-top:8px;height:44px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:space-between;overflow:hidden}
+  .qty button{width:48px;height:44px;font-size:22px;font-weight:900;color:var(--brand)}
+  .qty span{font-weight:900}
 
-  /* Combo row */
-  .hscroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;margin:0 -14px;padding-left:14px;padding-right:14px}
+  /* Kits */
+  .hscroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -14px;padding:0 14px 4px}
   .hscroll::-webkit-scrollbar{display:none}
-  .combo{min-width:78%;scroll-snap-align:start;background:#FFF6E6;border:1.5px dashed var(--accent);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:6px}
-  .combo .em{font-size:30px;letter-spacing:4px}
-  .save{color:var(--good);font-weight:800;font-size:13px}
+  .kit{min-width:72%;max-width:72%;scroll-snap-align:start;background:#fff;border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+  .kit .pimg{aspect-ratio:16/10}
+  .kit .pbody{gap:3px}
+  .save{color:var(--good);font-weight:900;font-size:13px}
 
-  /* WhatsApp help */
+  /* Steps strip (education for first-time buyers) */
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .how div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center;font-size:12.5px;font-weight:700}
+  .how b{display:block;font-size:26px;margin-bottom:4px}
+
+  .quote{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;min-width:80%;scroll-snap-align:start;font-size:13.5px}
+  .quote b{display:block;margin-top:6px;font-size:13px}
+
   .wa{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px}
-  .wa .b{margin-left:auto;background:var(--wa);color:#fff;font-weight:800;padding:10px 14px;border-radius:12px;white-space:nowrap}
+  .wa .b{margin-left:auto;background:var(--wa);color:#fff;font-weight:900;padding:10px 14px;border-radius:12px;white-space:nowrap}
 
   /* Sticky cart bar */
-  .cartbar{position:fixed;left:50%;transform:translateX(-50%);bottom:72px;width:calc(100% - 20px);max-width:420px;background:var(--accent);color:var(--accent-ink);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px;z-index:25;box-shadow:0 6px 20px rgba(0,0,0,.18)}
-  .cartbar .go{margin-left:auto;background:var(--brand);color:#fff;font-weight:800;padding:10px 16px;border-radius:10px}
+  .cartbar{position:fixed;left:50%;transform:translateX(-50%);bottom:72px;width:calc(100% - 20px);max-width:420px;background:var(--accent);color:var(--accent-ink);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px;z-index:25;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+  .cartbar .go{margin-left:auto;background:var(--brand);color:#fff;font-weight:900;padding:10px 16px;border-radius:10px}
 
-  /* Bottom nav */
   .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:440px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);z-index:30;padding-bottom:env(safe-area-inset-bottom)}
-  .nav button{height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:600;color:var(--muted);position:relative}
+  .nav button{height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:700;color:var(--muted);position:relative}
   .nav button b{font-size:22px}
   .nav button.on{color:var(--brand)}
-  .badge{position:absolute;top:8px;right:calc(50% - 22px);background:var(--bad);color:#fff;font-size:11px;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+  .badge{position:absolute;top:8px;right:calc(50% - 22px);background:var(--bad);color:#fff;font-size:11px;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px;font-style:normal}
 
-  /* Product detail sheet */
-  .sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
-  .sheet .in{background:var(--bg);width:100%;max-width:440px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding-bottom:90px}
-  .sheet .hero{aspect-ratio:4/3;display:grid;place-items:center;font-size:120px;position:relative}
-  .x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:#fff;font-size:20px;font-weight:800}
+  /* Product sheet */
+  .sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}
+  .sheet .in{background:var(--bg);width:100%;max-width:440px;max-height:94vh;overflow:auto;border-radius:20px 20px 0 0;padding-bottom:90px}
+  .sheet .himg{aspect-ratio:1/1;max-height:46vh;width:100%;position:relative;background:var(--soft)}
+  .sheet .himg img{width:100%;height:100%;object-fit:contain}
+  .x{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;background:#fff;font-size:20px;font-weight:900;box-shadow:0 2px 8px rgba(0,0,0,.15)}
   .pts{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:8px}
   .pts li{background:#fff;border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:14.5px}
-  .sizes{display:flex;gap:8px}
-  .size{flex:1;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px;text-align:center}
-  .size.on{border-color:var(--brand);background:#E7F1EC}
-  .size small{display:block;color:var(--muted);font-size:12px}
-  .sheet .foot{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px}
-  .btn{height:52px;border-radius:14px;font-weight:800;font-size:16px;flex:1}
+  .sheet .foot{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;z-index:51}
+  .btn{height:52px;border-radius:14px;font-weight:900;font-size:16px;flex:1}
   .btn.pri{background:var(--brand);color:#fff}
   .btn.sec{background:#fff;border:2px solid var(--brand);color:var(--brand)}
   .btn.wa2{background:var(--wa);color:#fff}
+  .btn:disabled{opacity:.45}
 
   /* Cart & checkout */
   .line{display:flex;gap:10px;background:#fff;border-radius:var(--r);padding:10px;border:1px solid var(--line);margin-bottom:10px;align-items:center}
-  .line .th{width:64px;height:64px;border-radius:12px;display:grid;place-items:center;font-size:34px;flex:none}
-  .line .qty{width:120px;margin:0}
+  .line .th{width:64px;height:64px;border-radius:12px;overflow:hidden;flex:none;background:var(--soft)}
+  .line .th img{width:100%;height:100%;object-fit:cover}
+  .line .qty{width:116px;margin:0}
   .bill{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line)}
-  .bill div{display:flex;justify-content:space-between;padding:4px 0;font-size:14.5px}
-  .bill .tot{border-top:1px dashed var(--line);margin-top:6px;padding-top:10px;font-weight:800;font-size:17px}
-  .bill .g{color:var(--good);font-weight:700}
-  .progress{background:#fff;border-radius:12px;padding:10px 12px;border:1px solid var(--line);font-size:13.5px;margin-bottom:10px}
+  .bill div{display:flex;justify-content:space-between;align-items:center;padding:4px 0;font-size:14.5px}
+  .bill .tot{border-top:1px dashed var(--line);margin-top:6px;padding-top:10px;font-weight:900;font-size:17px}
+  .bill .g{color:var(--good);font-weight:800}
+  .progress{background:#fff;border-radius:12px;padding:10px 12px;border:1px solid var(--line);font-size:13.5px;margin-bottom:10px;font-weight:600}
   .bar{height:8px;background:var(--line);border-radius:4px;margin-top:6px;overflow:hidden}
   .bar i{display:block;height:100%;background:var(--good);border-radius:4px}
   .steps{display:flex;gap:6px;margin-bottom:12px}
   .steps div{flex:1;height:6px;border-radius:3px;background:var(--line)}
   .steps div.on{background:var(--brand)}
   .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
-  .field label{font-weight:700;font-size:14px}
+  .field label{font-weight:800;font-size:14px}
   .field input{height:52px;border:2px solid var(--line);border-radius:12px;padding:0 14px;font-size:17px;background:#fff;outline:0}
   .field input:focus{border-color:var(--brand)}
   .pay{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;width:100%;text-align:left}
-  .pay.on{border-color:var(--brand);background:#E7F1EC}
+  .pay.on{border-color:var(--brand);background:var(--soft)}
   .pay .ic{font-size:28px}
   .pay small{display:block;color:var(--muted);font-size:12.5px}
-  .pay .pill{margin-left:auto;font-size:11px;font-weight:800;background:var(--accent);color:var(--accent-ink);padding:3px 8px;border-radius:6px}
+  .pay .pill{margin-left:auto;font-size:11px;font-weight:900;background:var(--accent);color:var(--accent-ink);padding:3px 8px;border-radius:6px}
+  .back{color:var(--brand);font-weight:800;margin-bottom:8px;height:36px}
   .done{text-align:center;padding:40px 20px}
   .done .big{font-size:80px}
   .empty{text-align:center;color:var(--muted);padding:50px 20px}
@@ -144,31 +170,34 @@
 <body>
 <div class="app" id="app">
 
+  <div class="strip" data-t="strip"></div>
   <header class="top">
     <div class="row">
-      <div class="logo">YAAN<span>MAN</span></div>
+      <div class="logo"><b>YAAN</b><small>MAN</small></div>
       <button class="pin" id="pinBtn">📍 <span id="pinTxt"></span></button>
       <button class="lang" id="langBtn">हिंदी</button>
     </div>
     <label class="search">🔍<input id="q" type="search" autocomplete="off"></label>
   </header>
 
-  <!-- HOME / SHOP -->
+  <!-- SHOP -->
   <main id="v-home">
     <div class="trust">
       <div><b>💵</b><span data-t="cod"></span></div>
-      <div><b>🚚</b><span data-t="ship"></span></div>
-      <div><b>↩️</b><span data-t="ret"></span></div>
+      <div><b>🦈</b><span data-t="shark"></span></div>
+      <div><b>🌿</b><span data-t="vegan"></span></div>
+      <div><b>🇮🇳</b><span data-t="indian"></span></div>
     </div>
 
     <section>
-      <div class="banner">
-        <div>
-          <div class="big" data-t="bannerBig"></div>
-          <div style="font-size:13px;opacity:.9;margin-top:4px" data-t="bannerSub"></div>
-          <span class="code">YAAN10</span>
+      <div class="hero">
+        <div class="txt">
+          <span class="k" data-t="heroK"></span>
+          <div class="big" data-t="heroBig"></div>
+          <div class="s" data-t="heroSub"></div>
+          <button class="cta" onclick="openP('navigator')" data-t="heroCta"></button>
         </div>
-        <div class="art">🧔🏽</div>
+        <img src="https://www.yaanman.in/cdn/shop/files/12.webp?width=360" alt="" onerror="this.remove()">
       </div>
     </section>
 
@@ -177,15 +206,34 @@
       <div class="probs" id="probs"></div>
     </section>
 
-    <section id="comboSec">
-      <h2 data-t="comboTitle"></h2>
-      <p class="sub" data-t="comboSub"></p>
-      <div class="hscroll" id="combos"></div>
+    <section>
+      <div class="shadebox">
+        <b data-t="shadeTitle"></b>
+        <div style="font-size:13px;color:var(--muted)" data-t="shadeSub"></div>
+        <div class="shades" id="shades"></div>
+        <button class="help-link" data-wa="shade" data-t="shadeHelp"></button>
+      </div>
+    </section>
+
+    <section id="kitSec">
+      <h2 data-t="kitTitle"></h2>
+      <p class="sub" data-t="kitSub"></p>
+      <div class="hscroll" id="kits"></div>
     </section>
 
     <section>
       <h2 id="listTitle"></h2>
       <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="howSec">
+      <h2 data-t="howTitle"></h2>
+      <div class="how" id="how"></div>
+    </section>
+
+    <section id="revSec">
+      <h2 data-t="revTitle"></h2>
+      <div class="hscroll" id="reviews"></div>
     </section>
 
     <section>
@@ -198,20 +246,14 @@
     <p class="note" data-t="demo"></p>
   </main>
 
-  <!-- CART -->
   <main id="v-cart" class="hide"><section id="cartBody"></section></main>
-
-  <!-- ORDERS -->
   <main id="v-orders" class="hide"><section id="ordersBody"></section></main>
-
-  <!-- HELP -->
   <main id="v-help" class="hide">
     <section>
       <h2 data-t="helpTitle"></h2>
-      <div class="pts" id="faq"></div>
+      <ul class="pts" id="faq"></ul>
       <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
         <button class="btn wa2" data-wa>💬 <span data-t="waChat"></span></button>
-        <button class="btn sec" onclick="location.href='tel:+910000000000'">📞 <span data-t="call"></span></button>
       </div>
     </section>
   </main>
@@ -222,7 +264,7 @@
   </div>
 
   <nav class="nav">
-    <button data-go="home" class="on"><b>🏠</b><span data-t="nHome"></span></button>
+    <button data-go="home" class="on"><b>🛍️</b><span data-t="nHome"></span></button>
     <button data-go="cart"><b>🛒</b><span data-t="nCart"></span><i class="badge hide" id="badge"></i></button>
     <button data-go="orders"><b>📦</b><span data-t="nOrders"></span></button>
     <button data-go="help"><b>🙋🏽‍♂️</b><span data-t="nHelp"></span></button>
@@ -233,140 +275,184 @@
 <div class="toast" id="toast"></div>
 
 <script>
-/* ============ DATA (sample catalog — swap with the real Yaanman catalog) ============ */
+/* ===== CATALOG — from yaanman.in (Dec 2026). shade:true = Light/Medium/Dark variants ===== */
+const IMG = f => `https://www.yaanman.in/cdn/shop/files/${f}?width=360`;
 const PRODUCTS = [
-  {id:'fw', em:'🧴', bg:'#E3F0FA', prob:['oily','acne'], best:true,
-   en:{n:'Charcoal Face Wash', f:'Oily skin & pimples', p:['Removes oil & dirt','Reduces pimples','Fresh feel all day']},
-   hi:{n:'चारकोल फेस वॉश', f:'ऑयली स्किन और मुंहासे', p:['तेल और गंदगी हटाए','मुंहासे कम करे','पूरे दिन फ्रेश']},
-   sizes:[{s:'50 ml',p:99,m:149},{s:'100 ml',p:179,m:249}], r:4.4, rc:2310},
-  {id:'bo', em:'🧔🏽', bg:'#F7EBDD', prob:['beard'], best:true,
-   en:{n:'Beard Growth Oil', f:'Patchy / slow beard', p:['Thicker-looking beard','No sticky feel','Natural oils']},
-   hi:{n:'बियर्ड ग्रोथ ऑयल', f:'कम या पैची दाढ़ी', p:['घनी दिखने वाली दाढ़ी','चिपचिपा नहीं','नेचुरल तेल']},
-   sizes:[{s:'30 ml',p:199,m:299},{s:'60 ml',p:349,m:499}], r:4.3, rc:1875},
-  {id:'sh', em:'🧪', bg:'#E8F3E8', prob:['dandruff','hair'],
-   en:{n:'Anti-Dandruff Shampoo', f:'Dandruff & itchy scalp', p:['Stops flakes','Calms itching','Gentle for daily use']},
-   hi:{n:'एंटी-डैंड्रफ शैम्पू', f:'रूसी और खुजली', p:['रूसी रोके','खुजली शांत करे','रोज़ इस्तेमाल के लिए']},
-   sizes:[{s:'100 ml',p:149,m:199},{s:'200 ml',p:259,m:349}], r:4.2, rc:964},
-  {id:'sc', em:'☀️', bg:'#FFF3D6', prob:['tan','oily'],
-   en:{n:'Sunscreen SPF 50', f:'Tanning & sun damage', p:['No white cast','Light gel','Sweat-proof']},
-   hi:{n:'सनस्क्रीन SPF 50', f:'टैनिंग और धूप', p:['सफ़ेद परत नहीं','हल्का जेल','पसीने में भी टिके']},
-   sizes:[{s:'50 g',p:249,m:349}], r:4.5, rc:1120},
-  {id:'dt', em:'🌫️', bg:'#ECE8F6', prob:['smell'], best:true,
-   en:{n:'Perfume Body Spray', f:'Sweat smell', p:['Long lasting','No gas, all perfume','Pocket size option']},
-   hi:{n:'परफ्यूम बॉडी स्प्रे', f:'पसीने की बदबू', p:['लंबे समय तक','गैस नहीं, सिर्फ़ परफ्यूम','पॉकेट साइज़ भी']},
-   sizes:[{s:'20 ml',p:99,m:149},{s:'120 ml',p:299,m:399}], r:4.1, rc:3020},
-  {id:'hw', em:'💈', bg:'#F6E3E3', prob:['hair'],
-   en:{n:'Hair Wax — Strong Hold', f:'Styling all day', p:['Holds 12 hours','Washes off easily','Matte look']},
-   hi:{n:'हेयर वैक्स — स्ट्रॉन्ग होल्ड', f:'पूरे दिन स्टाइल', p:['12 घंटे पकड़','आसानी से धुले','मैट लुक']},
-   sizes:[{s:'50 g',p:179,m:249}], r:4.2, rc:701},
-  {id:'mo', em:'💧', bg:'#E3F5F5', prob:['tan','acne'],
-   en:{n:'Oil-Free Moisturiser', f:'Dry or dull face', p:['Non-sticky','Glow in 7 days','Works under sunscreen']},
-   hi:{n:'ऑयल-फ्री मॉइस्चराइज़र', f:'रूखा या बेजान चेहरा', p:['चिपचिपा नहीं','7 दिन में ग्लो','सनस्क्रीन के साथ']},
-   sizes:[{s:'50 g',p:199,m:279}], r:4.3, rc:588},
-  {id:'bw', em:'🫧', bg:'#E6EEF8', prob:['smell','acne'],
-   en:{n:'Activated Charcoal Body Wash', f:'Body acne & odour', p:['Deep clean','Fresh mint feel','Big 250 ml pack']},
-   hi:{n:'चारकोल बॉडी वॉश', f:'पीठ के दाने और बदबू', p:['गहरी सफ़ाई','पुदीना जैसी ठंडक','बड़ा 250 ml पैक']},
-   sizes:[{s:'250 ml',p:229,m:299}], r:4.0, rc:412},
+  // Makeup
+  {id:'navigator',img:'12.webp',p:1900,m:2500,shade:true,kit:true,best:true,need:['wedding','tone','dark'],
+   en:{n:'Navigator Kit',f:"India's first men's makeup kit",pts:['Base + Tinted Moisturizer + Foundation + Set Spray','Everyday sharp look in 5 minutes','Fragrance-free, no white cast']},
+   hi:{n:'नेविगेटर किट',f:'भारत की पहली पुरुषों की मेकअप किट',pts:['बेस + टिंटेड मॉइस्चराइज़र + फाउंडेशन + सेट स्प्रे','5 मिनट में शार्प लुक','खुशबू नहीं, सफ़ेद परत नहीं']},
+   use:['tm','fd','ss']},
+  {id:'tinted',img:'Group1171279359.webp',p:639,m:799,shade:true,best:true,need:['tone','tan'],
+   en:{n:'Tinted Moisturizer',f:'Even skin tone, natural look',pts:['Light coverage — looks like your skin','Moisturises too','With kale oil & trehalose']},
+   hi:{n:'टिंटेड मॉइस्चराइज़र',f:'एक जैसा स्किन टोन, नेचुरल लुक',pts:['हल्की कवरेज — असली स्किन जैसी','साथ में मॉइस्चराइज़ भी','केल ऑयल और ट्रेहलोज़ के साथ']}},
+  {id:'foundation',img:'Group1171279360.webp',p:719,m:899,shade:true,need:['tone','wedding','dark','acne'],
+   en:{n:'Foundation',f:'Hide marks & uneven patches',pts:['Covers marks and redness','Matte finish, no shine','Lasts long in heat']},
+   hi:{n:'फाउंडेशन',f:'दाग और धब्बे छुपाए',pts:['दाग और लाली छुपाए','मैट फ़िनिश, चमक नहीं','गर्मी में भी टिके']}},
+  {id:'base',img:'Group_1171279417.webp',p:719,m:899,need:['oily','wedding'],
+   en:{n:'Base (Primer)',f:'Smooth skin, makeup lasts longer',pts:['Fills open pores','Controls oil','Apply before foundation']},
+   hi:{n:'बेस (प्राइमर)',f:'स्मूद स्किन, मेकअप ज़्यादा टिके',pts:['खुले पोर्स भरे','तेल कंट्रोल करे','फाउंडेशन से पहले लगाएँ']}},
+  {id:'stick',img:'Group1171279416.webp',p:559,m:699,shade:true,oos:true,need:['dark','acne'],
+   en:{n:'Perfection Stick (Concealer)',f:'Dark circles & pimple marks',pts:['Pocket size stick','Dab, blend, done','Hides spots instantly']},
+   hi:{n:'परफेक्शन स्टिक (कंसीलर)',f:'काले घेरे और मुंहासों के दाग',pts:['पॉकेट साइज़ स्टिक','लगाएँ, फैलाएँ, हो गया','दाग तुरंत छुपाए']}},
+  {id:'spray',img:'Group1171279358_41492175-f89e-4c35-966d-a8346faf0f06.webp',p:399,m:499,need:['wedding','oily'],
+   en:{n:'Hydrating Set Spray',f:'Lock the look all day',pts:['Keeps makeup in place','Fresh, cool feel','Use any time to refresh']},
+   hi:{n:'हाइड्रेटिंग सेट स्प्रे',f:'पूरे दिन लुक लॉक करे',pts:['मेकअप जगह पर रखे','ताज़ा, ठंडा एहसास','कभी भी रिफ्रेश करें']}},
+  {id:'lip',img:'Group1171278649_2.png',p:359,m:449,need:['lips'],
+   en:{n:'Moisturizing Lip Balm',f:'Dry, dark or cracked lips',pts:['No shine, no colour','Softens cracked lips','Daily use']},
+   hi:{n:'मॉइस्चराइज़िंग लिप बाम',f:'रूखे, काले या फटे होंठ',pts:['चमक नहीं, रंग नहीं','फटे होंठ मुलायम करे','रोज़ के लिए']}},
+  // Skin care
+  {id:'facewash',img:'Artboard1copy.webp',p:319,m:399,best:true,need:['oily','acne'],
+   en:{n:'Combat Ready Face Wash',f:'Oil, dirt & pimples',pts:['Deep cleans oily skin','Gentle for daily use','Start every routine with this']},
+   hi:{n:'कॉम्बैट रेडी फेस वॉश',f:'तेल, गंदगी और मुंहासे',pts:['ऑयली स्किन की गहरी सफ़ाई','रोज़ इस्तेमाल के लिए','हर रूटीन की शुरुआत']}},
+  {id:'gel',img:'712CX_AWxkL._SL1500.jpg',p:399,m:499,need:['oily'],
+   en:{n:'Gel Moisturizer',f:'Hydration without grease',pts:['Light, non-greasy','Deep nourishment','Good for oily skin']},
+   hi:{n:'जेल मॉइस्चराइज़र',f:'बिना चिपचिपाहट नमी',pts:['हल्का, चिपचिपा नहीं','गहरा पोषण','ऑयली स्किन के लिए सही']}},
+  {id:'sun',img:'Group1171278649_1.png',p:559,m:699,need:['tan'],
+   en:{n:'Reign Sunscreen',f:'Tanning & sun damage',pts:['No white cast','Light on skin','Use every morning']},
+   hi:{n:'रेन सनस्क्रीन',f:'टैनिंग और धूप से बचाव',pts:['सफ़ेद परत नहीं','स्किन पर हल्का','हर सुबह लगाएँ']}},
+  {id:'eye',img:'1.webp',p:559,m:699,need:['dark'],
+   en:{n:'Under Eye Gel',f:'Dark circles & puffy eyes',pts:['Brightens dark circles','De-puffing applicator','Cooling feel']},
+   hi:{n:'अंडर आई जेल',f:'काले घेरे और सूजी आँखें',pts:['काले घेरे हल्के करे','सूजन कम करने वाला एप्लीकेटर','ठंडक का एहसास']}},
+  {id:'spotzero',img:'slide_1_cover_slide_1d0470b5-9a59-45e5-b815-32177a736ae6.webp',p:719,m:899,need:['acne','tone'],
+   en:{n:'Spot Zero Mucin Serum',f:'Dark spots & marks',pts:['Fades spots over time','Snail mucin formula','2–3 drops at night']},
+   hi:{n:'स्पॉट ज़ीरो म्यूसिन सीरम',f:'काले धब्बे और निशान',pts:['धीरे-धीरे धब्बे हल्के करे','स्नेल म्यूसिन फ़ॉर्मूला','रात में 2–3 बूँद']}},
+  {id:'acnemucin',img:'slide_1_cover_slide_15ae319a-27f5-4345-a289-0d4e2d26b2fa.webp',p:719,m:899,need:['acne'],
+   en:{n:'Acne Defense Mucin Serum',f:'Active pimples',pts:['Calms pimples','Prevents new breakouts','Light, fast absorbing']},
+   hi:{n:'एक्ने डिफेंस म्यूसिन सीरम',f:'मुंहासे',pts:['मुंहासे शांत करे','नए मुंहासे रोके','हल्का, जल्दी सोखे']}},
+  {id:'scent',img:'1_49386c7c-2a97-40b1-8eab-ce133fd0f487.webp',p:479,m:599,need:['smell'],
+   en:{n:'Silent Edge Fragrance',f:'Smell fresh all day',pts:['Long-lasting','Not too strong','Office to evening']},
+   hi:{n:'साइलेंट एज परफ्यूम',f:'पूरे दिन ताज़ा खुशबू',pts:['लंबे समय तक','ज़्यादा तेज़ नहीं','ऑफ़िस से शाम तक']}},
+  // Kits
+  {id:'combat',img:'1_edecc2d4-6189-4b73-8135-02a24801ebcd.webp',p:1199,m:1499,shade:true,kit:true,need:['acne','dark','oily'],
+   en:{n:'Combat Ready Pack',f:'Face wash + concealer starter',pts:['Clean skin + hide marks','Best first buy','Pocket friendly']},
+   hi:{n:'कॉम्बैट रेडी पैक',f:'फेस वॉश + कंसीलर स्टार्टर',pts:['साफ़ स्किन + दाग छुपाए','पहली ख़रीद के लिए बेस्ट','जेब पर हल्का']}},
+  {id:'bare',img:'skin_care_bundle_1_1.png',p:1040,m:1300,kit:true,need:['oily','tan'],
+   en:{n:'Bare Minimum Skin Care',f:'Simple daily routine',pts:['Wash, moisturise, protect','No makeup needed','2 minutes a day']},
+   hi:{n:'बेयर मिनिमम स्किन केयर',f:'आसान रोज़ का रूटीन',pts:['धोएँ, नमी दें, बचाएँ','मेकअप की ज़रूरत नहीं','दिन में 2 मिनट']}},
+  {id:'skinbundle',img:'sun1.webp',p:1596,m:1996,kit:true,need:['tan','dark'],
+   en:{n:'Skin Care Bundle',f:'Full skin care set',pts:['Complete routine','Best value on skin care','Great gift']},
+   hi:{n:'स्किन केयर बंडल',f:'पूरा स्किन केयर सेट',pts:['पूरा रूटीन','स्किन केयर पर बेस्ट वैल्यू','बढ़िया गिफ़्ट']}},
+  {id:'ultimate',img:'1_75f19f6a-ef9b-4dab-9d2d-419ab825d645.webp',p:2400,m:3000,shade:true,kit:true,need:['wedding'],
+   en:{n:'Ultimate Set',f:'Makeup + skin care together',pts:['Everything for a big day','Shaadi / party ready','Save ₹600']},
+   hi:{n:'अल्टीमेट सेट',f:'मेकअप + स्किन केयर साथ',pts:['बड़े दिन के लिए सब कुछ','शादी / पार्टी के लिए तैयार','₹600 की बचत']}},
+  {id:'arsenal',img:'ArsenalPeanding_1.webp',p:2800,m:3500,shade:true,kit:true,need:['wedding'],
+   en:{n:'Arsenal Set',f:'The complete collection',pts:['Our biggest set','For grooming lovers','Save ₹700']},
+   hi:{n:'आर्सेनल सेट',f:'पूरा कलेक्शन',pts:['हमारा सबसे बड़ा सेट','ग्रूमिंग के शौकीनों के लिए','₹700 की बचत']}},
 ];
-const COMBOS = [
-  {id:'c1', items:['fw','sc','mo'], p:499, en:{n:'Daily Face Kit'}, hi:{n:'डेली फेस किट'}},
-  {id:'c2', items:['bo','sh','hw'], p:549, en:{n:'Beard & Hair Kit'}, hi:{n:'दाढ़ी और बाल किट'}},
-  {id:'c3', items:['dt','bw'], p:349, en:{n:'Smell Fresh Kit'}, hi:{n:'फ्रेश खुशबू किट'}},
-];
-const PROBS = [
+const NEEDS = [
   {id:'all',em:'✨',en:'All',hi:'सभी'},
-  {id:'oily',em:'💦',en:'Oily skin',hi:'ऑयली स्किन'},
-  {id:'acne',em:'🔴',en:'Pimples',hi:'मुंहासे'},
-  {id:'beard',em:'🧔🏽',en:'Beard',hi:'दाढ़ी'},
-  {id:'dandruff',em:'❄️',en:'Dandruff',hi:'रूसी'},
+  {id:'wedding',em:'🤵🏽',en:'Shaadi / party look',hi:'शादी / पार्टी लुक'},
+  {id:'dark',em:'👁️',en:'Dark circles',hi:'काले घेरे'},
+  {id:'acne',em:'🔴',en:'Pimples & marks',hi:'मुंहासे और दाग'},
+  {id:'tone',em:'🎨',en:'Uneven skin',hi:'असमान रंगत'},
+  {id:'oily',em:'💦',en:'Oily face',hi:'ऑयली चेहरा'},
   {id:'tan',em:'☀️',en:'Tanning',hi:'टैनिंग'},
-  {id:'smell',em:'🌸',en:'Sweat smell',hi:'पसीने की बदबू'},
-  {id:'hair',em:'💇🏽‍♂️',en:'Hair style',hi:'हेयर स्टाइल'},
+  {id:'lips',em:'👄',en:'Dry lips',hi:'रूखे होंठ'},
 ];
-const FREE_SHIP = 399, SHIP_FEE = 49, PREPAID_OFF = 0.05;
+const SHADES = [{id:'L',c:'#E8BE98',en:'Light',hi:'हल्का'},{id:'M',c:'#C28A5E',en:'Medium',hi:'मध्यम'},{id:'D',c:'#7E5134',en:'Dark',hi:'गहरा'}];
+const REVIEWS = [
+  {n:'Rohit G.',en:'Lasts even in the heat. Lightweight, no white cast, fragrance-free, budget friendly.',hi:'गर्मी में भी टिकता है। हल्का, सफ़ेद परत नहीं, खुशबू नहीं, बजट में।'},
+  {n:'Dhruv S.',en:'Hydrates, brightens dark circles. The de-puffing applicator is great.',hi:'नमी देता है, काले घेरे हल्के करता है। एप्लीकेटर बढ़िया है।'},
+  {n:'Sushil K.',en:'Gel Moisturizer is light and non-greasy. My skin has never felt better.',hi:'जेल मॉइस्चराइज़र हल्का है, चिपचिपा नहीं। स्किन पहले से बेहतर।'},
+];
+const FREE_SHIP = 499, SHIP_FEE = 49, PREPAID_OFF = 0.05;   // assumptions — confirm with brand
+const WA_NUM = '910000000000';                                // replace with real WhatsApp number
 
-/* ============ COPY (English / Hindi) ============ */
+/* ===== COPY ===== */
 const T = {
- en:{cod:'Cash on Delivery',ship:'Free delivery ₹399+',ret:'7-day easy return',bannerBig:'Flat 10% OFF',bannerSub:'On your first order',
-  probTitle:'What do you want to fix?',comboTitle:'Combo packs — save more',comboSub:'Most bought together',
-  all:'Bestsellers for you',waTitle:'Need help choosing?',waSub:'Chat with us in Hindi or English',
-  demo:'Concept prototype · sample products & prices',nHome:'Shop',nCart:'Cart',nOrders:'Orders',nHelp:'Help',
-  add:'ADD',viewCart:'View cart',items:'items',item:'item',save:'You save',search:'Search face wash, beard oil…',
-  forP:'For',why:'Why men love it',size:'Choose size',buyNow:'Buy now',addCart:'Add to cart',reviews:'reviews',
-  cartEmpty:'Your cart is empty',startShop:'Start shopping',yourCart:'Your cart',bill:'Bill details',mrp:'MRP total',disc:'Discount',
+ en:{strip:'Flat 20% OFF on everything · Cash on Delivery',cod:'Cash on Delivery',shark:'Backed by Sharks',vegan:'100% Vegan',indian:'For Indian skin',
+  heroK:"INDIA'S FIRST",heroBig:"Men's makeup. Subtle. Sharp.",heroSub:'Boardroom to baraat — no one will know',heroCta:'Shop Navigator Kit →',
+  probTitle:'What do you want to fix?',shadeTitle:'Pick your skin shade once',shadeSub:'We will choose the right shade in every product',shadeHelp:'Not sure? Send a selfie on WhatsApp →',
+  kitTitle:'Kits — save more',kitSub:'Everything you need, in one box',all:'All products',howTitle:'New to makeup? It is easy',
+  how:[['🧴','Wash face'],['👆','Dot & blend with fingers'],['💨','Spray to lock']],revTitle:'What men are saying',
+  waTitle:'Need help choosing?',waSub:'Chat in Hindi or English',demo:'Concept app · products & prices from yaanman.in',
+  nHome:'Shop',nCart:'Cart',nOrders:'Orders',nHelp:'Help',add:'ADD',oos:'Out of stock',viewCart:'View cart',items:'items',item:'item',save:'You save',
+  search:'Search concealer, face wash…',shadeL:'Shade',forP:'Best for',why:'Why men love it',buyNow:'Buy now',addCart:'Add to cart',
+  pickShade:'Choose your shade',cartEmpty:'Your cart is empty',startShop:'Start shopping',yourCart:'Your cart',bill:'Bill details',mrp:'MRP total',disc:'Discount',
   delivery:'Delivery',free:'FREE',toPay:'To pay',proceed:'Continue',addMore:'Add ₹{x} more for FREE delivery',gotFree:'🎉 You got FREE delivery!',
   addr:'Delivery address',name:'Your name',phone:'Mobile number',pinL:'Pincode',house:'House no., street, area',city:'City / town',
   payT:'How will you pay?',codT:'Cash on Delivery',codS:'Pay cash or UPI when it arrives',upiT:'UPI — PhonePe, GPay, Paytm',upiS:'Extra 5% OFF on prepaid',
-  place:'Place order',placed:'Order placed!',arrive:'Arrives in 3–5 days',track:'We will send updates on WhatsApp',keep:'Keep shopping',
-  noOrders:'No orders yet',ordered:'Ordered',reorder:'Order again',onWay:'On the way',
-  helpTitle:'Help & questions',waChat:'Chat on WhatsApp',call:'Call us',
-  pinAsk:'Enter your pincode',pinDel:'Delivery to',pinOk:'✅ Delivery in 3–5 days · COD available',pinBad:'Enter a valid 6-digit pincode',
-  fill:'Please fill all details',added:'Added to cart',combo:'Combo',back:'← Back',prepaid:'Prepaid discount',
-  faq:[['💵','Is Cash on Delivery available?','Yes, on all pincodes we deliver to.'],['↩️','Can I return?','Yes, within 7 days if seal is unopened or product is damaged.'],['🚚','How long is delivery?','3–5 days in most towns.'],['🇮🇳','Is it safe for Indian skin?','Made in India, tested for Indian weather.']]},
- hi:{cod:'कैश ऑन डिलीवरी',ship:'₹399+ पर फ्री डिलीवरी',ret:'7 दिन आसान वापसी',bannerBig:'पूरे 10% की छूट',bannerSub:'आपके पहले ऑर्डर पर',
-  probTitle:'आपको क्या ठीक करना है?',comboTitle:'कॉम्बो पैक — ज़्यादा बचत',comboSub:'सबसे ज़्यादा साथ में खरीदे गए',
-  all:'आपके लिए बेस्टसेलर',waTitle:'चुनने में मदद चाहिए?',waSub:'हिंदी या English में बात करें',
-  demo:'कॉन्सेप्ट प्रोटोटाइप · सैंपल प्रोडक्ट और दाम',nHome:'शॉप',nCart:'कार्ट',nOrders:'ऑर्डर',nHelp:'मदद',
-  add:'जोड़ें',viewCart:'कार्ट देखें',items:'सामान',item:'सामान',save:'आपकी बचत',search:'फेस वॉश, बियर्ड ऑयल खोजें…',
-  forP:'किसके लिए',why:'क्यों पसंद है',size:'साइज़ चुनें',buyNow:'अभी खरीदें',addCart:'कार्ट में डालें',reviews:'रिव्यू',
-  cartEmpty:'आपका कार्ट खाली है',startShop:'शॉपिंग शुरू करें',yourCart:'आपका कार्ट',bill:'बिल',mrp:'MRP कुल',disc:'छूट',
+  place:'Place order',placed:'Order placed!',arrive:'Arrives in 3–5 days',track:'Updates will come on WhatsApp',keep:'Keep shopping',
+  noOrders:'No orders yet',ordered:'Ordered',reorder:'Order again',onWay:'On the way',helpTitle:'Help & questions',waChat:'Chat on WhatsApp',
+  pinAsk:'Enter pincode',pinDel:'Deliver to',pinOk:'✅ Delivery in 3–5 days · COD available',pinBad:'Enter a valid 6-digit pincode',
+  fill:'Please fill all details correctly',added:'Added to cart',kit:'Kit',back:'← Back',prepaid:'Prepaid discount',notify:'Notify me',notified:'We will WhatsApp you when it is back',
+  waMsg:'Hi Yaan Man, I need help choosing a product',waShade:'Hi Yaan Man, please help me pick my shade. Sending a selfie.',
+  faq:[['🤔','Is makeup really for men?','Yes — it is subtle. It hides marks and dark circles. Nobody can tell.'],['🎨','Which shade should I pick?','Light, Medium or Dark — match your neck colour. Or send a selfie on WhatsApp.'],['💵','Is Cash on Delivery available?','Yes.'],['🇮🇳','Is it safe for Indian skin?','Made for Indian skin and heat. Vegan and cruelty-free.'],['🙋🏽‍♂️','Do I need to be a pro?','No. Dot with fingers, blend, done in 5 minutes.']]},
+ hi:{strip:'हर प्रोडक्ट पर 20% छूट · कैश ऑन डिलीवरी',cod:'कैश ऑन डिलीवरी',shark:'शार्क्स का भरोसा',vegan:'100% वीगन',indian:'भारतीय स्किन के लिए',
+  heroK:'भारत का पहला',heroBig:'पुरुषों का मेकअप। हल्का। शार्प।',heroSub:'ऑफ़िस से बारात तक — किसी को पता नहीं चलेगा',heroCta:'नेविगेटर किट देखें →',
+  probTitle:'आपको क्या ठीक करना है?',shadeTitle:'एक बार अपना स्किन शेड चुनें',shadeSub:'हर प्रोडक्ट में सही शेड अपने आप चुना जाएगा',shadeHelp:'पक्का नहीं? WhatsApp पर सेल्फ़ी भेजें →',
+  kitTitle:'किट — ज़्यादा बचत',kitSub:'सब कुछ, एक ही बॉक्स में',all:'सभी प्रोडक्ट',howTitle:'मेकअप नया है? बहुत आसान है',
+  how:[['🧴','चेहरा धोएँ'],['👆','उंगली से लगाएँ, फैलाएँ'],['💨','स्प्रे से लॉक करें']],revTitle:'लोग क्या कह रहे हैं',
+  waTitle:'चुनने में मदद चाहिए?',waSub:'हिंदी या English में बात करें',demo:'कॉन्सेप्ट ऐप · प्रोडक्ट और दाम yaanman.in से',
+  nHome:'शॉप',nCart:'कार्ट',nOrders:'ऑर्डर',nHelp:'मदद',add:'जोड़ें',oos:'स्टॉक में नहीं',viewCart:'कार्ट देखें',items:'सामान',item:'सामान',save:'आपकी बचत',
+  search:'कंसीलर, फेस वॉश खोजें…',shadeL:'शेड',forP:'किसके लिए',why:'क्यों पसंद है',buyNow:'अभी खरीदें',addCart:'कार्ट में डालें',
+  pickShade:'अपना शेड चुनें',cartEmpty:'आपका कार्ट खाली है',startShop:'शॉपिंग शुरू करें',yourCart:'आपका कार्ट',bill:'बिल',mrp:'MRP कुल',disc:'छूट',
   delivery:'डिलीवरी',free:'फ्री',toPay:'कुल भुगतान',proceed:'आगे बढ़ें',addMore:'फ्री डिलीवरी के लिए ₹{x} और जोड़ें',gotFree:'🎉 आपको फ्री डिलीवरी मिली!',
   addr:'डिलीवरी का पता',name:'आपका नाम',phone:'मोबाइल नंबर',pinL:'पिनकोड',house:'मकान नं., गली, मोहल्ला',city:'शहर / कस्बा',
   payT:'भुगतान कैसे करेंगे?',codT:'कैश ऑन डिलीवरी',codS:'सामान आने पर कैश या UPI से दें',upiT:'UPI — PhonePe, GPay, Paytm',upiS:'प्रीपेड पर 5% और छूट',
   place:'ऑर्डर करें',placed:'ऑर्डर हो गया!',arrive:'3–5 दिन में पहुँचेगा',track:'WhatsApp पर अपडेट मिलेंगे',keep:'और खरीदें',
-  noOrders:'अभी कोई ऑर्डर नहीं',ordered:'ऑर्डर किया',reorder:'फिर से मँगाएँ',onWay:'रास्ते में',
-  helpTitle:'मदद और सवाल',waChat:'WhatsApp पर बात करें',call:'कॉल करें',
-  pinAsk:'अपना पिनकोड डालें',pinDel:'डिलीवरी',pinOk:'✅ 3–5 दिन में डिलीवरी · COD उपलब्ध',pinBad:'सही 6 अंकों का पिनकोड डालें',
-  fill:'कृपया सारी जानकारी भरें',added:'कार्ट में जुड़ गया',combo:'कॉम्बो',back:'← वापस',prepaid:'प्रीपेड छूट',
-  faq:[['💵','क्या कैश ऑन डिलीवरी है?','हाँ, जहाँ भी हम डिलीवर करते हैं।'],['↩️','क्या वापस कर सकते हैं?','हाँ, 7 दिन में अगर सील नहीं खुली या सामान खराब है।'],['🚚','डिलीवरी में कितने दिन?','ज़्यादातर शहरों में 3–5 दिन।'],['🇮🇳','क्या भारतीय स्किन के लिए सही है?','भारत में बना, भारतीय मौसम के लिए टेस्टेड।']]},
+  noOrders:'अभी कोई ऑर्डर नहीं',ordered:'ऑर्डर किया',reorder:'फिर से मँगाएँ',onWay:'रास्ते में',helpTitle:'मदद और सवाल',waChat:'WhatsApp पर बात करें',
+  pinAsk:'पिनकोड डालें',pinDel:'डिलीवरी',pinOk:'✅ 3–5 दिन में डिलीवरी · COD उपलब्ध',pinBad:'सही 6 अंकों का पिनकोड डालें',
+  fill:'कृपया सारी जानकारी सही भरें',added:'कार्ट में जुड़ गया',kit:'किट',back:'← वापस',prepaid:'प्रीपेड छूट',notify:'आने पर बताएँ',notified:'स्टॉक आने पर WhatsApp करेंगे',
+  waMsg:'नमस्ते Yaan Man, मुझे प्रोडक्ट चुनने में मदद चाहिए',waShade:'नमस्ते Yaan Man, मेरा शेड चुनने में मदद करें। सेल्फ़ी भेज रहा हूँ।',
+  faq:[['🤔','क्या मेकअप पुरुषों के लिए है?','हाँ — बहुत हल्का है। दाग और काले घेरे छुपाता है। किसी को पता नहीं चलता।'],['🎨','कौन सा शेड लूँ?','हल्का, मध्यम या गहरा — अपनी गर्दन के रंग से मिलाएँ। या WhatsApp पर सेल्फ़ी भेजें।'],['💵','क्या कैश ऑन डिलीवरी है?','हाँ।'],['🇮🇳','क्या भारतीय स्किन के लिए सही है?','भारतीय स्किन और गर्मी के लिए बना। वीगन और क्रूरता-मुक्त।'],['🙋🏽‍♂️','क्या एक्सपर्ट होना ज़रूरी है?','नहीं। उंगली से लगाएँ, फैलाएँ, 5 मिनट में हो गया।']]},
 };
 
-/* ============ STATE ============ */
-const S = JSON.parse(localStorage.getItem('ym')||'{}');
-S.lang ||= 'hi'; S.cart ||= {}; S.orders ||= []; S.pin ||= ''; S.addr ||= {};
-let prob='all', view='home', step=0, payMode='cod', query='';
-const save=()=>localStorage.setItem('ym',JSON.stringify(S));
+/* ===== STATE ===== */
+const S = JSON.parse(localStorage.getItem('ym2')||'{}');
+S.lang ||= 'hi'; S.cart ||= {}; S.orders ||= []; S.pin ||= ''; S.addr ||= {}; S.shade ||= '';
+let need='all', view='home', step=0, payMode='cod', query='', sheetShade='';
+const save=()=>localStorage.setItem('ym2',JSON.stringify(S));
 const t=k=>T[S.lang][k];
 const $=s=>document.querySelector(s);
 const rs=n=>'₹'+n.toLocaleString('en-IN');
 const P=id=>PRODUCTS.find(p=>p.id===id);
-const C=id=>COMBOS.find(c=>c.id===id);
+const off=p=>Math.round((1-p.p/p.m)*100);
+const img=(p,cls='')=>`<img class="${cls}" loading="lazy" src="${IMG(p.img)}" alt="" onerror="this.remove()">`;
+const shadeName=id=>{const s=SHADES.find(x=>x.id===id);return s?s[S.lang]:''};
 
-/* cart key = productId|sizeIndex  or  combo id */
-function lineInfo(key){
-  if(key.startsWith('c')&&C(key)){const c=C(key);const mrp=c.items.reduce((a,i)=>a+P(i).sizes[0].m,0);
-    return{name:c[S.lang].n,sub:t('combo')+' · '+c.items.length+' '+t('items'),em:c.items.map(i=>P(i).em).join(''),bg:'#FFF6E6',p:c.p,m:mrp};}
-  const [id,si]=key.split('|');const p=P(id),s=p.sizes[+si];
-  return{name:p[S.lang].n,sub:s.s,em:p.em,bg:p.bg,p:s.p,m:s.m};
-}
-function totals(){
-  let n=0,sub=0,mrp=0;
-  for(const[k,q]of Object.entries(S.cart)){const l=lineInfo(k);n+=q;sub+=l.p*q;mrp+=l.m*q;}
-  const ship=sub>=FREE_SHIP||sub===0?0:SHIP_FEE;
-  const pre=payMode==='upi'?Math.round(sub*PREPAID_OFF):0;
-  return{n,sub,mrp,ship,pre,pay:sub+ship-pre};
-}
+/* cart key = id or id|shade */
+function lineInfo(key){const [id,sh]=key.split('|');const p=P(id);
+  return{p,name:p[S.lang].n,sub:sh?`${t('shadeL')}: ${shadeName(sh)}`:(p.kit?t('kit'):''),price:p.p,mrp:p.m};}
+function totals(){let n=0,sub=0,mrp=0;
+  for(const[k,q]of Object.entries(S.cart)){const l=lineInfo(k);n+=q;sub+=l.price*q;mrp+=l.mrp*q;}
+  const ship=sub>=FREE_SHIP||sub===0?0:SHIP_FEE, pre=payMode==='upi'?Math.round(sub*PREPAID_OFF):0;
+  return{n,sub,mrp,ship,pre,pay:sub+ship-pre};}
 function setQty(key,d){S.cart[key]=(S.cart[key]||0)+d;if(S.cart[key]<=0)delete S.cart[key];save();render();}
+/* Quick add from a card: shade products use the saved shade, or open the sheet to pick one */
+function quickAdd(id){const p=P(id);if(p.shade&&!S.shade)return openP(id);setQty(p.shade?id+'|'+S.shade:id,1);toast(t('added')+(p.shade?` · ${shadeName(S.shade)}`:''));}
+const cardKey=p=>p.shade?(S.shade?p.id+'|'+S.shade:null):p.id;
 
-/* ============ RENDER ============ */
 function qtyCtl(key){const q=S.cart[key]||0;
-  return q?`<div class="qty"><button onclick="event.stopPropagation();setQty('${key}',-1)">−</button><span>${q}</span><button onclick="event.stopPropagation();setQty('${key}',1)">+</button></div>`
-          :`<button class="add" onclick="event.stopPropagation();setQty('${key}',1);toast(t('added'))">${t('add')}</button>`;}
+  return`<div class="qty"><button onclick="event.stopPropagation();setQty('${key}',-1)" aria-label="−">−</button><span>${q}</span><button onclick="event.stopPropagation();setQty('${key}',1)" aria-label="+">+</button></div>`;}
+function addCtl(p){
+  if(p.oos)return`<button class="add ghost" onclick="event.stopPropagation();toast(t('notified'))">🔔 ${t('notify')}</button>`;
+  const k=cardKey(p);if(k&&S.cart[k])return qtyCtl(k);
+  return`<button class="add" onclick="event.stopPropagation();quickAdd('${p.id}')">${t('add')}</button>`;}
+
+/* ===== RENDER ===== */
+function card(p){const L=p[S.lang];
+  return`<div class="card" onclick="openP('${p.id}')"><div class="pimg">${p.kit?'🎁':'🧴'}${img(p)}${p.best?'<span class="tag">BESTSELLER</span>':''}<span class="off">${off(p)}% OFF</span>${p.oos?`<span class="oos">${t('oos')}</span>`:''}</div>
+  <div class="pbody"><div class="pname">${L.n}</div><div class="pfor">${L.f}</div>
+  ${p.shade&&S.shade?`<span class="chip">${t('shadeL')}: ${shadeName(S.shade)}</span>`:''}
+  <div class="price"><span class="now">${rs(p.p)}</span><span class="mrp">${rs(p.m)}</span></div>${addCtl(p)}</div></div>`;}
 
 function renderHome(){
-  $('#probs').innerHTML=PROBS.map(x=>`<button class="prob ${prob===x.id?'on':''}" onclick="prob='${x.id}';render()"><span class="ic">${x.em}</span>${x[S.lang]}</button>`).join('');
-  $('#combos').innerHTML=COMBOS.map(c=>{const l=lineInfo(c.id);
-    return`<div class="combo"><div class="em">${l.em}</div><b>${l.name}</b><div style="font-size:13px;color:var(--muted)">${c.items.map(i=>P(i)[S.lang].n).join(' + ')}</div>
-    <div class="price"><span class="now">${rs(c.p)}</span><span class="mrp">${rs(l.m)}</span><span class="save">${t('save')} ${rs(l.m-c.p)}</span></div>${qtyCtl(c.id)}</div>`}).join('');
+  $('#probs').innerHTML=NEEDS.map(x=>`<button class="prob ${need===x.id?'on':''}" onclick="need='${x.id}';render();document.getElementById('listTitle').scrollIntoView({behavior:'smooth',block:'start'})"><span class="ic">${x.em}</span>${x[S.lang]}</button>`).join('');
+  $('#shades').innerHTML=SHADES.map(s=>`<button class="shade ${S.shade===s.id?'on':''}" onclick="S.shade='${s.id}';save();render()"><i style="background:${s.c}"></i>${s[S.lang]}</button>`).join('');
+  $('#how').innerHTML=t('how').map((h,i)=>`<div><b>${h[0]}</b>${i+1}. ${h[1]}</div>`).join('');
+  $('#reviews').innerHTML=REVIEWS.map(r=>`<div class="quote">⭐⭐⭐⭐⭐<div style="margin-top:6px">"${r[S.lang]}"</div><b>— ${r.n}</b></div>`).join('');
+  $('#kits').innerHTML=PRODUCTS.filter(p=>p.kit).map(p=>{const L=p[S.lang];
+    return`<div class="kit" onclick="openP('${p.id}')"><div class="pimg">🎁${img(p)}<span class="off">${off(p)}% OFF</span></div>
+    <div class="pbody"><div class="pname">${L.n}</div><div class="pfor">${L.f}</div>
+    <div class="price"><span class="now">${rs(p.p)}</span><span class="mrp">${rs(p.m)}</span><span class="save">${t('save')} ${rs(p.m-p.p)}</span></div>${addCtl(p)}</div></div>`}).join('');
   const q=query.trim().toLowerCase();
-  let list=PRODUCTS.filter(p=>prob==='all'||p.prob.includes(prob));
+  let list=PRODUCTS.filter(p=>need==='all'?!p.kit:p.need.includes(need));
   if(q)list=PRODUCTS.filter(p=>(p.en.n+p.hi.n+p.en.f+p.hi.f).toLowerCase().includes(q));
-  $('#comboSec').classList.toggle('hide',!!q);
-  $('#listTitle').textContent=prob==='all'&&!q?t('all'):(q?`"${query}"`:PROBS.find(x=>x.id===prob)[S.lang]);
-  $('#grid').innerHTML=list.map(p=>{const s=p.sizes[0],L=p[S.lang],off=Math.round((1-s.p/s.m)*100);
-    return`<div class="card" onclick="openP('${p.id}')"><div class="pimg" style="background:${p.bg}">${p.em}${p.best?`<span class="tag">BESTSELLER</span>`:''}<span class="off">${off}% OFF</span></div>
-    <div class="pbody"><div class="pname">${L.n}</div><div class="pfor">${L.f}</div><div class="rate"><b>★ ${p.r}</b> (${p.rc.toLocaleString('en-IN')})</div>
-    <div class="price"><span class="now">${rs(s.p)}</span><span class="mrp">${rs(s.m)}</span></div><div style="font-size:12px;color:var(--muted)">${s.s}</div>${qtyCtl(p.id+'|0')}</div></div>`}).join('')||`<div class="empty" style="grid-column:1/-1"><b>🔍</b>—</div>`;
+  for(const id of['kitSec','howSec','revSec'])$('#'+id).classList.toggle('hide',!!q);
+  $('#listTitle').textContent=q?`"${query}"`:(need==='all'?t('all'):NEEDS.find(x=>x.id===need)[S.lang]);
+  $('#grid').innerHTML=list.map(card).join('')||`<div class="empty" style="grid-column:1/-1"><b>🔍</b>—</div>`;
 }
 
 function billHTML(x){return`<div class="bill"><b>${t('bill')}</b>
@@ -382,42 +468,39 @@ function renderCart(){
   if(step===3){el.innerHTML=`<div class="done"><div class="big">✅</div><h2>${t('placed')}</h2><p>${t('arrive')}<br><small style="color:var(--muted)">${t('track')}</small></p><button class="btn pri" style="width:100%" onclick="step=0;go('home')">${t('keep')}</button></div>`;return;}
   if(!x.n){el.innerHTML=`<div class="empty"><b>🛒</b><p>${t('cartEmpty')}</p><button class="btn pri" style="width:100%" onclick="go('home')">${t('startShop')}</button></div>`;return;}
   const steps=`<div class="steps"><div class="on"></div><div class="${step>=1?'on':''}"></div><div class="${step>=2?'on':''}"></div></div>`;
-  if(step===0){
-    const left=FREE_SHIP-x.sub;
+  if(step===0){const left=FREE_SHIP-x.sub;
     el.innerHTML=steps+`<h2>${t('yourCart')} · ${x.n} ${x.n>1?t('items'):t('item')}</h2>
     <div class="progress">${left>0?t('addMore').replace('{x}',left):t('gotFree')}<div class="bar"><i style="width:${Math.min(100,x.sub/FREE_SHIP*100)}%"></i></div></div>
-    ${Object.keys(S.cart).map(k=>{const l=lineInfo(k);return`<div class="line"><div class="th" style="background:${l.bg};font-size:${l.em.length>4?'16px':'34px'};white-space:nowrap;letter-spacing:-2px">${l.em}</div>
+    ${Object.keys(S.cart).map(k=>{const l=lineInfo(k);return`<div class="line"><div class="th">${img(l.p)}</div>
       <div style="flex:1;min-width:0"><b style="font-size:14.5px">${l.name}</b><div style="font-size:12.5px;color:var(--muted)">${l.sub}</div>
-      <div class="price"><span class="now" style="font-size:16px">${rs(l.p)}</span><span class="mrp">${rs(l.m)}</span></div></div>${qtyCtl(k)}</div>`}).join('')}
+      <div class="price"><span class="now" style="font-size:16px">${rs(l.price)}</span><span class="mrp">${rs(l.mrp)}</span></div></div>${qtyCtl(k)}</div>`}).join('')}
     ${billHTML(x)}<div style="height:12px"></div><button class="btn pri" style="width:100%" onclick="step=1;render()">${t('proceed')} · ${rs(x.pay)}</button>`;
-  } else if(step===1){
-    const a=S.addr;
-    el.innerHTML=steps+`<button onclick="step=0;render()" style="color:var(--brand);font-weight:700;margin-bottom:8px">${t('back')}</button><h2>${t('addr')}</h2>
-    ${fld('name',t('name'),'text',a.name)}${fld('phone',t('phone'),'tel',a.phone,'10')}${fld('pin',t('pinL'),'tel',a.pin||S.pin,'6')}${fld('house',t('house'),'text',a.house)}${fld('city',t('city'),'text',a.city)}
+  } else if(step===1){const a=S.addr;
+    el.innerHTML=steps+`<button class="back" onclick="step=0;render()">${t('back')}</button><h2>${t('addr')}</h2>
+    ${fld('name',t('name'),'text',a.name)}${fld('phone',t('phone'),'tel',a.phone,10)}${fld('pin',t('pinL'),'tel',a.pin||S.pin,6)}${fld('house',t('house'),'text',a.house)}${fld('city',t('city'),'text',a.city)}
     <button class="btn pri" style="width:100%" onclick="saveAddr()">${t('proceed')}</button>`;
   } else {
-    el.innerHTML=steps+`<button onclick="step=1;render()" style="color:var(--brand);font-weight:700;margin-bottom:8px">${t('back')}</button><h2>${t('payT')}</h2>
+    el.innerHTML=steps+`<button class="back" onclick="step=1;render()">${t('back')}</button><h2>${t('payT')}</h2>
     <button class="pay ${payMode==='cod'?'on':''}" onclick="payMode='cod';render()"><span class="ic">💵</span><div><b>${t('codT')}</b><small>${t('codS')}</small></div></button>
     <button class="pay ${payMode==='upi'?'on':''}" onclick="payMode='upi';render()"><span class="ic">📱</span><div><b>${t('upiT')}</b><small>${t('upiS')}</small></div><span class="pill">-5%</span></button>
-    <div style="background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:13.5px;border:1px solid var(--line)">📍 <b>${S.addr.name}</b>, ${S.addr.house}, ${S.addr.city} – ${S.addr.pin} · 📞 ${S.addr.phone}</div>
+    <div style="background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:13.5px;border:1px solid var(--line)">📍 <b>${esc(S.addr.name)}</b>, ${esc(S.addr.house)}, ${esc(S.addr.city)} – ${S.addr.pin} · 📞 ${S.addr.phone}</div>
     ${billHTML(x)}<div style="height:12px"></div><button class="btn pri" style="width:100%" onclick="placeOrder()">${t('place')} · ${rs(x.pay)}</button>`;
   }
 }
-const fld=(id,l,type,v,max)=>`<div class="field"><label for="f-${id}">${l}</label><input id="f-${id}" type="${type}" ${type==='tel'?'inputmode="numeric"':''} ${max?`maxlength="${max}"`:''} value="${v||''}"></div>`;
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fld=(id,l,type,v,max)=>`<div class="field"><label for="f-${id}">${l}</label><input id="f-${id}" type="${type}" ${type==='tel'?'inputmode="numeric"':''} ${max?`maxlength="${max}"`:''} value="${esc(v)}"></div>`;
 function saveAddr(){const a={};for(const k of['name','phone','pin','house','city'])a[k]=$('#f-'+k).value.trim();
-  if(!a.name||!/^\d{10}$/.test(a.phone)||!/^\d{6}$/.test(a.pin)||!a.house||!a.city)return toast(t('fill'));
+  if(!a.name||!/^[6-9]\d{9}$/.test(a.phone)||!/^\d{6}$/.test(a.pin)||!a.house||!a.city)return toast(t('fill'));
   S.addr=a;S.pin=a.pin;save();step=2;render();}
 function placeOrder(){const x=totals();S.orders.unshift({id:Date.now(),at:new Date().toLocaleDateString('en-IN'),cart:{...S.cart},pay:x.pay,mode:payMode});S.cart={};save();step=3;render();}
 
-function renderOrders(){
-  const el=$('#ordersBody');
+function renderOrders(){const el=$('#ordersBody');
   if(!S.orders.length){el.innerHTML=`<div class="empty"><b>📦</b><p>${t('noOrders')}</p><button class="btn pri" style="width:100%" onclick="go('home')">${t('startShop')}</button></div>`;return;}
   el.innerHTML=`<h2>${t('nOrders')}</h2>`+S.orders.map(o=>`<div class="bill" style="margin-bottom:10px">
-   <div><b>#${String(o.id).slice(-6)}</b><span style="color:var(--good);font-weight:700">🚚 ${t('onWay')}</span></div>
+   <div><b>#YM${String(o.id).slice(-6)}</b><span style="color:var(--good);font-weight:800">🚚 ${t('onWay')}</span></div>
    <div style="color:var(--muted)"><span>${t('ordered')} ${o.at}</span><span>${o.mode.toUpperCase()}</span></div>
-   <div style="font-size:24px">${Object.keys(o.cart).map(k=>lineInfo(k).em).join(' ')}</div>
-   <div class="tot"><span>${rs(o.pay)}</span><button class="btn sec" style="flex:0 0 auto;height:42px;padding:0 16px;font-size:14px" onclick="reorder(${o.id})">🔁 ${t('reorder')}</button></div></div>`).join('');
-}
+   <div style="display:block;font-size:13.5px">${Object.entries(o.cart).map(([k,q])=>`${q} × ${lineInfo(k).name}`).join('<br>')}</div>
+   <div class="tot"><span>${rs(o.pay)}</span><button class="btn sec" style="flex:0 0 auto;height:42px;padding:0 16px;font-size:14px" onclick="reorder(${o.id})">🔁 ${t('reorder')}</button></div></div>`).join('');}
 function reorder(id){const o=S.orders.find(o=>o.id===id);for(const[k,q]of Object.entries(o.cart))S.cart[k]=(S.cart[k]||0)+q;save();step=0;go('cart');}
 
 function renderHelp(){$('#faq').innerHTML=t('faq').map(f=>`<li><span style="font-size:24px">${f[0]}</span><div><b>${f[1]}</b><div style="font-size:13.5px;color:var(--muted)">${f[2]}</div></div></li>`).join('');}
@@ -440,27 +523,30 @@ function render(){
 }
 function go(v){view=v;if(v!=='cart'&&step===3)step=0;window.scrollTo(0,0);render();}
 
-/* Product detail sheet */
-let sizeSel=0;
-function openP(id,keep){const p=P(id),L=p[S.lang];if(!keep)sizeSel=0;const s=p.sizes[sizeSel],key=id+'|'+sizeSel;
+/* ===== Product sheet ===== */
+function openP(id,keep){const p=P(id),L=p[S.lang];if(!keep)sheetShade=S.shade;
+  const key=p.shade?(sheetShade?id+'|'+sheetShade:null):id, inCart=key&&S.cart[key];
   $('#sheet').dataset.id=id;
   $('#sheet').innerHTML=`<div class="sheet" onclick="if(event.target===this)closeP()"><div class="in">
-   <div class="hero" style="background:${p.bg}">${p.em}<button class="x" onclick="closeP()">✕</button></div>
-   <section><div class="pname" style="font-size:20px">${L.n}</div><div class="rate" style="margin:6px 0"><b>★ ${p.r}</b> ${p.rc.toLocaleString('en-IN')} ${t('reviews')}</div>
-   <div class="price"><span class="now" style="font-size:26px">${rs(s.p)}</span><span class="mrp">MRP ${rs(s.m)}</span><span class="save">${Math.round((1-s.p/s.m)*100)}% OFF</span></div>
+   <div class="himg">${img(p)}<button class="x" onclick="closeP()" aria-label="close">✕</button></div>
+   <section><div class="pname" style="font-size:20px">${L.n}</div>
+   <div class="price" style="margin-top:6px"><span class="now" style="font-size:26px">${rs(p.p)}</span><span class="mrp">MRP ${rs(p.m)}</span><span class="save">${off(p)}% OFF · ${t('save')} ${rs(p.m-p.p)}</span></div>
    <div style="margin-top:8px;font-size:14px">🎯 <b>${t('forP')}:</b> ${L.f}</div>
-   ${p.sizes.length>1?`<h2 style="margin-top:16px">${t('size')}</h2><div class="sizes">${p.sizes.map((z,i)=>`<button class="size ${i===sizeSel?'on':''}" onclick="sizeSel=${i};openP('${id}',true)"><b>${z.s}</b><small>${rs(z.p)}</small></button>`).join('')}</div>`:''}
-   <h2 style="margin-top:16px">${t('why')}</h2><ul class="pts">${L.p.map(x=>`<li>✅ ${x}</li>`).join('')}</ul>
-   <div class="trust" style="border-radius:12px;border:1px solid var(--line)"><div><b>💵</b>${t('cod')}</div><div><b>🚚</b>${t('ship')}</div><div><b>↩️</b>${t('ret')}</div></div></section>
-   <div class="foot">${S.cart[key]?`<div style="flex:1">${qtyCtl(key).replace('margin-top:8px','')}</div>`:`<button class="btn sec" onclick="setQty('${key}',1);toast(t('added'))">${t('addCart')}</button>`}
-   <button class="btn pri" onclick="if(!S.cart['${key}'])S.cart['${key}']=1;save();closeP();step=0;go('cart')">${t('buyNow')}</button></div>
+   ${p.shade?`<h2 style="margin-top:16px">${t('pickShade')}</h2><div class="shades">${SHADES.map(s=>`<button class="shade ${sheetShade===s.id?'on':''}" onclick="sheetShade='${s.id}';S.shade='${s.id}';save();openP('${id}',true)"><i style="background:${s.c}"></i>${s[S.lang]}</button>`).join('')}</div>
+     <button class="help-link" data-wa="shade">${t('shadeHelp')}</button>`:''}
+   <h2 style="margin-top:16px">${t('why')}</h2><ul class="pts">${L.pts.map(x=>`<li>✅ ${x}</li>`).join('')}</ul>
+   <div class="trust" style="border-radius:12px;border:1px solid var(--line)"><div><b>💵</b>${t('cod')}</div><div><b>🦈</b>${t('shark')}</div><div><b>🌿</b>${t('vegan')}</div><div><b>🇮🇳</b>${t('indian')}</div></div></section>
+   <div class="foot">${p.oos?`<button class="btn sec" onclick="toast(t('notified'))">🔔 ${t('notify')}</button>`
+     :!key?`<button class="btn pri" disabled>${t('pickShade')} ↑</button>`
+     :`${inCart?`<div style="flex:1">${qtyCtl(key)}</div>`:`<button class="btn sec" onclick="setQty('${key}',1);toast(t('added'))">${t('addCart')}</button>`}
+       <button class="btn pri" onclick="if(!S.cart['${key}'])S.cart['${key}']=1;save();closeP();step=0;go('cart')">${t('buyNow')}</button>`}</div>
   </div></div>`;}
 function closeP(){$('#sheet').innerHTML='';delete $('#sheet').dataset.id;}
 
-/* misc */
-function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1400);}
+/* ===== misc ===== */
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600);}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){if(g.dataset.go==='cart'&&step===3)step=0;go(g.dataset.go);}
-  if(e.target.closest('[data-wa]'))window.open('https://wa.me/910000000000?text='+encodeURIComponent(S.lang==='hi'?'नमस्ते, मुझे प्रोडक्ट चुनने में मदद चाहिए':'Hi, I need help choosing a product'));});
+  const w=e.target.closest('[data-wa]');if(w)window.open(`https://wa.me/${WA_NUM}?text=`+encodeURIComponent(t(w.dataset.wa==='shade'?'waShade':'waMsg')));});
 $('#langBtn').onclick=()=>{S.lang=S.lang==='hi'?'en':'hi';save();render();};
 $('#q').oninput=e=>{query=e.target.value;renderHome();};
 $('#pinBtn').onclick=()=>{const v=prompt(t('pinAsk'),S.pin);if(v===null)return;if(/^\d{6}$/.test(v.trim())){S.pin=v.trim();save();render();toast(t('pinOk'));}else toast(t('pinBad'));};
