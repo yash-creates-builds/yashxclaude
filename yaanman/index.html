@@ -3,274 +3,217 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
-<title>Yaan Man — India's First Men's Makeup</title>
+<meta name="theme-color" content="#F8F5F0">
+<title>Yaan Man</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.yaanman.in">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* Brand tokens — taken from yaanman.in */
+  /* Brand: yaanman.in — Bebas Neue + Montserrat, navy #2D3252, brown #5D3A25, sand #EAD6C2 */
   :root{
-    --navy:#2D3252; --brown:#5D3A25; --sand:#EAD6C2; --sand-2:#F6EEE6; --sky:#DCEFF4;
-    --lime:#D1FF00; --ink:#2D3252; --muted:#7D8096; --line:#E9E6EF; --bg:#FFFFFF; --good:#2E7D4F;
+    --navy:#2D3252; --brown:#5D3A25; --sand:#EAD6C2;
+    --ivory:#F8F5F0; --stone:#EFE8DF; --muted:#8A8478; --line:#E4DDD3;
     --head:"Bebas Neue",Impact,"Arial Narrow",sans-serif;
     --body:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;background:#EEF0F4}
-  body{font-family:var(--body);color:var(--ink);font-size:15px;line-height:1.4}
-  .app{max-width:440px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:110px}
+  html,body{margin:0;background:#E9E4DC}
+  body{font-family:var(--body);color:var(--navy);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .app{max-width:440px;margin:0 auto;min-height:100vh;background:var(--ivory);position:relative;padding-bottom:120px}
   button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
   input{font:inherit}
   img{display:block}
   .hide{display:none!important}
-  svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-  .h{font-family:var(--head);font-weight:400;letter-spacing:.5px;line-height:.95;text-transform:uppercase;margin:0}
+  svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .h{font-family:var(--head);font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.5px;margin:0}
+  .cap{font-size:10.5px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted)}
 
   /* Header */
-  .announce{background:var(--sand);color:var(--brown);font-size:12px;font-weight:600;text-align:center;padding:7px 12px}
-  .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);display:flex;align-items:center;gap:6px;padding:12px 16px}
-  .logo{display:flex;flex-direction:column;border:1.5px solid var(--navy);padding:2px 6px 1px;line-height:1}
-  .logo b{font-family:var(--head);font-weight:400;font-size:20px;letter-spacing:4px}
-  .logo small{font-size:7px;font-weight:700;letter-spacing:2px;align-self:flex-end}
-  .icon-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;position:relative}
-  .icon-btn:first-of-type{margin-left:auto}
-  .dot{position:absolute;top:5px;right:4px;min-width:18px;height:18px;border-radius:9px;background:var(--lime);color:var(--navy);font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
-  .searchbar{margin:0 16px 4px;display:flex;align-items:center;gap:10px;background:var(--sand-2);border-radius:999px;padding:0 16px;height:46px;color:var(--muted)}
-  .searchbar input{border:0;outline:0;background:none;flex:1;height:100%;color:var(--ink)}
+  .top{position:sticky;top:0;z-index:20;height:58px;display:flex;align-items:center;gap:2px;margin:0 20px;background:var(--ivory);border-bottom:1px solid var(--navy)}
+  .top .logo{margin-right:auto}
+  .top .ib:last-child{margin-right:-10px}
+  .top .ib{width:44px;height:44px;display:grid;place-items:center;position:relative}
+  .logo{display:flex;flex-direction:column;border:1.2px solid var(--navy);padding:2px 7px 1px;line-height:1}
+  .logo b{font-family:var(--head);font-weight:400;font-size:19px;letter-spacing:5px;margin-right:-5px}
+  .logo small{font-size:6.5px;font-weight:600;letter-spacing:2.5px;align-self:flex-end}
+  .count{position:absolute;top:8px;right:6px;font-size:10px;font-weight:600;background:var(--navy);color:var(--ivory);width:16px;height:16px;border-radius:50%;display:grid;place-items:center}
 
-  /* Filter pills */
-  .pills{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none}
-  .pills::-webkit-scrollbar{display:none}
-  .pill{flex:none;height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--muted);background:#fff}
-  .pill.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  /* Home — full-bleed slideshow */
+  .show{position:relative;height:calc(100svh - 58px);min-height:520px;max-height:760px;overflow:hidden;background:#1d1a17;margin-top:0}
+  .show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
+  .show img.on{opacity:1}
+  .show::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.55))}
+  .show .cap-row{position:absolute;left:20px;right:20px;bottom:20px;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;color:#fff;font-size:13px;font-weight:500;padding-top:12px;border-top:1px solid rgba(255,255,255,.6)}
+  .show .idx{display:flex;gap:10px}
+  .show .idx button{color:rgba(255,255,255,.45);font-weight:500;font-size:13px;padding:6px 0}
+  .show .idx button.on{color:#fff}
+  .show .go{position:absolute;left:20px;bottom:64px;z-index:1;color:#fff}
+  .show .go .h{font-size:44px;margin-bottom:14px}
+  .wordmark{font-family:var(--head);font-weight:400;line-height:.8;letter-spacing:1px;white-space:nowrap;font-size:min(26vw,116px);margin:0;text-align:center}
+  .filters-toggle{display:block;width:100%;text-align:center;font-size:13px;font-weight:600;padding:12px 0;border-bottom:1px solid var(--navy)}
+  .filters{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:14px 0 16px;border-bottom:1px solid var(--navy)}
+  .filters button{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;text-align:left}
+  .filters i{width:12px;height:12px;border-radius:50%;border:1.3px solid var(--navy);flex:none}
+  .filters button.on i{background:var(--navy)}
+  /* Home */
+  .hero{padding:0 20px}
+  .hero .ph{aspect-ratio:4/4.4;overflow:hidden;background:var(--stone)}
+  .hero .ph img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+  .hero .copy{padding:28px 0 8px}
+  .hero .h{font-size:58px;margin:12px 0 18px}
+  .link{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding-bottom:4px;border-bottom:1px solid currentColor}
+  .link svg{width:16px;height:16px}
 
-  /* Hero */
-  .hero{margin:4px 16px 0;border-radius:28px;overflow:hidden;position:relative;aspect-ratio:4/4.6;background:var(--brown)}
-  .hero img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
-  .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(30,18,10,.82))}
-  .hero .copy{position:absolute;left:20px;right:20px;bottom:20px;z-index:1;color:#fff}
-  .hero .eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.9}
-  .hero .h{font-size:46px;margin:6px 0 14px}
-  .hero .h em{font-style:normal;color:var(--lime)}
-  .cta{height:50px;padding:0 22px;border-radius:999px;background:#fff;color:var(--navy);font-weight:700;font-size:14px;letter-spacing:.5px;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px}
-  .trustline{display:flex;justify-content:center;gap:14px;font-size:11.5px;font-weight:600;color:var(--muted);padding:14px 16px 4px;flex-wrap:wrap}
-  .trustline span{display:flex;align-items:center;gap:5px}
-  .trustline svg{width:15px;height:15px}
+  .block{padding:56px 20px 0}
+  .block-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
+  .block-head .h{font-size:34px}
 
-  /* Section heads */
-  .sec{padding:22px 16px 0}
-  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:12px}
-  .sec-head .h{font-size:30px;color:var(--brown)}
-  .sec-head small{font-size:12px;color:var(--muted);font-weight:500}
+  .tile{display:block;width:100%;text-align:left;margin-bottom:28px}
+  .tile .ph{aspect-ratio:16/9;overflow:hidden;background:var(--stone)}
+  .tile .ph img{width:100%;height:100%;object-fit:cover;object-position:var(--pos);transition:transform .6s}
+  .tile:active .ph img{transform:scale(1.03)}
+  .tile .row{display:flex;justify-content:space-between;align-items:center;padding-top:12px}
+  .tile .h{font-size:26px}
 
-  /* Product grid */
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px}
-  .card{cursor:pointer;display:flex;flex-direction:column}
-  .ph{position:relative;aspect-ratio:1/1;border-radius:22px;overflow:hidden;background:var(--sky)}
-  .ph img{width:100%;height:100%;object-fit:cover}
-  .off{position:absolute;top:10px;left:10px;background:var(--lime);color:var(--navy);font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px}
-  .soldout{position:absolute;top:10px;left:10px;background:#fff;color:var(--muted);font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px}
-  .plus{position:absolute;right:10px;bottom:10px;height:38px;min-width:38px;padding:0 14px;border-radius:999px;background:#fff;color:var(--navy);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;gap:4px;box-shadow:0 4px 14px rgba(45,50,82,.18)}
-  .plus svg{width:16px;height:16px;stroke-width:2.2}
-  .plus.in{background:var(--navy);color:#fff;padding:0}
-  .plus.in button{width:38px;height:38px;display:grid;place-items:center;color:#fff}
-  .plus.in span{min-width:16px;text-align:center}
-  .pname{font-weight:600;font-size:14px;margin-top:10px;line-height:1.25}
-  .pmeta{font-size:12px;color:var(--muted);margin-top:2px}
-  .price{display:flex;align-items:baseline;gap:6px;margin-top:4px}
-  .price b{font-size:16px;font-weight:700}
-  .price s{font-size:12px;color:var(--muted)}
+  .rail{display:flex;gap:16px;overflow-x:auto;margin:0 -20px;padding:0 20px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail .prod{flex:0 0 62%;scroll-snap-align:start}
 
-  /* Kit strip */
-  .kits{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
-  .kits::-webkit-scrollbar{display:none}
-  .kit{flex:0 0 74%;scroll-snap-align:start;cursor:pointer}
-  .kit .ph{aspect-ratio:5/4;background:var(--sand-2)}
+  .promise{margin:64px 20px 0;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:8px}
+  .promise b{display:block;font-family:var(--head);font-weight:400;font-size:20px;letter-spacing:.5px}
+  .note{text-align:center;padding:28px 20px 0}
 
-  /* Dark feature band (mirrors the site's black + lime block) */
-  .band{margin:26px 16px 0;border-radius:28px;background:#15161C;color:#fff;padding:24px 20px;display:flex;gap:14px;align-items:center}
-  .band .h{font-size:34px;color:var(--lime)}
-  .band p{margin:6px 0 0;font-size:13px;opacity:.75}
-  .band .cta{background:var(--lime);height:44px;margin-top:14px;font-size:13px}
+  /* Product card — image only, quiet text */
+  .prod{display:block;width:100%;text-align:left}
+  .pimg{aspect-ratio:4/5;overflow:hidden;background:var(--stone);position:relative}
+  .pimg img{width:100%;height:100%;object-fit:cover;transform:scale(1.42);transform-origin:50% 95%;filter:saturate(.88)}
+  .pname{font-size:13px;font-weight:600;margin-top:8px;line-height:1.3}
+  .pprice{font-size:13px;margin-top:1px}
+  .pprice s{color:var(--muted);margin-left:6px;font-size:12px}
+  .soon{position:absolute;left:10px;top:10px;font-size:9.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;background:var(--ivory);padding:4px 8px}
 
-  /* Floating bag button + nav */
-  .bagbar{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;width:calc(100% - 32px);max-width:408px;height:56px;border-radius:999px;background:var(--navy);color:#fff;display:flex;align-items:center;padding:0 8px 0 22px;z-index:25;box-shadow:0 10px 30px rgba(45,50,82,.35)}
-  .bagbar .n{font-size:13px;opacity:.8}
-  .bagbar b{font-size:16px;margin-left:8px}
-  .bagbar .go{margin-left:auto;height:42px;padding:0 18px;border-radius:999px;background:var(--lime);color:var(--navy);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
-  .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100% - 32px);max-width:408px;height:64px;border-radius:999px;background:#fff;box-shadow:0 8px 30px rgba(45,50,82,.14);display:grid;grid-template-columns:repeat(4,1fr);z-index:30;padding:0 6px}
-  .nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;font-weight:600;color:var(--muted);position:relative}
-  .nav button i{width:40px;height:30px;border-radius:999px;display:grid;place-items:center;font-style:normal}
-  .nav button.on{color:var(--navy)}
-  .nav button.on i{background:var(--navy);color:#fff}
-  .nav .dot{top:4px;right:calc(50% - 26px)}
+  /* Listing */
+  .list-head{padding:10px 20px 18px}
+  .list-head .wordmark{text-align:left;font-size:min(22vw,100px);margin:10px 0 0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 10px;padding:0 20px}
 
-  /* Product page (full-screen, image on top, rounded sheet below) */
-  .pdp{position:fixed;inset:0;z-index:50;background:#fff;overflow:auto;max-width:440px;margin:0 auto;animation:up .22s ease-out}
-  @keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
-  .pdp .img{position:sticky;top:0;height:54vh;background:var(--sky)}
-  .pdp .img img{width:100%;height:100%;object-fit:cover}
-  .round{position:absolute;top:14px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:var(--navy);z-index:2}
-  .round.l{left:14px}.round.r{right:14px}
-  .pdp .body{position:relative;margin-top:-28px;background:#fff;border-radius:28px 28px 0 0;padding:24px 20px 130px;min-height:50vh}
-  .pdp .tags{font-size:12px;color:var(--muted);font-weight:500}
-  .pdp .h{font-size:40px;color:var(--navy);margin:6px 0 6px}
-  .pdp .lead{font-size:14px;color:var(--muted);margin:0}
-  .label{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--navy);margin:22px 0 10px;display:flex;justify-content:space-between}
-  .label a{color:var(--brown);text-transform:none;letter-spacing:0;font-weight:600;text-decoration:underline}
-  .swatches{display:flex;gap:10px}
-  .sw{flex:1;height:58px;border-radius:999px;border:1.5px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 8px;font-weight:600;font-size:13.5px}
-  .sw i{width:40px;height:40px;border-radius:50%;flex:none}
-  .sw.on{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
-  .ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-  .ticks li{display:flex;gap:10px;font-size:14px;align-items:flex-start}
-  .ticks svg{width:18px;height:18px;flex:none;color:var(--good);margin-top:1px;stroke-width:2.4}
-  .buybar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100% - 32px);max-width:408px;height:68px;border-radius:999px;background:#fff;box-shadow:0 10px 34px rgba(45,50,82,.2);display:flex;align-items:center;padding:0 8px 0 22px;z-index:55}
-  .buybar .pr b{font-size:20px;font-weight:700;display:block;line-height:1.1}
-  .buybar .pr s{font-size:12px;color:var(--muted)}
-  .buybar .main{margin-left:auto;height:52px;padding:0 24px;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;font-size:13.5px;letter-spacing:.5px;text-transform:uppercase}
-  .buybar .main:disabled{opacity:.4}
-  .stepper{margin-left:auto;display:flex;align-items:center;height:52px;border-radius:999px;background:var(--navy);color:#fff}
-  .stepper button{width:48px;height:52px;display:grid;place-items:center;color:#fff}
-  .stepper span{min-width:20px;text-align:center;font-weight:700}
+  /* Product page */
+  .pdp{position:fixed;inset:0;z-index:50;background:var(--ivory);overflow:auto;max-width:440px;margin:0 auto;animation:fade .25s ease-out}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .pdp .bar{position:sticky;top:0;z-index:2;height:60px;display:flex;justify-content:space-between;align-items:center;padding:0 12px}
+  .pdp .bar button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:rgba(248,245,240,.85)}
+  .pdp .gallery{margin-top:-60px;aspect-ratio:1/1.08;overflow:hidden;background:var(--stone)}
+  .pdp .gallery img{width:100%;height:100%;object-fit:cover;transform:scale(1.4);transform-origin:50% 92%;filter:saturate(.9)}
+  .pdp .info{padding:28px 20px 150px}
+  .pdp .h{font-size:46px;margin:10px 0 10px}
+  .pdp .desc{color:var(--muted);margin:0 0 18px}
+  .pdp .price{font-size:18px;font-weight:500}
+  .pdp .price s{color:var(--muted);font-size:14px;margin-left:8px}
+  .pdp .price em{font-style:normal;color:var(--brown);font-size:12px;font-weight:600;letter-spacing:1px;margin-left:8px}
+  .group{margin-top:34px}
+  .group .cap{display:flex;justify-content:space-between;margin-bottom:14px}
+  .group .cap a{color:var(--navy);text-decoration:underline;letter-spacing:1px;text-transform:none;font-size:12px;font-weight:500}
+  .shades{display:flex;gap:22px}
+  .shade{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+  .shade i{width:52px;height:52px;border-radius:50%;outline:1px solid transparent;outline-offset:4px;transition:outline-color .2s}
+  .shade.on{color:var(--navy);font-weight:600}
+  .shade.on i{outline-color:var(--navy)}
+  .plain{list-style:none;margin:0;padding:0}
+  .plain li{padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+  .plain li:last-child{border-bottom:1px solid var(--line)}
+  .buy{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:440px;padding:12px 20px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(248,245,240,0),var(--ivory) 30%);z-index:55}
+  .btn{width:100%;height:56px;background:var(--navy);color:var(--ivory);font-size:12.5px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:10px}
+  .btn:disabled{background:#B9B6C2}
+  .btn.line{background:none;color:var(--navy);border:1px solid var(--navy)}
+  .qtyrow{display:flex;gap:10px}
+  .qtyrow .step{display:flex;align-items:center;border:1px solid var(--navy);height:56px}
+  .qtyrow .step button{width:48px;height:56px;display:grid;place-items:center}
+  .qtyrow .step span{min-width:20px;text-align:center;font-weight:600}
+  .qtyrow .btn{flex:1}
 
-  /* Bag / checkout */
-  .page{padding:8px 16px 0}
-  .page>.h{font-size:40px;color:var(--brown);margin:8px 0 14px}
-  .back{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13.5px;color:var(--muted);height:36px}
-  .back svg{width:18px;height:18px}
-  .progress{display:flex;gap:6px;margin:4px 0 16px}
-  .progress i{flex:1;height:4px;border-radius:2px;background:var(--line)}
-  .progress i.on{background:var(--navy)}
-  .item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-  .item .th{width:72px;height:84px;border-radius:16px;overflow:hidden;background:var(--sky);flex:none}
-  .item .th img{width:100%;height:100%;object-fit:cover}
-  .mini{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;height:38px}
-  .mini button{width:36px;height:38px;display:grid;place-items:center}
-  .mini svg{width:16px;height:16px}
-  .mini span{min-width:18px;text-align:center;font-weight:700;font-size:14px}
-  .ship{background:var(--sand-2);border-radius:18px;padding:12px 14px;font-size:13px;font-weight:600;color:var(--brown);margin-bottom:6px}
-  .ship .bar{height:4px;background:#fff;border-radius:2px;margin-top:8px;overflow:hidden}
-  .ship .bar i{display:block;height:100%;background:var(--brown)}
-  .sum{margin-top:16px;border-radius:22px;background:var(--sand-2);padding:16px 18px}
-  .sum div{display:flex;justify-content:space-between;padding:4px 0;font-size:14px}
-  .sum .g{color:var(--good);font-weight:600}
-  .sum .tot{border-top:1px solid #E3D6C8;margin-top:8px;padding-top:12px;font-weight:700;font-size:17px}
-  .wide{width:100%;height:56px;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;font-size:14px;letter-spacing:.5px;text-transform:uppercase;margin-top:18px}
-  .wide.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
-  .field{margin-bottom:12px}
-  .field label{display:block;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin:0 0 6px 4px;color:var(--muted)}
-  .field input{width:100%;height:54px;border-radius:18px;border:1.5px solid var(--line);padding:0 16px;font-size:16px;outline:0;background:#fff;color:var(--ink)}
-  .field input:focus{border-color:var(--navy)}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .opt{width:100%;display:flex;align-items:center;gap:14px;text-align:left;border:1.5px solid var(--line);border-radius:22px;padding:16px;margin-bottom:10px}
-  .opt.on{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
-  .opt .ring{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none}
-  .opt.on .ring{border:7px solid var(--navy)}
-  .opt b{display:block;font-size:14.5px}
+  /* Floating bag */
+  .bagpill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:calc(100% - 40px);max-width:400px;height:56px;background:var(--navy);color:var(--ivory);display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:25;font-size:12.5px;font-weight:600;letter-spacing:2px;text-transform:uppercase;box-shadow:0 12px 30px rgba(45,50,82,.25)}
+  .bagpill span:last-child{display:flex;align-items:center;gap:8px}
+
+  /* Menu */
+  .menu{position:fixed;inset:0;z-index:60;background:var(--ivory);max-width:440px;margin:0 auto;padding:0 20px;animation:fade .2s}
+  .menu .top{padding:0;margin:0 -8px}
+  .menu{display:flex;flex-direction:column;padding-bottom:20px}
+  .menu nav{margin-top:8px}
+  .menu nav button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 0 6px;border-bottom:1px solid var(--navy)}
+  .menu nav .h{font-size:46px}
+  .menu .foot{margin-top:auto;border-top:1px solid var(--navy);padding-top:10px}
+  .menu .foot .wordmark{text-align:left;margin-top:6px}
+  .menu .small{margin-top:32px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+
+  /* Bag & checkout */
+  .page{padding:12px 20px 0}
+  .page .h.title{font-size:52px;margin:8px 0 24px}
+  .back{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);height:36px}
+  .back svg{width:16px;height:16px}
+  .steps{display:flex;gap:18px;margin:-12px 0 28px}
+  .steps span{font-size:10.5px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#C3BDB2}
+  .steps span.on{color:var(--navy)}
+  .item{display:flex;gap:14px;padding:18px 0;border-top:1px solid var(--line)}
+  .item:last-of-type{border-bottom:1px solid var(--line)}
+  .item .pimg{width:84px;flex:none}
+  .item .meta{flex:1;display:flex;flex-direction:column}
+  .item .pname{margin:0}
+  .item .sub{font-size:12px;color:var(--muted)}
+  .item .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+  .mini{display:flex;align-items:center;gap:2px;border:1px solid var(--line)}
+  .mini button{width:34px;height:34px;display:grid;place-items:center}
+  .mini svg{width:14px;height:14px}
+  .mini span{min-width:16px;text-align:center;font-size:13px;font-weight:600}
+  .hint{font-size:12.5px;color:var(--brown);margin:18px 0 0}
+  .sum{margin-top:28px}
+  .sum div{display:flex;justify-content:space-between;padding:6px 0;font-size:14px}
+  .sum .muted{color:var(--muted)}
+  .sum .tot{border-top:1px solid var(--line);margin-top:10px;padding-top:16px;font-size:16px;font-weight:600}
+  .field{margin-bottom:22px}
+  .field label{display:block;font-size:10.5px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+  .field input{width:100%;height:44px;border:0;border-bottom:1px solid var(--line);background:none;font-size:16px;color:var(--navy);outline:0;border-radius:0;padding:0}
+  .field input:focus{border-bottom-color:var(--navy)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .opt{width:100%;display:flex;gap:14px;align-items:flex-start;text-align:left;padding:20px 0;border-top:1px solid var(--line)}
+  .opt:last-of-type{border-bottom:1px solid var(--line)}
+  .opt .r{width:18px;height:18px;border-radius:50%;border:1px solid var(--muted);flex:none;margin-top:2px}
+  .opt.on .r{border:6px solid var(--navy)}
+  .opt b{display:block;font-weight:600;font-size:14.5px}
   .opt small{color:var(--muted);font-size:12.5px}
-  .opt .tag{margin-left:auto;background:var(--lime);font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px}
-  .addr{font-size:13.5px;color:var(--muted);background:var(--sand-2);border-radius:18px;padding:12px 14px}
-  .center{text-align:center;padding:60px 10px 0}
-  .center .h{font-size:44px;color:var(--brown);margin:14px 0 8px}
-  .center p{color:var(--muted);margin:0}
-  .tick-big{width:84px;height:84px;border-radius:50%;background:var(--lime);display:grid;place-items:center;margin:0 auto}
-  .tick-big svg{width:40px;height:40px;stroke-width:2.6;color:var(--navy)}
-  .order{border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:12px}
-  .order .row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
-  .order .st{color:var(--good);font-weight:600}
-  .order ul{margin:10px 0;padding:0;list-style:none;font-size:14px}
-  .faq{border-bottom:1px solid var(--line);padding:16px 0}
-  .faq b{display:block;font-size:14.5px;margin-bottom:4px}
-  .faq span{font-size:13.5px;color:var(--muted)}
-  .toast{position:fixed;left:50%;transform:translateX(-50%);top:16px;background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;z-index:70;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+  .addr{font-size:13.5px;color:var(--muted);margin-top:24px}
+  .center{text-align:center;padding:90px 10px 0}
+  .center .h{font-size:52px;margin:14px 0 12px}
+  .center p{color:var(--muted);margin:0 0 36px}
+  .order{padding:20px 0;border-top:1px solid var(--line)}
+  .order:last-child{border-bottom:1px solid var(--line)}
+  .order .row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+  .order ul{list-style:none;margin:10px 0;padding:0;font-size:14px}
+  .faq{padding:20px 0;border-top:1px solid var(--line)}
+  .faq b{display:block;font-weight:600;margin-bottom:4px}
+  .faq span{color:var(--muted);font-size:14px}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--navy);color:var(--ivory);padding:12px 20px;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;z-index:80;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
   .toast.on{opacity:1}
-  .foot-note{font-size:11px;color:var(--muted);text-align:center;padding:26px 16px 0}
 </style>
 </head>
 <body>
 <div class="app">
-
-  <div class="announce">Flat 20% off everything · Cash on Delivery</div>
   <header class="top">
-    <div class="logo"><b>YAAN</b><small>MAN</small></div>
-    <button class="icon-btn" aria-label="Help on WhatsApp" data-wa><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/></svg></button>
-    <button class="icon-btn" aria-label="Bag" data-go="bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="dot hide" id="topDot"></span></button>
+    <button class="logo" aria-label="Home" onclick="go('home')"><b>YAAN</b><small>MAN</small></button>
+    <button class="ib" aria-label="Bag" onclick="go('bag')"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="count hide" id="count"></span></button>
+    <button class="ib" aria-label="Menu" onclick="openMenu()"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 12h16M4 16h16"/></svg></button>
   </header>
 
-  <!-- SHOP -->
-  <main id="v-shop">
-    <label class="searchbar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search concealer, face wash…" autocomplete="off"></label>
-    <div class="pills" id="pills"></div>
+  <main id="view"></main>
 
-    <div id="homeOnly">
-      <div class="hero">
-        <img src="https://www.yaanman.in/cdn/shop/files/DSC01136.png?width=700" alt="Man applying Yaan Man tinted moisturizer" onerror="this.remove()">
-        <div class="copy">
-          <div class="eyebrow">India's first men's makeup</div>
-          <div class="h">Look sharp.<br><em>Nobody</em> knows why.</div>
-          <button class="cta" onclick="openP('navigator')">Shop the Navigator Kit <svg viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        </div>
-      </div>
-      <div class="trustline">
-        <span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>Cash on Delivery</span>
-        <span><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/></svg>Seen on Shark Tank</span>
-        <span><svg viewBox="0 0 24 24"><path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14Z"/><path d="M5 19 13 11"/></svg>100% Vegan</span>
-      </div>
-    </div>
-
-    <div class="sec">
-      <div class="sec-head"><div class="h" id="gridTitle">Bestsellers</div><small id="gridCount"></small></div>
-      <div class="grid" id="grid"></div>
-    </div>
-
-    <div id="homeOnly2">
-      <div class="sec">
-        <div class="sec-head"><div class="h">Kits · save more</div><small>Up to 24% off</small></div>
-        <div class="kits" id="kits"></div>
-      </div>
-      <div class="band">
-        <div>
-          <div class="h">Late nights.<br>Big days.<br>Fix the face.</div>
-          <p>Not sure which shade? Send us a selfie, we'll pick it for you.</p>
-          <button class="cta" data-wa="shade">Ask on WhatsApp</button>
-        </div>
-      </div>
-      <p class="foot-note">Concept app · products, prices &amp; photos from yaanman.in</p>
-    </div>
-  </main>
-
-  <main id="v-bag" class="hide"><div class="page" id="bagBody"></div></main>
-  <main id="v-orders" class="hide"><div class="page" id="ordersBody"></div></main>
-  <main id="v-help" class="hide">
-    <div class="page">
-      <div class="h">Help</div>
-      <div id="faq"></div>
-      <button class="wide" data-wa>Chat on WhatsApp</button>
-    </div>
-  </main>
-
-  <div class="bagbar hide" id="bagbar">
-    <span class="n" id="bbN"></span><b id="bbT"></b>
-    <button class="go" data-go="bag">View bag</button>
-  </div>
-
-  <nav class="nav">
-    <button data-go="shop" class="on"><i><svg viewBox="0 0 24 24"><path d="M4 10 12 4l8 6v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-9Z"/></svg></i>Shop</button>
-    <button data-go="bag"><i><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></i>Bag<span class="dot hide" id="navDot"></span></button>
-    <button data-go="orders"><i><svg viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/></svg></i>Orders</button>
-    <button data-go="help"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg></i>Help</button>
-  </nav>
+  <button class="bagpill hide" id="bagpill" onclick="go('bag')"><span id="bpN"></span><span><span id="bpT"></span><svg viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
 </div>
-
-<div id="pdp"></div>
+<div id="layer"></div>
 <div class="toast" id="toast"></div>
 
 <script>
-/* ===== CATALOG — from yaanman.in (Dec 2026) ===== */
-const IMG = (f,w=480) => `https://www.yaanman.in/cdn/shop/files/${f}?width=${w}`;
+const IMG = (f,w=600) => `https://www.yaanman.in/cdn/shop/files/${f}?width=${w}`;
 const PRODUCTS = [
   {id:'navigator',cat:'kit',img:'12.webp',p:1900,m:2500,shade:true,best:true,need:['wedding','tone','dark'],n:'Navigator Kit',f:"India's first men's makeup kit",
    pts:['Base, tinted moisturizer, foundation and set spray','A sharp, natural look in 5 minutes','Fragrance-free, no white cast']},
@@ -311,10 +254,6 @@ const PRODUCTS = [
   {id:'arsenal',cat:'kit',img:'ArsenalPeanding_1.webp',p:2800,m:3500,shade:true,need:['wedding'],n:'Arsenal Set',f:'The complete collection',
    pts:['Our biggest set','For the grooming fan','Save ₹700']},
 ];
-const FILTERS = [
-  {id:'all',n:'All'},{id:'makeup',n:'Makeup'},{id:'skin',n:'Skin care'},{id:'kit',n:'Kits'},
-  {id:'dark',n:'Dark circles'},{id:'acne',n:'Pimples & marks'},{id:'oily',n:'Oily skin'},{id:'tan',n:'Tanning'},{id:'tone',n:'Uneven skin'},{id:'wedding',n:'Wedding look'},{id:'lips',n:'Dry lips'},
-];
 const SHADES = [{id:'L',n:'Light',c:'#E6BE9A'},{id:'M',n:'Medium',c:'#BE875C'},{id:'D',n:'Dark',c:'#7A4F33'}];
 const FAQ = [
   ['Is makeup really for men?','Yes. It is subtle — it hides marks and dark circles, and nobody can tell.'],
@@ -326,154 +265,170 @@ const FAQ = [
 const FREE_SHIP = 499, SHIP_FEE = 49, PREPAID_OFF = 0.05;  // assumptions — confirm with brand
 const WA_NUM = '910000000000';                              // replace with the real WhatsApp number
 
-/* ===== ICONS ===== */
+const SLIDES = [
+  {img:'image_11.png',pos:'50% 20%',cap:'Navigator, 2026'},
+  {img:'Rectangle_1271.png',pos:'50% 50%',cap:'The full range'},
+  {img:'DSC00277.png',pos:'30% 50%',cap:'Kits'},
+];
+let slide=0,timer;
+function setSlide(i){slide=i;document.querySelectorAll('#show img').forEach((e,j)=>e.classList.toggle('on',j===i));document.querySelectorAll('#show .idx button').forEach((e,j)=>e.classList.toggle('on',j===i));const c=document.getElementById('slideCap');if(c)c.textContent=SLIDES[i].cap;clearInterval(timer);timer=setInterval(()=>{if(view==='home'&&document.getElementById('show'))setSlide((slide+1)%SLIDES.length)},4500);}
+const CATS = [
+  {id:'makeup',n:'Makeup',img:'13.webp',pos:'50% 8%',line:'Subtle. Nobody can tell.'},
+  {id:'skin',n:'Skin care',img:'Rectangle_1271.png',pos:'50% 60%',line:'The daily basics, done right.'},
+  {id:'kit',n:'Kits',img:'DSC00277.png',line:'Everything, in one box.'},
+];
+
 const I = {
-  plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
-  minus:'<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
   close:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
-  tick:'<svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>',
+  plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  minus:'<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',
   bag:'<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
 };
 
 /* ===== STATE ===== */
-const S = JSON.parse(localStorage.getItem('ym3')||'{}');
+const S = JSON.parse(localStorage.getItem('ym4')||'{}');
 S.cart ||= {}; S.orders ||= []; S.addr ||= {}; S.shade ||= '';
-let filter='all', view='shop', step=0, pay='cod', query='', pdpShade='';
-const save=()=>localStorage.setItem('ym3',JSON.stringify(S));
+let view='home', cat='makeup', step=0, pay='cod', pdpId=null, pdpShade='';
+const save=()=>localStorage.setItem('ym4',JSON.stringify(S));
 const $=s=>document.querySelector(s);
 const rs=n=>'₹'+n.toLocaleString('en-IN');
 const P=id=>PRODUCTS.find(p=>p.id===id);
-const off=p=>Math.round((1-p.p/p.m)*100);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pic=(p,w)=>`<img loading="lazy" src="${IMG(p.img,w)}" alt="${esc(p.n)}" onerror="this.remove()">`;
+const pic=(f,w,alt='')=>`<img loading="lazy" src="${IMG(f,w)}" alt="${esc(alt)}" onerror="this.remove()">`;
 const shadeName=id=>(SHADES.find(s=>s.id===id)||{}).n||'';
-
-/* cart key: id  or  id|shade */
-const keyFor=(p,sh=S.shade)=>p.shade?(sh?p.id+'|'+sh:null):p.id;
-function line(k){const[id,sh]=k.split('|');const p=P(id);return{p,sh,sub:sh?shadeName(sh)+' shade':p.f};}
+const keyFor=(p,sh)=>p.shade?(sh?p.id+'|'+sh:null):p.id;
+function line(k){const[id,sh]=k.split('|');return{p:P(id),sh};}
 function totals(){let n=0,sub=0,mrp=0;for(const[k,q]of Object.entries(S.cart)){const{p}=line(k);n+=q;sub+=p.p*q;mrp+=p.m*q;}
   const ship=!sub||sub>=FREE_SHIP?0:SHIP_FEE, pre=pay==='upi'?Math.round(sub*PREPAID_OFF):0;return{n,sub,mrp,ship,pre,pay:sub+ship-pre};}
 function setQty(k,d){S.cart[k]=(S.cart[k]||0)+d;if(S.cart[k]<=0)delete S.cart[k];save();render();}
-function quickAdd(id){const p=P(id),k=keyFor(p);if(!k)return openP(id);setQty(k,1);toast(`Added${p.shade?' · '+shadeName(S.shade):''}`);}
 
-/* ===== SHOP ===== */
-function addBtn(p){
-  if(p.oos)return'';
-  const k=keyFor(p),q=k&&S.cart[k];
-  if(q)return`<div class="plus in" onclick="event.stopPropagation()"><button aria-label="Remove one" onclick="setQty('${k}',-1)">${I.minus}</button><span>${q}</span><button aria-label="Add one" onclick="setQty('${k}',1)">${I.plus}</button></div>`;
-  return`<button class="plus" aria-label="Add ${esc(p.n)}" onclick="event.stopPropagation();quickAdd('${p.id}')">${I.plus}Add</button>`;}
-const card=p=>`<div class="card" onclick="openP('${p.id}')"><div class="ph">${pic(p)}${p.oos?'<span class="soldout">Sold out</span>':`<span class="off">${off(p)}% off</span>`}${addBtn(p)}</div>
-  <div class="pname">${esc(p.n)}</div><div class="pmeta">${esc(p.f)}</div><div class="price"><b>${rs(p.p)}</b><s>${rs(p.m)}</s></div></div>`;
-const kitCard=p=>`<div class="kit" onclick="openP('${p.id}')"><div class="ph">${pic(p,600)}<span class="off">Save ${rs(p.m-p.p)}</span>${addBtn(p)}</div>
-  <div class="pname">${esc(p.n)}</div><div class="price"><b>${rs(p.p)}</b><s>${rs(p.m)}</s></div></div>`;
+/* ===== VIEWS ===== */
+const prodCard=p=>`<button class="prod" onclick="openP('${p.id}')"><div class="pimg">${pic(p.img,500,p.n)}${p.oos?'<span class="soon">Coming back</span>':''}</div>
+  <div class="pname">${esc(p.n)}</div><div class="pprice">${rs(p.p)}<s>${rs(p.m)}</s></div></button>`;
 
-function renderShop(){
-  $('#pills').innerHTML=FILTERS.map(f=>`<button class="pill ${filter===f.id?'on':''}" onclick="filter='${f.id}';render()">${f.n}</button>`).join('');
-  const q=query.trim().toLowerCase(), home=filter==='all'&&!q;
-  let list;
-  if(q)list=PRODUCTS.filter(p=>(p.n+' '+p.f+' '+p.need.join(' ')).toLowerCase().includes(q));
-  else if(home)list=PRODUCTS.filter(p=>p.best&&p.cat!=='kit').concat(PRODUCTS.filter(p=>!p.best&&p.cat!=='kit')).slice(0,6);
-  else if(['makeup','skin','kit'].includes(filter))list=PRODUCTS.filter(p=>p.cat===filter);
-  else list=PRODUCTS.filter(p=>p.need.includes(filter));
-  $('#homeOnly').classList.toggle('hide',!home);$('#homeOnly2').classList.toggle('hide',!home);
-  $('#gridTitle').textContent=q?'Results':home?'Bestsellers':FILTERS.find(f=>f.id===filter).n;
-  $('#gridCount').textContent=`${list.length} product${list.length===1?'':'s'}`;
-  $('#grid').innerHTML=list.map(card).join('')||'<p style="color:var(--muted);grid-column:1/-1">Nothing found. Try "face wash".</p>';
-  $('#kits').innerHTML=PRODUCTS.filter(p=>p.cat==='kit').map(kitCard).join('');
+function home(){
+  const loved=['navigator','tinted','foundation','facewash','eye'].map(P);
+  return`<section class="show" id="show">
+    ${SLIDES.map((x,i)=>`<img class="${i===slide?'on':''}" src="${IMG(x.img,900)}" alt="" style="object-position:${x.pos}" ${i?'loading="lazy"':''}>`).join('')}
+    <div class="go"><div class="h">Look sharp.<br>Nobody knows why.</div><button class="link" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop now ${I.arrow}</button></div>
+    <div class="cap-row"><span id="slideCap">${SLIDES[slide].cap}</span><span class="idx">${SLIDES.map((x,i)=>`<button class="${i===slide?'on':''}" onclick="setSlide(${i})">${i+1}</button>`).join('')}</span></div>
+  </section>
+  <div style="padding:22px 20px 0"><div class="cap" style="text-align:center;margin-bottom:10px">India's first men's makeup</div><p class="wordmark">YAAN MAN</p></div>
+  <section class="block" id="shop">
+    <div class="block-head"><div class="h">Shop</div></div>
+    ${CATS.map(c=>`<button class="tile" onclick="cat='${c.id}';need='';go('list')"><div class="ph" style="--pos:${c.pos||'50% 50%'}">${pic(c.img,800,c.n)}</div>
+      <div class="row"><div><div class="h">${c.n}</div><div class="cap" style="margin-top:4px">${c.line}</div></div>${I.arrow}</div></button>`).join('')}
+  </section>
+  <section class="block" style="padding-top:28px">
+    <div class="block-head"><div class="h">Most loved</div><span class="cap">Swipe</span></div>
+    <div class="rail">${loved.map(prodCard).join('')}</div>
+  </section>
+  <div class="promise"><div><b>Cash on delivery</b><span class="cap">Pay at door</span></div><div><b>Shark Tank</b><span class="cap">As seen on</span></div><div><b>100% vegan</b><span class="cap">Cruelty-free</span></div></div>
+  <p class="note cap">Concept · products &amp; prices from yaanman.in</p>`;
 }
 
-/* ===== PRODUCT PAGE ===== */
-function openP(id,keep){const p=P(id);if(!keep)pdpShade=S.shade;
-  const k=keyFor(p,pdpShade),q=k&&S.cart[k];
-  const tags=['#'+({makeup:'makeup',skin:'skincare',kit:'kit'})[p.cat],...p.need.slice(0,2).map(n=>FILTERS.find(f=>f.id===n)).filter(Boolean).map(f=>'#'+f.n.toLowerCase().replace(/[^a-z]+/g,''))].join('  ');
-  $('#pdp').dataset.id=id;
-  $('#pdp').innerHTML=`<div class="pdp">
-    <div class="img">${pic(p,800)}<button class="round l" aria-label="Back" onclick="closeP()">${I.back}</button><button class="round r" aria-label="Bag" onclick="closeP();go('bag')">${I.bag}</button></div>
-    <div class="body">
-      <div class="tags">${tags}</div>
-      <div class="h">${esc(p.n)}</div>
-      <p class="lead">${esc(p.f)} · <span style="color:var(--good);font-weight:600">${off(p)}% off</span></p>
-      ${p.shade?`<div class="label">Your shade <a data-wa="shade">Not sure?</a></div>
-        <div class="swatches">${SHADES.map(s=>`<button class="sw ${pdpShade===s.id?'on':''}" onclick="pdpShade='${s.id}';S.shade='${s.id}';save();openP('${id}',true)"><i style="background:${s.c}"></i>${s.n}</button>`).join('')}</div>`:''}
-      <div class="label">Why it works</div>
-      <ul class="ticks">${p.pts.map(x=>`<li>${I.tick}${esc(x)}</li>`).join('')}</ul>
-      <div class="label">Delivery</div>
-      <ul class="ticks"><li>${I.tick}Cash on Delivery available</li><li>${I.tick}Free delivery above ${rs(FREE_SHIP)}</li></ul>
-    </div>
-    <div class="buybar">
-      <div class="pr"><b>${rs(p.p)}</b><s>MRP ${rs(p.m)}</s></div>
-      ${p.oos?`<button class="main" onclick="toast('We will tell you when it is back')">Notify me</button>`
-        :!k?`<button class="main" disabled>Pick a shade</button>`
-        :q?`<div class="stepper"><button aria-label="Remove one" onclick="setQty('${k}',-1)">${I.minus}</button><span>${q}</span><button aria-label="Add one" onclick="setQty('${k}',1)">${I.plus}</button></div>`
-        :`<button class="main" onclick="setQty('${k}',1);toast('Added to bag')">Add to bag</button>`}
-    </div></div>`;}
-function closeP(){$('#pdp').innerHTML='';delete $('#pdp').dataset.id;}
+let need='', showFilters=false;
+const NEED_NAMES={dark:'Dark circles',acne:'Pimples & marks',oily:'Oily skin',tan:'Tanning',tone:'Uneven skin',wedding:'Wedding look',lips:'Dry lips'};
+function list(){const c=CATS.find(x=>x.id===cat),all=PRODUCTS.filter(p=>p.cat===cat);
+  const needs=[...new Set(all.flatMap(p=>p.need))].filter(n=>NEED_NAMES[n]);
+  const items=need?all.filter(p=>p.need.includes(need)):all;
+  return`<div class="list-head"><p class="wordmark">${c.n}</p>
+    <button class="filters-toggle" onclick="showFilters=!showFilters;render()">${showFilters?'Close filters':need?'Filter: '+NEED_NAMES[need]:'Filters'}</button>
+    ${showFilters?`<div class="filters"><button class="${!need?'on':''}" onclick="need='';render()"><i></i>All</button>${needs.map(n=>`<button class="${need===n?'on':''}" onclick="need='${n}';render()"><i></i>${NEED_NAMES[n]}</button>`).join('')}</div>`:''}
+    <div class="cap" style="margin-top:12px">${items.length} products</div></div>
+  <div class="grid">${items.map(prodCard).join('')}</div>`;}
 
-/* ===== BAG & CHECKOUT ===== */
-const bar=()=>`<div class="progress"><i class="on"></i><i class="${step>=1?'on':''}"></i><i class="${step>=2?'on':''}"></i></div>`;
-function summary(x){return`<div class="sum">
-  <div><span>MRP</span><span>${rs(x.mrp)}</span></div>
-  <div><span>Discount</span><span class="g">− ${rs(x.mrp-x.sub)}</span></div>
-  ${x.pre?`<div><span>UPI discount</span><span class="g">− ${rs(x.pre)}</span></div>`:''}
-  <div><span>Delivery</span><span class="${x.ship?'':'g'}">${x.ship?rs(x.ship):'Free'}</span></div>
-  <div class="tot"><span>To pay</span><span>${rs(x.pay)}</span></div></div>`;}
-const fld=(id,l,type,v,max,ph='')=>`<div class="field"><label for="f-${id}">${l}</label><input id="f-${id}" type="${type}" ${type==='tel'?'inputmode="numeric"':''} ${max?`maxlength="${max}"`:''} placeholder="${ph}" value="${esc(v)}"></div>`;
+const steps=()=>`<div class="steps"><span class="${step===0?'on':''}">Bag</span><span class="${step===1?'on':''}">Address</span><span class="${step===2?'on':''}">Payment</span></div>`;
+const summary=x=>`<div class="sum">
+  <div class="muted"><span>Subtotal</span><span>${rs(x.sub)}</span></div>
+  ${x.pre?`<div class="muted"><span>UPI saving</span><span>− ${rs(x.pre)}</span></div>`:''}
+  <div class="muted"><span>Delivery</span><span>${x.ship?rs(x.ship):'Free'}</span></div>
+  <div class="tot"><span>Total</span><span>${rs(x.pay)}</span></div>
+  <div class="muted" style="font-size:12.5px"><span>You save ${rs(x.mrp-x.sub+x.pre)} on MRP</span><span></span></div></div>`;
+const fld=(id,l,type,v,max)=>`<div class="field"><label for="f-${id}">${l}</label><input id="f-${id}" type="${type}" ${type==='tel'?'inputmode="numeric"':''} ${max?`maxlength="${max}"`:''} value="${esc(v)}"></div>`;
 
-function renderBag(){const x=totals(),el=$('#bagBody');
-  if(step===3){el.innerHTML=`<div class="center"><div class="tick-big">${I.tick}</div><div class="h">Order placed</div><p>Arriving in 3–5 days.<br>Updates will come on WhatsApp.</p><button class="wide" onclick="step=0;go('shop')">Keep shopping</button></div>`;return;}
-  if(!x.n){el.innerHTML=`<div class="center"><div class="h">Your bag is empty</div><p>Start with a bestseller.</p><button class="wide" onclick="go('shop')">Shop now</button></div>`;return;}
+function bag(){const x=totals();
+  if(step===3)return`<div class="page center"><div class="cap">Order confirmed</div><div class="h">Thank you</div><p>It arrives in 3–5 days.<br>We'll send updates on WhatsApp.</p><button class="btn line" onclick="step=0;go('home')">Continue shopping</button></div>`;
+  if(!x.n)return`<div class="page center"><div class="h">Your bag is empty</div><p>Start with our most loved kit.</p><button class="btn" onclick="openP('navigator')">Shop Navigator Kit</button></div>`;
   if(step===0){const left=FREE_SHIP-x.sub;
-    el.innerHTML=`<div class="h">Your bag</div>${bar()}
-     <div class="ship">${left>0?`Add ${rs(left)} more for free delivery`:'You get free delivery'}<div class="bar"><i style="width:${Math.min(100,x.sub/FREE_SHIP*100)}%"></i></div></div>
-     ${Object.keys(S.cart).map(k=>{const{p,sub}=line(k);return`<div class="item"><div class="th">${pic(p,200)}</div>
-       <div style="flex:1;min-width:0"><div class="pname" style="margin:0">${esc(p.n)}</div><div class="pmeta">${esc(sub)}</div><div class="price"><b>${rs(p.p)}</b><s>${rs(p.m)}</s></div></div>
-       <div class="mini"><button aria-label="Remove one" onclick="setQty('${k}',-1)">${I.minus}</button><span>${S.cart[k]}</span><button aria-label="Add one" onclick="setQty('${k}',1)">${I.plus}</button></div></div>`}).join('')}
-     ${summary(x)}<button class="wide" onclick="step=1;render()">Checkout · ${rs(x.pay)}</button>`;
-  } else if(step===1){const a=S.addr;
-    el.innerHTML=`<button class="back" onclick="step=0;render()">${I.back}Bag</button><div class="h">Delivery</div>${bar()}
-     ${fld('name','Full name','text',a.name)}${fld('phone','Mobile number','tel',a.phone,10,'10 digits')}
-     <div class="two">${fld('pin','Pincode','tel',a.pin,6)}${fld('city','City','text',a.city)}</div>
-     ${fld('house','House, street, area','text',a.house)}
-     <button class="wide" onclick="saveAddr()">Continue</button>`;
-  } else {
-    el.innerHTML=`<button class="back" onclick="step=1;render()">${I.back}Delivery</button><div class="h">Payment</div>${bar()}
-     <button class="opt ${pay==='cod'?'on':''}" onclick="pay='cod';render()"><span class="ring"></span><div><b>Cash on Delivery</b><small>Pay cash or UPI when it arrives</small></div></button>
-     <button class="opt ${pay==='upi'?'on':''}" onclick="pay='upi';render()"><span class="ring"></span><div><b>UPI now</b><small>PhonePe, Google Pay, Paytm</small></div><span class="tag">Extra 5% off</span></button>
-     <div class="addr"><b style="color:var(--ink)">${esc(S.addr.name)}</b> · ${esc(S.addr.phone)}<br>${esc(S.addr.house)}, ${esc(S.addr.city)} ${esc(S.addr.pin)}</div>
-     ${summary(x)}<button class="wide" onclick="placeOrder()">Place order · ${rs(x.pay)}</button>`;
-  }}
+    return`<div class="page"><div class="h title">Bag</div>${steps()}
+     ${Object.keys(S.cart).map(k=>{const{p,sh}=line(k);return`<div class="item"><button class="pimg" onclick="openP('${p.id}')">${pic(p.img,200,p.n)}</button>
+       <div class="meta"><div class="pname">${esc(p.n)}</div><div class="sub">${sh?shadeName(sh)+' shade':esc(p.f)}</div>
+       <div class="foot"><div class="mini"><button aria-label="Remove one" onclick="setQty('${k}',-1)">${I.minus}</button><span>${S.cart[k]}</span><button aria-label="Add one" onclick="setQty('${k}',1)">${I.plus}</button></div><span>${rs(p.p*S.cart[k])}</span></div></div></div>`}).join('')}
+     <p class="hint">${left>0?`Add ${rs(left)} more for free delivery.`:'Free delivery on this order.'}</p>
+     ${summary(x)}<div style="height:24px"></div><button class="btn" onclick="step=1;render()">Checkout</button></div>`;}
+  if(step===1){const a=S.addr;
+    return`<div class="page"><button class="back" onclick="step=0;render()">${I.back}Bag</button><div class="h title">Address</div>${steps()}
+     ${fld('name','Full name','text',a.name)}${fld('phone','Mobile number','tel',a.phone,10)}
+     <div class="two">${fld('pin','Pincode','tel',a.pin,6)}${fld('city','City','text',a.city)}</div>${fld('house','House, street, area','text',a.house)}
+     <div style="height:8px"></div><button class="btn" onclick="saveAddr()">Continue to payment</button></div>`;}
+  return`<div class="page"><button class="back" onclick="step=1;render()">${I.back}Address</button><div class="h title">Payment</div>${steps()}
+   <button class="opt ${pay==='cod'?'on':''}" onclick="pay='cod';render()"><span class="r"></span><span><b>Cash on delivery</b><small>Pay by cash or UPI when it arrives</small></span></button>
+   <button class="opt ${pay==='upi'?'on':''}" onclick="pay='upi';render()"><span class="r"></span><span><b>Pay now with UPI</b><small>Save an extra 5% · PhonePe, Google Pay, Paytm</small></span></button>
+   <div class="addr">Delivering to <b style="color:var(--navy);font-weight:600">${esc(S.addr.name)}</b>, ${esc(S.addr.house)}, ${esc(S.addr.city)} ${esc(S.addr.pin)}</div>
+   ${summary(x)}<div style="height:24px"></div><button class="btn" onclick="placeOrder()">Place order · ${rs(x.pay)}</button></div>`;
+}
 function saveAddr(){const a={};for(const k of['name','phone','pin','city','house'])a[k]=$('#f-'+k).value.trim();
   if(!a.name||!/^[6-9]\d{9}$/.test(a.phone)||!/^\d{6}$/.test(a.pin)||!a.city||!a.house)return toast('Please check your details');
   S.addr=a;save();step=2;render();}
-function placeOrder(){const x=totals();S.orders.unshift({id:Date.now(),at:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'}),cart:{...S.cart},pay:x.pay,mode:pay});S.cart={};save();step=3;render();}
+function placeOrder(){const x=totals();S.orders.unshift({id:Date.now(),at:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'}),cart:{...S.cart},pay:x.pay});S.cart={};save();step=3;render();}
 
-function renderOrders(){const el=$('#ordersBody');
-  if(!S.orders.length){el.innerHTML=`<div class="center"><div class="h">No orders yet</div><p>Your orders will show here.</p><button class="wide" onclick="go('shop')">Shop now</button></div>`;return;}
-  el.innerHTML=`<div class="h">Orders</div>`+S.orders.map(o=>`<div class="order">
-    <div class="row"><span>#YM${String(o.id).slice(-6)} · ${o.at}</span><span class="st">On the way</span></div>
-    <ul>${Object.entries(o.cart).map(([k,q])=>`<li>${q} × ${esc(line(k).p.n)}${line(k).sh?` <span style="color:var(--muted)">(${shadeName(line(k).sh)})</span>`:''}</li>`).join('')}</ul>
-    <div class="row"><b style="color:var(--ink);font-size:16px">${rs(o.pay)}</b><button class="mini" style="padding:0 14px;font-weight:600;color:var(--navy)" onclick="reorder(${o.id})">Buy again</button></div></div>`).join('');}
+function orders(){
+  if(!S.orders.length)return`<div class="page center"><div class="h">No orders yet</div><p>Your orders will appear here.</p><button class="btn line" onclick="go('home')">Start shopping</button></div>`;
+  return`<div class="page"><div class="h title">Orders</div>${S.orders.map(o=>`<div class="order"><div class="row"><span>#YM${String(o.id).slice(-6)} · ${o.at}</span><span style="color:var(--brown)">On the way</span></div>
+    <ul>${Object.entries(o.cart).map(([k,q])=>{const{p,sh}=line(k);return`<li>${q} × ${esc(p.n)}${sh?` · ${shadeName(sh)}`:''}</li>`}).join('')}</ul>
+    <div class="row" style="align-items:center"><span style="color:var(--navy);font-size:14px">${rs(o.pay)}</span><button class="link" onclick="reorder(${o.id})">Buy again</button></div></div>`).join('')}</div>`;}
 function reorder(id){const o=S.orders.find(o=>o.id===id);for(const[k,q]of Object.entries(o.cart))S.cart[k]=(S.cart[k]||0)+q;save();step=0;go('bag');}
+
+function help(){return`<div class="page"><div class="h title">Help</div>${FAQ.map(f=>`<div class="faq"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}
+  <div style="height:28px"></div><button class="btn" onclick="wa()">Chat with us on WhatsApp</button></div>`;}
+
+/* ===== PRODUCT PAGE ===== */
+function openP(id,keep){pdpId=id;const p=P(id);if(!keep)pdpShade=S.shade;
+  const k=keyFor(p,pdpShade),q=k&&S.cart[k],label=({makeup:'Makeup',skin:'Skin care',kit:'Kit'})[p.cat];
+  $('#layer').innerHTML=`<div class="pdp" id="pdp">
+   <div class="bar"><button aria-label="Back" onclick="closeP()">${I.back}</button><button aria-label="Bag" onclick="closeP();go('bag')">${I.bag}</button></div>
+   <div class="gallery">${pic(p.img,900,p.n)}</div>
+   <div class="info">
+     <div class="cap">${label}</div>
+     <div class="h">${esc(p.n)}</div>
+     <p class="desc">${esc(p.f)}.</p>
+     <div class="price">${rs(p.p)}<s>${rs(p.m)}</s><em>${Math.round((1-p.p/p.m)*100)}% OFF</em></div>
+     ${p.shade?`<div class="group"><div class="cap"><span>Shade${pdpShade?' · '+shadeName(pdpShade):''}</span><a onclick="wa('shade')">Not sure? Ask us</a></div>
+       <div class="shades">${SHADES.map(s=>`<button class="shade ${pdpShade===s.id?'on':''}" onclick="pickShade('${s.id}')"><i style="background:${s.c}"></i>${s.n}</button>`).join('')}</div></div>`:''}
+     <div class="group"><div class="cap"><span>Why it works</span></div><ul class="plain">${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+     <div class="group"><div class="cap"><span>Delivery</span></div><ul class="plain"><li>Cash on delivery available</li><li>Free delivery over ${rs(FREE_SHIP)} · 3–5 days</li></ul></div>
+   </div>
+   <div class="buy">${p.oos?`<button class="btn line" onclick="toast('We will let you know')">Notify me when back</button>`
+     :!k?`<button class="btn" disabled>Select a shade</button>`
+     :q?`<div class="qtyrow"><div class="step"><button aria-label="Remove one" onclick="setQty('${k}',-1)">${I.minus}</button><span>${q}</span><button aria-label="Add one" onclick="setQty('${k}',1)">${I.plus}</button></div><button class="btn" onclick="closeP();go('bag')">View bag</button></div>`
+     :`<button class="btn" onclick="setQty('${k}',1);toast('Added to bag')">Add to bag · ${rs(p.p)}</button>`}</div>
+  </div>`;}
+function pickShade(id){const y=$('#pdp').scrollTop;pdpShade=id;S.shade=id;save();openP(pdpId,true);$('#pdp').scrollTop=y;}
+function closeP(){pdpId=null;$('#layer').innerHTML='';}
+
+/* ===== MENU ===== */
+function openMenu(){$('#layer').innerHTML=`<div class="menu">
+  <header class="top" style="margin:0"><span class="logo"><b>YAAN</b><small>MAN</small></span><button class="ib" aria-label="Close" onclick="closeP()">${I.close}</button></header>
+  <nav>${CATS.map(c=>`<button onclick="closeP();cat='${c.id}';need='';go('list')"><span class="h">${c.n}</span>${I.arrow}</button>`).join('')}</nav>
+  <div class="small"><button class="link" onclick="closeP();go('orders')">My orders</button><button class="link" onclick="closeP();go('help')">Help</button><button class="link" onclick="wa()">WhatsApp us</button></div>
+  <div class="foot"><span class="cap">Cash on delivery · Free delivery over ${rs(FREE_SHIP)}</span><p class="wordmark">YAAN MAN</p></div>
+ </div>`;}
 
 /* ===== APP ===== */
 function render(){
-  for(const v of['shop','bag','orders','help'])$('#v-'+v).classList.toggle('hide',v!==view);
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===view));
+  $('#view').innerHTML=({home,list,bag,orders,help})[view]();if(view==='home'&&!timer)setSlide(slide);
   const x=totals();
-  for(const d of['#topDot','#navDot']){$(d).textContent=x.n;$(d).classList.toggle('hide',!x.n);}
-  $('#bagbar').classList.toggle('hide',!x.n||view!=='shop');
-  $('#bbN').textContent=`${x.n} item${x.n>1?'s':''}`;$('#bbT').textContent=rs(x.sub);
-  ({shop:renderShop,bag:renderBag,orders:renderOrders,help:()=>{$('#faq').innerHTML=FAQ.map(f=>`<div class="faq"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}})[view]();
-  if($('#pdp').dataset.id)openP($('#pdp').dataset.id,true);
+  $('#count').textContent=x.n;$('#count').classList.toggle('hide',!x.n);
+  $('#bagpill').classList.toggle('hide',!x.n||!['home','list'].includes(view));
+  $('#bpN').textContent=`Bag · ${x.n}`;$('#bpT').textContent=rs(x.sub);
+  if(pdpId){const y=$('#pdp')?.scrollTop||0;openP(pdpId,true);$('#pdp').scrollTop=y;}
 }
-function go(v){view=v;if(v!=='bag'&&step===3)step=0;closeP();scrollTo(0,0);render();}
-function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1500);}
-document.addEventListener('click',e=>{
-  const g=e.target.closest('[data-go]');if(g){if(g.dataset.go==='bag'&&step===3)step=0;go(g.dataset.go);}
-  const w=e.target.closest('[data-wa]');if(w)window.open(`https://wa.me/${WA_NUM}?text=`+encodeURIComponent(w.dataset.wa==='shade'?'Hi Yaan Man, please help me pick my shade. Sending a selfie.':'Hi Yaan Man, I need help choosing a product.'));
-});
-$('#q').oninput=e=>{query=e.target.value;renderShop();};
+function go(v){view=v;if(v!=='bag'&&step===3)step=0;if(v==='bag'&&step===3&&totals().n)step=0;closeP();scrollTo(0,0);render();}
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600);}
+function wa(kind){window.open(`https://wa.me/${WA_NUM}?text=`+encodeURIComponent(kind==='shade'?'Hi Yaan Man, please help me pick my shade. Sending a selfie.':'Hi Yaan Man, I need help choosing a product.'));}
 render();
 </script>
 </body>
