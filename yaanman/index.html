@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F3D2E">
+<title>Yaanman — Men's Grooming</title>
+<style>
+  :root{
+    --brand:#0F3D2E; --brand-2:#1B5E45; --accent:#F2A93B; --accent-ink:#5A3A00;
+    --bg:#F6F4EF; --card:#fff; --ink:#1B1B1B; --muted:#6B6B6B; --line:#E6E2D8;
+    --good:#1E8E3E; --bad:#C62828; --wa:#25D366;
+    --r:16px; --tap:48px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:#ddd}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif;color:var(--ink);font-size:16px;line-height:1.35}
+  .app{max-width:440px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:84px}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  input{font:inherit}
+  .hide{display:none!important}
+
+  /* Top bar */
+  .top{position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;padding:10px 14px 12px}
+  .row{display:flex;align-items:center;gap:10px}
+  .logo{font-weight:800;font-size:22px;letter-spacing:.5px}
+  .logo span{color:var(--accent)}
+  .pin{display:flex;align-items:center;gap:4px;font-size:13px;opacity:.95;background:rgba(255,255,255,.12);padding:6px 10px;border-radius:999px}
+  .lang{margin-left:auto;background:#fff;color:var(--brand);font-weight:700;font-size:13px;padding:7px 12px;border-radius:999px}
+  .search{margin-top:10px;display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:0 12px;height:46px;color:var(--muted)}
+  .search input{border:0;outline:0;flex:1;height:100%;background:none;color:var(--ink)}
+
+  /* Trust strip */
+  .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+  .trust div{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:11.5px;font-weight:600;gap:2px}
+  .trust b{font-size:20px}
+
+  section{padding:14px}
+  h2{font-size:18px;margin:4px 0 10px}
+  .sub{color:var(--muted);font-size:13px;margin:-6px 0 10px}
+
+  /* Offer banner */
+  .banner{background:linear-gradient(120deg,var(--brand),var(--brand-2));color:#fff;border-radius:var(--r);padding:16px;display:flex;align-items:center;gap:12px}
+  .banner .big{font-size:22px;font-weight:800;line-height:1.1}
+  .banner .code{display:inline-block;margin-top:8px;background:var(--accent);color:var(--accent-ink);font-weight:800;padding:4px 10px;border-radius:8px;font-size:13px}
+  .banner .art{font-size:54px;margin-left:auto}
+
+  /* Problem chips (JTBD: "fix my problem") */
+  .probs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .prob{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:600;text-align:center}
+  .prob .ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:#fff;border:2px solid var(--line)}
+  .prob.on .ic{border-color:var(--brand);background:#E7F1EC}
+
+  /* Product cards */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .card{background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+  .pimg{aspect-ratio:1/1;display:grid;place-items:center;font-size:64px;position:relative}
+  .tag{position:absolute;top:8px;left:8px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:800;padding:3px 7px;border-radius:6px}
+  .off{position:absolute;top:8px;right:8px;background:var(--good);color:#fff;font-size:11px;font-weight:800;padding:3px 7px;border-radius:6px}
+  .pbody{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .pname{font-weight:700;font-size:14.5px;line-height:1.25}
+  .pfor{font-size:12px;color:var(--muted)}
+  .rate{font-size:12px;color:var(--muted)}
+  .rate b{background:var(--good);color:#fff;padding:1px 6px;border-radius:5px;font-size:11.5px}
+  .price{display:flex;align-items:baseline;gap:6px;margin-top:auto;padding-top:4px}
+  .price .now{font-size:18px;font-weight:800}
+  .price .mrp{font-size:12.5px;color:var(--muted);text-decoration:line-through}
+  .add{margin-top:8px;height:44px;border-radius:12px;background:var(--brand);color:#fff;font-weight:800;font-size:15px;width:100%}
+  .qty{margin-top:8px;height:44px;border-radius:12px;background:#E7F1EC;display:flex;align-items:center;justify-content:space-between;overflow:hidden}
+  .qty button{width:48px;height:44px;font-size:22px;font-weight:800;color:var(--brand)}
+  .qty span{font-weight:800}
+
+  /* Combo row */
+  .hscroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;margin:0 -14px;padding-left:14px;padding-right:14px}
+  .hscroll::-webkit-scrollbar{display:none}
+  .combo{min-width:78%;scroll-snap-align:start;background:#FFF6E6;border:1.5px dashed var(--accent);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:6px}
+  .combo .em{font-size:30px;letter-spacing:4px}
+  .save{color:var(--good);font-weight:800;font-size:13px}
+
+  /* WhatsApp help */
+  .wa{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px}
+  .wa .b{margin-left:auto;background:var(--wa);color:#fff;font-weight:800;padding:10px 14px;border-radius:12px;white-space:nowrap}
+
+  /* Sticky cart bar */
+  .cartbar{position:fixed;left:50%;transform:translateX(-50%);bottom:72px;width:calc(100% - 20px);max-width:420px;background:var(--accent);color:var(--accent-ink);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px;z-index:25;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+  .cartbar .go{margin-left:auto;background:var(--brand);color:#fff;font-weight:800;padding:10px 16px;border-radius:10px}
+
+  /* Bottom nav */
+  .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:440px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+  .nav button{height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:600;color:var(--muted);position:relative}
+  .nav button b{font-size:22px}
+  .nav button.on{color:var(--brand)}
+  .badge{position:absolute;top:8px;right:calc(50% - 22px);background:var(--bad);color:#fff;font-size:11px;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+
+  /* Product detail sheet */
+  .sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+  .sheet .in{background:var(--bg);width:100%;max-width:440px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding-bottom:90px}
+  .sheet .hero{aspect-ratio:4/3;display:grid;place-items:center;font-size:120px;position:relative}
+  .x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:#fff;font-size:20px;font-weight:800}
+  .pts{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:8px}
+  .pts li{background:#fff;border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:14.5px}
+  .sizes{display:flex;gap:8px}
+  .size{flex:1;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px;text-align:center}
+  .size.on{border-color:var(--brand);background:#E7F1EC}
+  .size small{display:block;color:var(--muted);font-size:12px}
+  .sheet .foot{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px}
+  .btn{height:52px;border-radius:14px;font-weight:800;font-size:16px;flex:1}
+  .btn.pri{background:var(--brand);color:#fff}
+  .btn.sec{background:#fff;border:2px solid var(--brand);color:var(--brand)}
+  .btn.wa2{background:var(--wa);color:#fff}
+
+  /* Cart & checkout */
+  .line{display:flex;gap:10px;background:#fff;border-radius:var(--r);padding:10px;border:1px solid var(--line);margin-bottom:10px;align-items:center}
+  .line .th{width:64px;height:64px;border-radius:12px;display:grid;place-items:center;font-size:34px;flex:none}
+  .line .qty{width:120px;margin:0}
+  .bill{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line)}
+  .bill div{display:flex;justify-content:space-between;padding:4px 0;font-size:14.5px}
+  .bill .tot{border-top:1px dashed var(--line);margin-top:6px;padding-top:10px;font-weight:800;font-size:17px}
+  .bill .g{color:var(--good);font-weight:700}
+  .progress{background:#fff;border-radius:12px;padding:10px 12px;border:1px solid var(--line);font-size:13.5px;margin-bottom:10px}
+  .bar{height:8px;background:var(--line);border-radius:4px;margin-top:6px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--good);border-radius:4px}
+  .steps{display:flex;gap:6px;margin-bottom:12px}
+  .steps div{flex:1;height:6px;border-radius:3px;background:var(--line)}
+  .steps div.on{background:var(--brand)}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+  .field label{font-weight:700;font-size:14px}
+  .field input{height:52px;border:2px solid var(--line);border-radius:12px;padding:0 14px;font-size:17px;background:#fff;outline:0}
+  .field input:focus{border-color:var(--brand)}
+  .pay{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;width:100%;text-align:left}
+  .pay.on{border-color:var(--brand);background:#E7F1EC}
+  .pay .ic{font-size:28px}
+  .pay small{display:block;color:var(--muted);font-size:12.5px}
+  .pay .pill{margin-left:auto;font-size:11px;font-weight:800;background:var(--accent);color:var(--accent-ink);padding:3px 8px;border-radius:6px}
+  .done{text-align:center;padding:40px 20px}
+  .done .big{font-size:80px}
+  .empty{text-align:center;color:var(--muted);padding:50px 20px}
+  .empty b{font-size:60px;display:block}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:150px;background:#222;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.on{opacity:1}
+  .note{font-size:11.5px;color:var(--muted);text-align:center;padding:4px 14px 18px}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="top">
+    <div class="row">
+      <div class="logo">YAAN<span>MAN</span></div>
+      <button class="pin" id="pinBtn">📍 <span id="pinTxt"></span></button>
+      <button class="lang" id="langBtn">हिंदी</button>
+    </div>
+    <label class="search">🔍<input id="q" type="search" autocomplete="off"></label>
+  </header>
+
+  <!-- HOME / SHOP -->
+  <main id="v-home">
+    <div class="trust">
+      <div><b>💵</b><span data-t="cod"></span></div>
+      <div><b>🚚</b><span data-t="ship"></span></div>
+      <div><b>↩️</b><span data-t="ret"></span></div>
+    </div>
+
+    <section>
+      <div class="banner">
+        <div>
+          <div class="big" data-t="bannerBig"></div>
+          <div style="font-size:13px;opacity:.9;margin-top:4px" data-t="bannerSub"></div>
+          <span class="code">YAAN10</span>
+        </div>
+        <div class="art">🧔🏽</div>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-t="probTitle"></h2>
+      <div class="probs" id="probs"></div>
+    </section>
+
+    <section id="comboSec">
+      <h2 data-t="comboTitle"></h2>
+      <p class="sub" data-t="comboSub"></p>
+      <div class="hscroll" id="combos"></div>
+    </section>
+
+    <section>
+      <h2 id="listTitle"></h2>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section>
+      <div class="wa">
+        <div style="font-size:34px">💬</div>
+        <div><b data-t="waTitle"></b><div style="font-size:13px;color:var(--muted)" data-t="waSub"></div></div>
+        <button class="b" data-wa>WhatsApp</button>
+      </div>
+    </section>
+    <p class="note" data-t="demo"></p>
+  </main>
+
+  <!-- CART -->
+  <main id="v-cart" class="hide"><section id="cartBody"></section></main>
+
+  <!-- ORDERS -->
+  <main id="v-orders" class="hide"><section id="ordersBody"></section></main>
+
+  <!-- HELP -->
+  <main id="v-help" class="hide">
+    <section>
+      <h2 data-t="helpTitle"></h2>
+      <div class="pts" id="faq"></div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
+        <button class="btn wa2" data-wa>💬 <span data-t="waChat"></span></button>
+        <button class="btn sec" onclick="location.href='tel:+910000000000'">📞 <span data-t="call"></span></button>
+      </div>
+    </section>
+  </main>
+
+  <div class="cartbar hide" id="cartbar">
+    <div><b id="cbCount"></b><div style="font-size:12.5px" id="cbSave"></div></div>
+    <button class="go" data-go="cart"><span data-t="viewCart"></span> →</button>
+  </div>
+
+  <nav class="nav">
+    <button data-go="home" class="on"><b>🏠</b><span data-t="nHome"></span></button>
+    <button data-go="cart"><b>🛒</b><span data-t="nCart"></span><i class="badge hide" id="badge"></i></button>
+    <button data-go="orders"><b>📦</b><span data-t="nOrders"></span></button>
+    <button data-go="help"><b>🙋🏽‍♂️</b><span data-t="nHelp"></span></button>
+  </nav>
+</div>
+
+<div id="sheet"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ DATA (sample catalog — swap with the real Yaanman catalog) ============ */
+const PRODUCTS = [
+  {id:'fw', em:'🧴', bg:'#E3F0FA', prob:['oily','acne'], best:true,
+   en:{n:'Charcoal Face Wash', f:'Oily skin & pimples', p:['Removes oil & dirt','Reduces pimples','Fresh feel all day']},
+   hi:{n:'चारकोल फेस वॉश', f:'ऑयली स्किन और मुंहासे', p:['तेल और गंदगी हटाए','मुंहासे कम करे','पूरे दिन फ्रेश']},
+   sizes:[{s:'50 ml',p:99,m:149},{s:'100 ml',p:179,m:249}], r:4.4, rc:2310},
+  {id:'bo', em:'🧔🏽', bg:'#F7EBDD', prob:['beard'], best:true,
+   en:{n:'Beard Growth Oil', f:'Patchy / slow beard', p:['Thicker-looking beard','No sticky feel','Natural oils']},
+   hi:{n:'बियर्ड ग्रोथ ऑयल', f:'कम या पैची दाढ़ी', p:['घनी दिखने वाली दाढ़ी','चिपचिपा नहीं','नेचुरल तेल']},
+   sizes:[{s:'30 ml',p:199,m:299},{s:'60 ml',p:349,m:499}], r:4.3, rc:1875},
+  {id:'sh', em:'🧪', bg:'#E8F3E8', prob:['dandruff','hair'],
+   en:{n:'Anti-Dandruff Shampoo', f:'Dandruff & itchy scalp', p:['Stops flakes','Calms itching','Gentle for daily use']},
+   hi:{n:'एंटी-डैंड्रफ शैम्पू', f:'रूसी और खुजली', p:['रूसी रोके','खुजली शांत करे','रोज़ इस्तेमाल के लिए']},
+   sizes:[{s:'100 ml',p:149,m:199},{s:'200 ml',p:259,m:349}], r:4.2, rc:964},
+  {id:'sc', em:'☀️', bg:'#FFF3D6', prob:['tan','oily'],
+   en:{n:'Sunscreen SPF 50', f:'Tanning & sun damage', p:['No white cast','Light gel','Sweat-proof']},
+   hi:{n:'सनस्क्रीन SPF 50', f:'टैनिंग और धूप', p:['सफ़ेद परत नहीं','हल्का जेल','पसीने में भी टिके']},
+   sizes:[{s:'50 g',p:249,m:349}], r:4.5, rc:1120},
+  {id:'dt', em:'🌫️', bg:'#ECE8F6', prob:['smell'], best:true,
+   en:{n:'Perfume Body Spray', f:'Sweat smell', p:['Long lasting','No gas, all perfume','Pocket size option']},
+   hi:{n:'परफ्यूम बॉडी स्प्रे', f:'पसीने की बदबू', p:['लंबे समय तक','गैस नहीं, सिर्फ़ परफ्यूम','पॉकेट साइज़ भी']},
+   sizes:[{s:'20 ml',p:99,m:149},{s:'120 ml',p:299,m:399}], r:4.1, rc:3020},
+  {id:'hw', em:'💈', bg:'#F6E3E3', prob:['hair'],
+   en:{n:'Hair Wax — Strong Hold', f:'Styling all day', p:['Holds 12 hours','Washes off easily','Matte look']},
+   hi:{n:'हेयर वैक्स — स्ट्रॉन्ग होल्ड', f:'पूरे दिन स्टाइल', p:['12 घंटे पकड़','आसानी से धुले','मैट लुक']},
+   sizes:[{s:'50 g',p:179,m:249}], r:4.2, rc:701},
+  {id:'mo', em:'💧', bg:'#E3F5F5', prob:['tan','acne'],
+   en:{n:'Oil-Free Moisturiser', f:'Dry or dull face', p:['Non-sticky','Glow in 7 days','Works under sunscreen']},
+   hi:{n:'ऑयल-फ्री मॉइस्चराइज़र', f:'रूखा या बेजान चेहरा', p:['चिपचिपा नहीं','7 दिन में ग्लो','सनस्क्रीन के साथ']},
+   sizes:[{s:'50 g',p:199,m:279}], r:4.3, rc:588},
+  {id:'bw', em:'🫧', bg:'#E6EEF8', prob:['smell','acne'],
+   en:{n:'Activated Charcoal Body Wash', f:'Body acne & odour', p:['Deep clean','Fresh mint feel','Big 250 ml pack']},
+   hi:{n:'चारकोल बॉडी वॉश', f:'पीठ के दाने और बदबू', p:['गहरी सफ़ाई','पुदीना जैसी ठंडक','बड़ा 250 ml पैक']},
+   sizes:[{s:'250 ml',p:229,m:299}], r:4.0, rc:412},
+];
+const COMBOS = [
+  {id:'c1', items:['fw','sc','mo'], p:499, en:{n:'Daily Face Kit'}, hi:{n:'डेली फेस किट'}},
+  {id:'c2', items:['bo','sh','hw'], p:549, en:{n:'Beard & Hair Kit'}, hi:{n:'दाढ़ी और बाल किट'}},
+  {id:'c3', items:['dt','bw'], p:349, en:{n:'Smell Fresh Kit'}, hi:{n:'फ्रेश खुशबू किट'}},
+];
+const PROBS = [
+  {id:'all',em:'✨',en:'All',hi:'सभी'},
+  {id:'oily',em:'💦',en:'Oily skin',hi:'ऑयली स्किन'},
+  {id:'acne',em:'🔴',en:'Pimples',hi:'मुंहासे'},
+  {id:'beard',em:'🧔🏽',en:'Beard',hi:'दाढ़ी'},
+  {id:'dandruff',em:'❄️',en:'Dandruff',hi:'रूसी'},
+  {id:'tan',em:'☀️',en:'Tanning',hi:'टैनिंग'},
+  {id:'smell',em:'🌸',en:'Sweat smell',hi:'पसीने की बदबू'},
+  {id:'hair',em:'💇🏽‍♂️',en:'Hair style',hi:'हेयर स्टाइल'},
+];
+const FREE_SHIP = 399, SHIP_FEE = 49, PREPAID_OFF = 0.05;
+
+/* ============ COPY (English / Hindi) ============ */
+const T = {
+ en:{cod:'Cash on Delivery',ship:'Free delivery ₹399+',ret:'7-day easy return',bannerBig:'Flat 10% OFF',bannerSub:'On your first order',
+  probTitle:'What do you want to fix?',comboTitle:'Combo packs — save more',comboSub:'Most bought together',
+  all:'Bestsellers for you',waTitle:'Need help choosing?',waSub:'Chat with us in Hindi or English',
+  demo:'Concept prototype · sample products & prices',nHome:'Shop',nCart:'Cart',nOrders:'Orders',nHelp:'Help',
+  add:'ADD',viewCart:'View cart',items:'items',item:'item',save:'You save',search:'Search face wash, beard oil…',
+  forP:'For',why:'Why men love it',size:'Choose size',buyNow:'Buy now',addCart:'Add to cart',reviews:'reviews',
+  cartEmpty:'Your cart is empty',startShop:'Start shopping',yourCart:'Your cart',bill:'Bill details',mrp:'MRP total',disc:'Discount',
+  delivery:'Delivery',free:'FREE',toPay:'To pay',proceed:'Continue',addMore:'Add ₹{x} more for FREE delivery',gotFree:'🎉 You got FREE delivery!',
+  addr:'Delivery address',name:'Your name',phone:'Mobile number',pinL:'Pincode',house:'House no., street, area',city:'City / town',
+  payT:'How will you pay?',codT:'Cash on Delivery',codS:'Pay cash or UPI when it arrives',upiT:'UPI — PhonePe, GPay, Paytm',upiS:'Extra 5% OFF on prepaid',
+  place:'Place order',placed:'Order placed!',arrive:'Arrives in 3–5 days',track:'We will send updates on WhatsApp',keep:'Keep shopping',
+  noOrders:'No orders yet',ordered:'Ordered',reorder:'Order again',onWay:'On the way',
+  helpTitle:'Help & questions',waChat:'Chat on WhatsApp',call:'Call us',
+  pinAsk:'Enter your pincode',pinDel:'Delivery to',pinOk:'✅ Delivery in 3–5 days · COD available',pinBad:'Enter a valid 6-digit pincode',
+  fill:'Please fill all details',added:'Added to cart',combo:'Combo',back:'← Back',prepaid:'Prepaid discount',
+  faq:[['💵','Is Cash on Delivery available?','Yes, on all pincodes we deliver to.'],['↩️','Can I return?','Yes, within 7 days if seal is unopened or product is damaged.'],['🚚','How long is delivery?','3–5 days in most towns.'],['🇮🇳','Is it safe for Indian skin?','Made in India, tested for Indian weather.']]},
+ hi:{cod:'कैश ऑन डिलीवरी',ship:'₹399+ पर फ्री डिलीवरी',ret:'7 दिन आसान वापसी',bannerBig:'पूरे 10% की छूट',bannerSub:'आपके पहले ऑर्डर पर',
+  probTitle:'आपको क्या ठीक करना है?',comboTitle:'कॉम्बो पैक — ज़्यादा बचत',comboSub:'सबसे ज़्यादा साथ में खरीदे गए',
+  all:'आपके लिए बेस्टसेलर',waTitle:'चुनने में मदद चाहिए?',waSub:'हिंदी या English में बात करें',
+  demo:'कॉन्सेप्ट प्रोटोटाइप · सैंपल प्रोडक्ट और दाम',nHome:'शॉप',nCart:'कार्ट',nOrders:'ऑर्डर',nHelp:'मदद',
+  add:'जोड़ें',viewCart:'कार्ट देखें',items:'सामान',item:'सामान',save:'आपकी बचत',search:'फेस वॉश, बियर्ड ऑयल खोजें…',
+  forP:'किसके लिए',why:'क्यों पसंद है',size:'साइज़ चुनें',buyNow:'अभी खरीदें',addCart:'कार्ट में डालें',reviews:'रिव्यू',
+  cartEmpty:'आपका कार्ट खाली है',startShop:'शॉपिंग शुरू करें',yourCart:'आपका कार्ट',bill:'बिल',mrp:'MRP कुल',disc:'छूट',
+  delivery:'डिलीवरी',free:'फ्री',toPay:'कुल भुगतान',proceed:'आगे बढ़ें',addMore:'फ्री डिलीवरी के लिए ₹{x} और जोड़ें',gotFree:'🎉 आपको फ्री डिलीवरी मिली!',
+  addr:'डिलीवरी का पता',name:'आपका नाम',phone:'मोबाइल नंबर',pinL:'पिनकोड',house:'मकान नं., गली, मोहल्ला',city:'शहर / कस्बा',
+  payT:'भुगतान कैसे करेंगे?',codT:'कैश ऑन डिलीवरी',codS:'सामान आने पर कैश या UPI से दें',upiT:'UPI — PhonePe, GPay, Paytm',upiS:'प्रीपेड पर 5% और छूट',
+  place:'ऑर्डर करें',placed:'ऑर्डर हो गया!',arrive:'3–5 दिन में पहुँचेगा',track:'WhatsApp पर अपडेट मिलेंगे',keep:'और खरीदें',
+  noOrders:'अभी कोई ऑर्डर नहीं',ordered:'ऑर्डर किया',reorder:'फिर से मँगाएँ',onWay:'रास्ते में',
+  helpTitle:'मदद और सवाल',waChat:'WhatsApp पर बात करें',call:'कॉल करें',
+  pinAsk:'अपना पिनकोड डालें',pinDel:'डिलीवरी',pinOk:'✅ 3–5 दिन में डिलीवरी · COD उपलब्ध',pinBad:'सही 6 अंकों का पिनकोड डालें',
+  fill:'कृपया सारी जानकारी भरें',added:'कार्ट में जुड़ गया',combo:'कॉम्बो',back:'← वापस',prepaid:'प्रीपेड छूट',
+  faq:[['💵','क्या कैश ऑन डिलीवरी है?','हाँ, जहाँ भी हम डिलीवर करते हैं।'],['↩️','क्या वापस कर सकते हैं?','हाँ, 7 दिन में अगर सील नहीं खुली या सामान खराब है।'],['🚚','डिलीवरी में कितने दिन?','ज़्यादातर शहरों में 3–5 दिन।'],['🇮🇳','क्या भारतीय स्किन के लिए सही है?','भारत में बना, भारतीय मौसम के लिए टेस्टेड।']]},
+};
+
+/* ============ STATE ============ */
+const S = JSON.parse(localStorage.getItem('ym')||'{}');
+S.lang ||= 'hi'; S.cart ||= {}; S.orders ||= []; S.pin ||= ''; S.addr ||= {};
+let prob='all', view='home', step=0, payMode='cod', query='';
+const save=()=>localStorage.setItem('ym',JSON.stringify(S));
+const t=k=>T[S.lang][k];
+const $=s=>document.querySelector(s);
+const rs=n=>'₹'+n.toLocaleString('en-IN');
+const P=id=>PRODUCTS.find(p=>p.id===id);
+const C=id=>COMBOS.find(c=>c.id===id);
+
+/* cart key = productId|sizeIndex  or  combo id */
+function lineInfo(key){
+  if(key.startsWith('c')&&C(key)){const c=C(key);const mrp=c.items.reduce((a,i)=>a+P(i).sizes[0].m,0);
+    return{name:c[S.lang].n,sub:t('combo')+' · '+c.items.length+' '+t('items'),em:c.items.map(i=>P(i).em).join(''),bg:'#FFF6E6',p:c.p,m:mrp};}
+  const [id,si]=key.split('|');const p=P(id),s=p.sizes[+si];
+  return{name:p[S.lang].n,sub:s.s,em:p.em,bg:p.bg,p:s.p,m:s.m};
+}
+function totals(){
+  let n=0,sub=0,mrp=0;
+  for(const[k,q]of Object.entries(S.cart)){const l=lineInfo(k);n+=q;sub+=l.p*q;mrp+=l.m*q;}
+  const ship=sub>=FREE_SHIP||sub===0?0:SHIP_FEE;
+  const pre=payMode==='upi'?Math.round(sub*PREPAID_OFF):0;
+  return{n,sub,mrp,ship,pre,pay:sub+ship-pre};
+}
+function setQty(key,d){S.cart[key]=(S.cart[key]||0)+d;if(S.cart[key]<=0)delete S.cart[key];save();render();}
+
+/* ============ RENDER ============ */
+function qtyCtl(key){const q=S.cart[key]||0;
+  return q?`<div class="qty"><button onclick="event.stopPropagation();setQty('${key}',-1)">−</button><span>${q}</span><button onclick="event.stopPropagation();setQty('${key}',1)">+</button></div>`
+          :`<button class="add" onclick="event.stopPropagation();setQty('${key}',1);toast(t('added'))">${t('add')}</button>`;}
+
+function renderHome(){
+  $('#probs').innerHTML=PROBS.map(x=>`<button class="prob ${prob===x.id?'on':''}" onclick="prob='${x.id}';render()"><span class="ic">${x.em}</span>${x[S.lang]}</button>`).join('');
+  $('#combos').innerHTML=COMBOS.map(c=>{const l=lineInfo(c.id);
+    return`<div class="combo"><div class="em">${l.em}</div><b>${l.name}</b><div style="font-size:13px;color:var(--muted)">${c.items.map(i=>P(i)[S.lang].n).join(' + ')}</div>
+    <div class="price"><span class="now">${rs(c.p)}</span><span class="mrp">${rs(l.m)}</span><span class="save">${t('save')} ${rs(l.m-c.p)}</span></div>${qtyCtl(c.id)}</div>`}).join('');
+  const q=query.trim().toLowerCase();
+  let list=PRODUCTS.filter(p=>prob==='all'||p.prob.includes(prob));
+  if(q)list=PRODUCTS.filter(p=>(p.en.n+p.hi.n+p.en.f+p.hi.f).toLowerCase().includes(q));
+  $('#comboSec').classList.toggle('hide',!!q);
+  $('#listTitle').textContent=prob==='all'&&!q?t('all'):(q?`"${query}"`:PROBS.find(x=>x.id===prob)[S.lang]);
+  $('#grid').innerHTML=list.map(p=>{const s=p.sizes[0],L=p[S.lang],off=Math.round((1-s.p/s.m)*100);
+    return`<div class="card" onclick="openP('${p.id}')"><div class="pimg" style="background:${p.bg}">${p.em}${p.best?`<span class="tag">BESTSELLER</span>`:''}<span class="off">${off}% OFF</span></div>
+    <div class="pbody"><div class="pname">${L.n}</div><div class="pfor">${L.f}</div><div class="rate"><b>★ ${p.r}</b> (${p.rc.toLocaleString('en-IN')})</div>
+    <div class="price"><span class="now">${rs(s.p)}</span><span class="mrp">${rs(s.m)}</span></div><div style="font-size:12px;color:var(--muted)">${s.s}</div>${qtyCtl(p.id+'|0')}</div></div>`}).join('')||`<div class="empty" style="grid-column:1/-1"><b>🔍</b>—</div>`;
+}
+
+function billHTML(x){return`<div class="bill"><b>${t('bill')}</b>
+  <div><span>${t('mrp')}</span><span>${rs(x.mrp)}</span></div>
+  <div><span>${t('disc')}</span><span class="g">− ${rs(x.mrp-x.sub)}</span></div>
+  ${x.pre?`<div><span>${t('prepaid')}</span><span class="g">− ${rs(x.pre)}</span></div>`:''}
+  <div><span>${t('delivery')}</span><span class="${x.ship?'':'g'}">${x.ship?rs(x.ship):t('free')}</span></div>
+  <div class="tot"><span>${t('toPay')}</span><span>${rs(x.pay)}</span></div>
+  <div class="g" style="justify-content:center;font-size:13px">${t('save')} ${rs(x.mrp-x.sub+x.pre)} 🎉</div></div>`;}
+
+function renderCart(){
+  const x=totals(),el=$('#cartBody');
+  if(step===3){el.innerHTML=`<div class="done"><div class="big">✅</div><h2>${t('placed')}</h2><p>${t('arrive')}<br><small style="color:var(--muted)">${t('track')}</small></p><button class="btn pri" style="width:100%" onclick="step=0;go('home')">${t('keep')}</button></div>`;return;}
+  if(!x.n){el.innerHTML=`<div class="empty"><b>🛒</b><p>${t('cartEmpty')}</p><button class="btn pri" style="width:100%" onclick="go('home')">${t('startShop')}</button></div>`;return;}
+  const steps=`<div class="steps"><div class="on"></div><div class="${step>=1?'on':''}"></div><div class="${step>=2?'on':''}"></div></div>`;
+  if(step===0){
+    const left=FREE_SHIP-x.sub;
+    el.innerHTML=steps+`<h2>${t('yourCart')} · ${x.n} ${x.n>1?t('items'):t('item')}</h2>
+    <div class="progress">${left>0?t('addMore').replace('{x}',left):t('gotFree')}<div class="bar"><i style="width:${Math.min(100,x.sub/FREE_SHIP*100)}%"></i></div></div>
+    ${Object.keys(S.cart).map(k=>{const l=lineInfo(k);return`<div class="line"><div class="th" style="background:${l.bg};font-size:${l.em.length>4?'16px':'34px'};white-space:nowrap;letter-spacing:-2px">${l.em}</div>
+      <div style="flex:1;min-width:0"><b style="font-size:14.5px">${l.name}</b><div style="font-size:12.5px;color:var(--muted)">${l.sub}</div>
+      <div class="price"><span class="now" style="font-size:16px">${rs(l.p)}</span><span class="mrp">${rs(l.m)}</span></div></div>${qtyCtl(k)}</div>`}).join('')}
+    ${billHTML(x)}<div style="height:12px"></div><button class="btn pri" style="width:100%" onclick="step=1;render()">${t('proceed')} · ${rs(x.pay)}</button>`;
+  } else if(step===1){
+    const a=S.addr;
+    el.innerHTML=steps+`<button onclick="step=0;render()" style="color:var(--brand);font-weight:700;margin-bottom:8px">${t('back')}</button><h2>${t('addr')}</h2>
+    ${fld('name',t('name'),'text',a.name)}${fld('phone',t('phone'),'tel',a.phone,'10')}${fld('pin',t('pinL'),'tel',a.pin||S.pin,'6')}${fld('house',t('house'),'text',a.house)}${fld('city',t('city'),'text',a.city)}
+    <button class="btn pri" style="width:100%" onclick="saveAddr()">${t('proceed')}</button>`;
+  } else {
+    el.innerHTML=steps+`<button onclick="step=1;render()" style="color:var(--brand);font-weight:700;margin-bottom:8px">${t('back')}</button><h2>${t('payT')}</h2>
+    <button class="pay ${payMode==='cod'?'on':''}" onclick="payMode='cod';render()"><span class="ic">💵</span><div><b>${t('codT')}</b><small>${t('codS')}</small></div></button>
+    <button class="pay ${payMode==='upi'?'on':''}" onclick="payMode='upi';render()"><span class="ic">📱</span><div><b>${t('upiT')}</b><small>${t('upiS')}</small></div><span class="pill">-5%</span></button>
+    <div style="background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:13.5px;border:1px solid var(--line)">📍 <b>${S.addr.name}</b>, ${S.addr.house}, ${S.addr.city} – ${S.addr.pin} · 📞 ${S.addr.phone}</div>
+    ${billHTML(x)}<div style="height:12px"></div><button class="btn pri" style="width:100%" onclick="placeOrder()">${t('place')} · ${rs(x.pay)}</button>`;
+  }
+}
+const fld=(id,l,type,v,max)=>`<div class="field"><label for="f-${id}">${l}</label><input id="f-${id}" type="${type}" ${type==='tel'?'inputmode="numeric"':''} ${max?`maxlength="${max}"`:''} value="${v||''}"></div>`;
+function saveAddr(){const a={};for(const k of['name','phone','pin','house','city'])a[k]=$('#f-'+k).value.trim();
+  if(!a.name||!/^\d{10}$/.test(a.phone)||!/^\d{6}$/.test(a.pin)||!a.house||!a.city)return toast(t('fill'));
+  S.addr=a;S.pin=a.pin;save();step=2;render();}
+function placeOrder(){const x=totals();S.orders.unshift({id:Date.now(),at:new Date().toLocaleDateString('en-IN'),cart:{...S.cart},pay:x.pay,mode:payMode});S.cart={};save();step=3;render();}
+
+function renderOrders(){
+  const el=$('#ordersBody');
+  if(!S.orders.length){el.innerHTML=`<div class="empty"><b>📦</b><p>${t('noOrders')}</p><button class="btn pri" style="width:100%" onclick="go('home')">${t('startShop')}</button></div>`;return;}
+  el.innerHTML=`<h2>${t('nOrders')}</h2>`+S.orders.map(o=>`<div class="bill" style="margin-bottom:10px">
+   <div><b>#${String(o.id).slice(-6)}</b><span style="color:var(--good);font-weight:700">🚚 ${t('onWay')}</span></div>
+   <div style="color:var(--muted)"><span>${t('ordered')} ${o.at}</span><span>${o.mode.toUpperCase()}</span></div>
+   <div style="font-size:24px">${Object.keys(o.cart).map(k=>lineInfo(k).em).join(' ')}</div>
+   <div class="tot"><span>${rs(o.pay)}</span><button class="btn sec" style="flex:0 0 auto;height:42px;padding:0 16px;font-size:14px" onclick="reorder(${o.id})">🔁 ${t('reorder')}</button></div></div>`).join('');
+}
+function reorder(id){const o=S.orders.find(o=>o.id===id);for(const[k,q]of Object.entries(o.cart))S.cart[k]=(S.cart[k]||0)+q;save();step=0;go('cart');}
+
+function renderHelp(){$('#faq').innerHTML=t('faq').map(f=>`<li><span style="font-size:24px">${f[0]}</span><div><b>${f[1]}</b><div style="font-size:13.5px;color:var(--muted)">${f[2]}</div></div></li>`).join('');}
+
+function render(){
+  document.documentElement.lang=S.lang;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  $('#langBtn').textContent=S.lang==='hi'?'English':'हिंदी';
+  $('#q').placeholder=t('search');
+  $('#pinTxt').textContent=S.pin?`${t('pinDel')} ${S.pin}`:t('pinAsk');
+  for(const v of['home','cart','orders','help'])$('#v-'+v).classList.toggle('hide',v!==view);
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===view));
+  const x=totals();
+  $('#badge').textContent=x.n;$('#badge').classList.toggle('hide',!x.n);
+  $('#cartbar').classList.toggle('hide',!x.n||view!=='home');
+  $('#cbCount').textContent=`${x.n} ${x.n>1?t('items'):t('item')} · ${rs(x.sub)}`;
+  $('#cbSave').textContent=`${t('save')} ${rs(x.mrp-x.sub)}`;
+  ({home:renderHome,cart:renderCart,orders:renderOrders,help:renderHelp})[view]();
+  if($('#sheet').dataset.id)openP($('#sheet').dataset.id,true);
+}
+function go(v){view=v;if(v!=='cart'&&step===3)step=0;window.scrollTo(0,0);render();}
+
+/* Product detail sheet */
+let sizeSel=0;
+function openP(id,keep){const p=P(id),L=p[S.lang];if(!keep)sizeSel=0;const s=p.sizes[sizeSel],key=id+'|'+sizeSel;
+  $('#sheet').dataset.id=id;
+  $('#sheet').innerHTML=`<div class="sheet" onclick="if(event.target===this)closeP()"><div class="in">
+   <div class="hero" style="background:${p.bg}">${p.em}<button class="x" onclick="closeP()">✕</button></div>
+   <section><div class="pname" style="font-size:20px">${L.n}</div><div class="rate" style="margin:6px 0"><b>★ ${p.r}</b> ${p.rc.toLocaleString('en-IN')} ${t('reviews')}</div>
+   <div class="price"><span class="now" style="font-size:26px">${rs(s.p)}</span><span class="mrp">MRP ${rs(s.m)}</span><span class="save">${Math.round((1-s.p/s.m)*100)}% OFF</span></div>
+   <div style="margin-top:8px;font-size:14px">🎯 <b>${t('forP')}:</b> ${L.f}</div>
+   ${p.sizes.length>1?`<h2 style="margin-top:16px">${t('size')}</h2><div class="sizes">${p.sizes.map((z,i)=>`<button class="size ${i===sizeSel?'on':''}" onclick="sizeSel=${i};openP('${id}',true)"><b>${z.s}</b><small>${rs(z.p)}</small></button>`).join('')}</div>`:''}
+   <h2 style="margin-top:16px">${t('why')}</h2><ul class="pts">${L.p.map(x=>`<li>✅ ${x}</li>`).join('')}</ul>
+   <div class="trust" style="border-radius:12px;border:1px solid var(--line)"><div><b>💵</b>${t('cod')}</div><div><b>🚚</b>${t('ship')}</div><div><b>↩️</b>${t('ret')}</div></div></section>
+   <div class="foot">${S.cart[key]?`<div style="flex:1">${qtyCtl(key).replace('margin-top:8px','')}</div>`:`<button class="btn sec" onclick="setQty('${key}',1);toast(t('added'))">${t('addCart')}</button>`}
+   <button class="btn pri" onclick="if(!S.cart['${key}'])S.cart['${key}']=1;save();closeP();step=0;go('cart')">${t('buyNow')}</button></div>
+  </div></div>`;}
+function closeP(){$('#sheet').innerHTML='';delete $('#sheet').dataset.id;}
+
+/* misc */
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1400);}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){if(g.dataset.go==='cart'&&step===3)step=0;go(g.dataset.go);}
+  if(e.target.closest('[data-wa]'))window.open('https://wa.me/910000000000?text='+encodeURIComponent(S.lang==='hi'?'नमस्ते, मुझे प्रोडक्ट चुनने में मदद चाहिए':'Hi, I need help choosing a product'));});
+$('#langBtn').onclick=()=>{S.lang=S.lang==='hi'?'en':'hi';save();render();};
+$('#q').oninput=e=>{query=e.target.value;renderHome();};
+$('#pinBtn').onclick=()=>{const v=prompt(t('pinAsk'),S.pin);if(v===null)return;if(/^\d{6}$/.test(v.trim())){S.pin=v.trim();save();render();toast(t('pinOk'));}else toast(t('pinBad'));};
+render();
+</script>
+</body>
+</html>
