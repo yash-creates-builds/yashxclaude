@@ -22,3 +22,19 @@ final class BackupCryptoTests: XCTestCase {
     }
 }
 #endif
+
+#if canImport(CryptoKit)
+import XCTest
+@testable import VaultSecurity
+
+final class KeyedBoxTests: XCTestCase {
+    func testRoundTripAndWrongKey() throws {
+        let key = KeyedBox.newKey()
+        XCTAssertEqual(key.count, 32)
+        let sealed = try KeyedBox.seal(Data("locker".utf8), key: key)
+        XCTAssertEqual(try KeyedBox.open(sealed, key: key), Data("locker".utf8))
+        XCTAssertThrowsError(try KeyedBox.open(sealed, key: KeyedBox.newKey()))
+        XCTAssertThrowsError(try KeyedBox.seal(Data(), key: Data([1, 2, 3])))
+    }
+}
+#endif

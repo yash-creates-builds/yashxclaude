@@ -23,6 +23,8 @@ struct SettingsView: View {
                         .listRowSeparator(.hidden)
                 }
 
+                AccountSection()
+
                 Section(header: SettingsHeader(text: "Privacy")) {
                     if AppLock.canLock {
                         Toggle(isOn: Binding(get: { lockEnabled }, set: { setLock($0) })) {

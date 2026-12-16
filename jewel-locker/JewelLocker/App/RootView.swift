@@ -7,7 +7,10 @@ struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.modelContext) private var modelContext
     @Environment(RatesStore.self) private var rates
+    @Environment(AccountStore.self) private var account
+    @Query private var items: [JewelItem]
     @State private var isLocked = false
+    @State private var showSignIn = false
 
     var body: some View {
         ZStack {
@@ -34,13 +37,24 @@ struct RootView: View {
         .background(Color.paper.ignoresSafeArea())
         .task {
             if lockEnabled { isLocked = true }
+            await account.refreshCredentialState()
+            requireSignInIfNeeded(delay: false)
             await rates.loadCached()
             await rates.refresh()
+        }
+        // Login is required once the first piece is saved (a short pause lets the add sheet close first).
+        .onChange(of: items.isEmpty) { _, _ in requireSignInIfNeeded(delay: true) }
+        .onChange(of: account.isSignedIn) { _, signedIn in
+            if !signedIn { requireSignInIfNeeded(delay: false) }
+        }
+        .fullScreenCover(isPresented: $showSignIn) {
+            SignInGateView()
         }
         .onChange(of: scenePhase) { _, phase in
             switch phase {
             case .background:
                 if lockEnabled { isLocked = true }
+                backUpInBackground()
             case .active:
                 Task { await rates.refresh() }
             default:
@@ -49,6 +63,26 @@ struct RootView: View {
         }
         .onChange(of: rates.snapshot) { _, snapshot in
             ValueHistory.recordToday(in: modelContext, rate24k: snapshot.rates?.perGram24k)
+        }
+    }
+
+    private func requireSignInIfNeeded(delay: Bool) {
+        guard onboardingDone, !items.isEmpty, !account.isSignedIn, !showSignIn else { return }
+        Task {
+            if delay { try? await Task.sleep(for: .seconds(1.2)) }
+            if !items.isEmpty && !account.isSignedIn { showSignIn = true }
+        }
+    }
+
+    /// Keeps the iCloud backup current: runs when the app goes to the background.
+    private func backUpInBackground() {
+        guard account.isSignedIn, !items.isEmpty else { return }
+        let app = UIApplication.shared
+        let handle = BackgroundTaskHandle()
+        handle.id = app.beginBackgroundTask { app.endBackgroundTask(handle.id) }
+        Task { @MainActor in
+            _ = try? await CloudBackup.backUp(context: modelContext)
+            app.endBackgroundTask(handle.id)
         }
     }
 }
@@ -85,4 +119,9 @@ struct PrivacyCover: View {
                 .frame(width: 110, height: 110)
         }
     }
+}
+
+/// Holds the background task ID so both the expiry handler and the finished backup can end it.
+final class BackgroundTaskHandle: @unchecked Sendable {
+    var id: UIBackgroundTaskIdentifier = .invalid
 }

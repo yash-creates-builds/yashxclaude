@@ -698,6 +698,74 @@
         }
       }
     },
+    "Back up now": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी बैकअप लें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "હમણાં બેકઅપ લો"
+          }
+        }
+      }
+    },
+    "Backed up to your iCloud, encrypted — only your devices can open it": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके iCloud में एन्क्रिप्टेड बैकअप — सिर्फ़ आपके डिवाइस इसे खोल सकते हैं"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારા iCloud માં એન્ક્રિપ્ટેડ બેકઅપ — ફક્ત તમારા ડિવાઇસ તેને ખોલી શકે"
+          }
+        }
+      }
+    },
+    "Backed up.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बैकअप हो गया।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બેકઅપ થઈ ગયું."
+          }
+        }
+      }
+    },
+    "Backing up your locker…": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके लॉकर का बैकअप हो रहा है…"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારા લૉકરનું બેકઅપ થઈ રહ્યું છે…"
+          }
+        }
+      }
+    },
     "Backup": {
       "extractionState": "manual",
       "localizations": {
@@ -1068,6 +1136,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "વિભાજન"
+          }
+        }
+      }
+    },
+    "Bring those pieces back": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वे गहने वापस लाएँ"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "એ દાગીના પાછા લાવો"
           }
         }
       }
@@ -1497,6 +1582,23 @@
         }
       }
     },
+    "Couldn't sign in. Please try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साइन इन नहीं हो सका। कृपया फिर कोशिश करें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સાઇન ઇન થઈ શક્યું નહીં. ફરી પ્રયાસ કરો."
+          }
+        }
+      }
+    },
     "Create backup file": {
       "extractionState": "manual",
       "localizations": {
@@ -1612,6 +1714,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "દિવસ"
+          }
+        }
+      }
+    },
+    "Delete account": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अकाउंट डिलीट करें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "એકાઉન્ટ ડિલીટ કરો"
+          }
+        }
+      }
+    },
+    "Delete account and locker": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अकाउंट और लॉकर डिलीट करें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "એકાઉન્ટ અને લૉકર ડિલીટ કરો"
+          }
+        }
+      }
+    },
+    "Delete your account?": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपना अकाउंट डिलीट करें?"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારું એકાઉન્ટ ડિલીટ કરવું છે?"
           }
         }
       }
@@ -2653,6 +2806,23 @@
         }
       }
     },
+    "Keep your locker safe": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपना लॉकर सुरक्षित रखें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારું લૉકર સુરક્ષિત રાખો"
+          }
+        }
+      }
+    },
     "Know its value": {
       "extractionState": "manual",
       "localizations": {
@@ -2683,6 +2853,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "ભાષા"
+          }
+        }
+      }
+    },
+    "Last backup: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आख़िरी बैकअप: %@"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "છેલ્લું બેકઅપ: %@"
           }
         }
       }
@@ -3520,6 +3707,23 @@
         }
       }
     },
+    "No password. We never see your email or your jewellery": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई पासवर्ड नहीं। हम आपका ईमेल या गहने कभी नहीं देखते"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કોઈ પાસવર્ડ નહીં. અમે તમારો ઇમેઇલ કે દાગીના ક્યારેય જોતા નથી"
+          }
+        }
+      }
+    },
     "No pieces yet": {
       "extractionState": "manual",
       "localizations": {
@@ -3571,6 +3775,23 @@
         }
       }
     },
+    "Not backed up yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी बैकअप नहीं हुआ"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "હજી બેકઅપ થયું નથી"
+          }
+        }
+      }
+    },
     "Not enough details yet": {
       "extractionState": "manual",
       "localizations": {
@@ -3584,6 +3805,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "હજી પૂરતી વિગતો નથી"
+          }
+        }
+      }
+    },
+    "Not now": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी नहीं"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "હમણાં નહીં"
           }
         }
       }
@@ -4319,6 +4557,40 @@
         }
       }
     },
+    "Restore everything on a new iPhone in one tap": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नए iPhone पर एक टैप में सब वापस लाएँ"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "નવા iPhone પર એક ટૅપમાં બધું પાછું લાવો"
+          }
+        }
+      }
+    },
+    "Restore from iCloud": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud से वापस लाएँ"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud માંથી પાછું લાવો"
+          }
+        }
+      }
+    },
     "Restored %lld pieces.": {
       "extractionState": "manual",
       "localizations": {
@@ -4621,6 +4893,108 @@
           "stringUnit": {
             "state": "translated",
             "value": "કિંમતો બતાવો"
+          }
+        }
+      }
+    },
+    "Sign in to back up your locker to iCloud, or to bring back a locker from another iPhone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लॉकर का iCloud में बैकअप लेने या दूसरे iPhone से लॉकर वापस लाने के लिए साइन इन करें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "લૉકરનું iCloud માં બેકઅપ લેવા અથવા બીજા iPhone માંથી લૉકર પાછું લાવવા સાઇન ઇન કરો."
+          }
+        }
+      }
+    },
+    "Sign in to iCloud on this iPhone to back up your locker.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लॉकर का बैकअप लेने के लिए इस iPhone पर iCloud में साइन इन करें।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "લૉકરનું બેકઅપ લેવા આ iPhone પર iCloud માં સાઇન ઇન કરો."
+          }
+        }
+      }
+    },
+    "Sign in with Apple to back up your locker to your own iCloud. If you change or lose your iPhone, it comes back.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपने लॉकर का बैकअप अपने iCloud में रखने के लिए Apple से साइन इन करें। iPhone बदलने या खोने पर भी सब वापस आ जाएगा।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારા લૉકરનું બેકઅપ તમારા iCloud માં રાખવા Apple થી સાઇન ઇન કરો. iPhone બદલો કે ખોવાય તો પણ બધું પાછું આવશે."
+          }
+        }
+      }
+    },
+    "Sign out": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साइन आउट"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સાઇન આઉટ"
+          }
+        }
+      }
+    },
+    "Sign out?": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साइन आउट करें?"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સાઇન આઉટ કરવું છે?"
+          }
+        }
+      }
+    },
+    "Signed in with Apple": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple से साइन इन"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple થી સાઇન ઇન"
           }
         }
       }
@@ -4999,6 +5373,23 @@
         }
       }
     },
+    "This deletes your iCloud backup and everything in your locker on this iPhone. It can't be undone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इससे आपका iCloud बैकअप और इस iPhone के लॉकर का सब कुछ डिलीट हो जाएगा। इसे वापस नहीं लाया जा सकता।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આનાથી તમારું iCloud બેકઅપ અને આ iPhone ના લૉકરનું બધું ડિલીટ થશે. તે પાછું લાવી શકાશે નહીં."
+          }
+        }
+      }
+    },
     "This happens on your phone. Nothing is uploaded.": {
       "extractionState": "manual",
       "localizations": {
@@ -5131,6 +5522,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "કુલ ચૂકવ્યા (બિલનો ટોટલ)"
+          }
+        }
+      }
+    },
+    "Turn on iCloud Keychain (Settings → your name → iCloud → Passwords and Keychain) to open your backup on this iPhone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस iPhone पर बैकअप खोलने के लिए iCloud Keychain चालू करें (सेटिंग्स → आपका नाम → iCloud → पासवर्ड और Keychain)।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આ iPhone પર બેકઅપ ખોલવા iCloud Keychain ચાલુ કરો (સેટિંગ્સ → તમારું નામ → iCloud → પાસવર્ડ અને Keychain)."
           }
         }
       }
@@ -5526,6 +5934,23 @@
         }
       }
     },
+    "We found a backup from %@ with %lld pieces.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ का बैकअप मिला, जिसमें %2$lld गहने हैं।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ નું બેકઅપ મળ્યું, જેમાં %2$lld દાગીના છે."
+          }
+        }
+      }
+    },
     "We need today's gold rate": {
       "extractionState": "manual",
       "localizations": {
@@ -5866,6 +6291,23 @@
         }
       }
     },
+    "Your account": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका अकाउंट"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારું એકાઉન્ટ"
+          }
+        }
+      }
+    },
     "Your jeweller · today": {
       "extractionState": "manual",
       "localizations": {
@@ -5985,6 +6427,23 @@
         }
       }
     },
+    "Your locker stays on this iPhone. You'll be asked to sign in again to keep using it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका लॉकर इसी iPhone पर रहेगा। आगे इस्तेमाल के लिए फिर साइन इन करना होगा।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારું લૉકર આ iPhone પર રહેશે. આગળ વાપરવા ફરી સાઇન ઇન કરવું પડશે."
+          }
+        }
+      }
+    },
     "after deduction": {
       "extractionState": "manual",
       "localizations": {
@@ -6083,6 +6542,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "iCloud બેકઅપ"
+          }
+        }
+      }
+    },
+    "iCloud backup (encrypted)": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud बैकअप (एन्क्रिप्टेड)"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud બેકઅપ (એન્ક્રિપ્ટેડ)"
           }
         }
       }

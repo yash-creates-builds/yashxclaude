@@ -22,6 +22,7 @@ struct JewelLockerApp: App {
             RootView()
                 .environment(environment)
                 .environment(environment.rates)
+                .environment(environment.account)
                 .tint(.sindoor)
         }
         .modelContainer(container)

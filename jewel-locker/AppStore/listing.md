@@ -34,7 +34,7 @@ READY PROOF
 Selling, exchanging or insuring? Make a proof PDF with today's value and the original bills in one tap.
 
 PRIVATE BY DESIGN
-No account, no cloud, no ads, no tracking. Lock the app with Face ID, hide values with one tap, and make a password-protected backup file.
+Sign in with Apple — no password, and we never see your email. Your locker is backed up, encrypted, to your own iCloud and comes back on a new iPhone. No ads, no tracking. Lock the app with Face ID and hide values with one tap.
 
 In English, हिन्दी and ગુજરાતી.
 
@@ -48,7 +48,7 @@ Values are estimates of gold value only (net weight × purity × 24K rate). Diam
 क़ीमत जानें — IBJA भाव पर आज परिवार के सोने की क़ीमत, निवेश बनाम मौजूदा क़ीमत, लाभ/हानि और बिक्री पर लगभग क़ीमत।
 पूरे परिवार के लिए — हर गहना उसके मालिक के नाम पर।
 सबूत तैयार — बेचने, बदलने या बीमा के लिए एक टैप में PDF।
-पूरी गोपनीयता — न अकाउंट, न क्लाउड, न विज्ञापन। Face ID लॉक और पासवर्ड वाला बैकअप।
+पूरी गोपनीयता — Apple से साइन इन, कोई पासवर्ड नहीं। आपके अपने iCloud में एन्क्रिप्टेड बैकअप। न विज्ञापन, न ट्रैकिंग। Face ID लॉक।
 
 क़ीमतें सिर्फ़ सोने का अनुमान हैं। हीरे, नग और मेकिंग चार्ज शामिल नहीं। यह प्रमाणित मूल्यांकन नहीं है।
 

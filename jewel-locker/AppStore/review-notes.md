@@ -1,6 +1,6 @@
 # Notes for App Review (paste into "App Review Information → Notes")
 
-Jewel Chief is a private record of a family's jewellery. There is **no login** and no account — open the app and tap "Continue".
+Jewel Chief is a private record of a family's jewellery. After the first piece is saved, the app asks the user to **Sign in with Apple** — the account backs up the locker, encrypted, to the user's own iCloud (CloudKit private database) so it can be restored on a new iPhone. No demo account is needed: use any Apple ID. Account deletion: Settings → Your account → Delete account.
 
 How to test:
 1. Onboarding: tap Continue twice, then "Open my locker".
