@@ -6,7 +6,7 @@
 #   ASC_KEY_P8        the .p8 key file contents, base64 encoded  (base64 -i AuthKey_XXXX.p8 | pbcopy)
 #   APPLE_TEAM_ID     your 10-character Apple Developer Team ID
 # and this repository variable:
-#   BUNDLE_ID         e.g. in.yourname.jewelchief  (must match the app you create in App Store Connect)
+#   BUNDLE_ID         optional — defaults to com.jewelchief.app (must match the app in App Store Connect)
 name: Jewel Chief iOS
 
 on:
@@ -59,7 +59,7 @@ jobs:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
       TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-      BUNDLE_ID: ${{ vars.BUNDLE_ID }}
+      BUNDLE_ID: ${{ vars.BUNDLE_ID || 'com.jewelchief.app' }}
     steps:
       - uses: actions/checkout@v4
       - name: Check secrets are set
