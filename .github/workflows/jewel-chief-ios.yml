@@ -49,6 +49,14 @@ jobs:
           xcodebuild test -project JewelLocker.xcodeproj -scheme JewelLocker \
             -destination "platform=iOS Simulator,name=$SIM" \
             CODE_SIGNING_ALLOWED=NO -quiet
+      - name: Show crash reports (if the app crashed)
+        if: failure()
+        run: |
+          for f in $(ls -t ~/Library/Logs/DiagnosticReports/*.ips 2>/dev/null | head -3); do
+            echo "=== $f"; head -c 12000 "$f"; echo
+          done
+          xcrun simctl spawn booted log show --last 15m --style compact \
+            --predicate 'process == "JewelLocker" AND (messageType == error OR messageType == fault)' 2>/dev/null | tail -60 || true
 
   testflight:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.upload }}
