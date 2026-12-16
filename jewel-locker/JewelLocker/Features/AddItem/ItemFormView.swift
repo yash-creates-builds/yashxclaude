@@ -196,7 +196,7 @@ struct ItemFormView: View {
         VStack(alignment: .leading, spacing: 10) {
             FieldLabel(text: "Purity", scanned: model.draft.scannedFields.contains("purity"))
             FlowLayout(spacing: 8) {
-                ForEach(Purity.allCases) { purity in
+                ForEach(purityChoices) { purity in
                     Chip(title: purity.longLabel, isSelected: model.draft.purity == purity) {
                         model.draft.purity = purity
                     }
@@ -207,6 +207,11 @@ struct ItemFormView: View {
                 .foregroundStyle(.inkSoft)
                 .fixedSize(horizontal: false, vertical: true)
         }
+    }
+
+    /// The four common purities, plus whatever the bill said if it's a rarer one (23K, 20K, 995…).
+    private var purityChoices: [Purity] {
+        Purity.common.contains(model.draft.purity) ? Purity.common : Purity.common + [model.draft.purity]
     }
 
     private var weightSection: some View {

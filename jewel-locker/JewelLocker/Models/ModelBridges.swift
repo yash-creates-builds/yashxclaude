@@ -19,13 +19,19 @@ extension JewelItem {
             billRatePerGram: billRatePerGram, goldValue: goldValue, makingCharges: makingCharges,
             makingPercent: makingPercent, wastageAmount: wastageAmount, wastagePercent: wastagePercent,
             stoneCharges: stoneCharges, gstAmount: gstAmount, totalAmount: purchasePrice,
-            huid: huid.isEmpty ? nil : huid, billDate: purchaseDate, publishedRate: billStandardRate
+            huid: huid.isEmpty ? nil : huid, billDate: purchaseDate, publishedRate: billStandardRate,
+            billRateSource: billRateSource
         )
+    }
+
+    var billRateSource: RateProvenance? {
+        get { billRateSourceRaw.flatMap(RateProvenance.init(rawValue:)) }
+        set { billRateSourceRaw = newValue?.rawValue }
     }
 
     /// "24.5 g · 22K"
     var weightPurityLine: String {
-        "\(WeightFormat.grams(netWeight)) · \(purity.rawValue)"
+        "\(WeightFormat.grams(netWeight)) · \(purity.label)"
     }
 }
 
@@ -60,5 +66,5 @@ extension JewelleryType {
 
 extension Purity {
     /// "22K (916)"
-    var longLabel: String { "\(rawValue) (\(hallmarkCode))" }
+    var longLabel: String { "\(label) (\(hallmarkCode))" }
 }

@@ -35,6 +35,8 @@ enum BillCheckText {
             return String(localized: "Net weight (\(WeightFormat.grams(net))) is more than the gross weight (\(WeightFormat.grams(gross))).")
         case .netWeightMissing:
             return String(localized: "Add the net gold weight from the bill.")
+        case .stoneWeightNotShown(let gross, let net):
+            return String(localized: "Gross \(WeightFormat.grams(gross)) and net \(WeightFormat.grams(net)) differ, but the bill doesn't say what the difference is (stones, beads or thread).")
 
         case .rateOK(let bill, let market):
             return String(localized: "Bill rate \(money(bill, false))/gm is close to today's market rate of \(money(market, false))/gm.")
@@ -62,6 +64,11 @@ enum BillCheckText {
             return String(localized: "GST works out to \(PercentFormat.percent(percent)). Jewellery GST is usually 3%.")
         case .gstMissing:
             return String(localized: "We couldn't find GST on this bill. A proper GST bill helps when you sell or claim insurance.")
+        case .taxBeforeGST(let percent):
+            if let percent {
+                return String(localized: "This bill is from before GST (July 2017). It shows \(PercentFormat.percent(percent)) tax, which was normal then.")
+            }
+            return String(localized: "This bill is from before GST (July 2017), so it has VAT or sales tax instead.")
 
         case .huidOK(let code):
             return String(localized: "HUID \(code) is on the bill. You can verify it in the BIS CARE app.")
@@ -71,6 +78,12 @@ enum BillCheckText {
             return String(localized: "Gold coins and bars usually don't have a HUID on the bill. Check the hallmark stamped on the coin's pack.")
         case .huidMissing:
             return String(localized: "No HUID found. Since 2021 most hallmarked gold has a 6-character HUID. Older bills may not have one.")
+        case .huidNotNeededUnder2g:
+            return String(localized: "Pieces under 2 grams don't need a HUID.")
+        case .huidNotRequiredThen(let date):
+            return String(localized: "This bill is from \(Formatters.day(date)), before HUID became compulsory (July 2021).")
+        case .huidNotCheckedNoDate:
+            return String(localized: "Add the bill date to check whether a HUID was needed.")
         }
     }
 
@@ -79,7 +92,7 @@ enum BillCheckText {
         switch detail {
         case .goldValueMismatch, .totalMismatch:
             return String(localized: "Could you show me how the total was calculated?")
-        case .netWeightMismatch, .netMoreThanGross:
+        case .netWeightMismatch, .netMoreThanGross, .stoneWeightNotShown:
             return String(localized: "Could you weigh it again and show me the net gold weight?")
         case .rateHigh, .rateAbovePublished:
             return String(localized: "What gold rate did you use today?")

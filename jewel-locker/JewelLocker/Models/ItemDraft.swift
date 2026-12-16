@@ -21,6 +21,9 @@ struct ItemDraft {
     var billNumber = ""
     var huid = ""
     var ratePerGram = ""
+    /// Where the rate came from, and the text it had then — if the person changes it, it becomes "typed by you".
+    var rateSource: RateProvenance?
+    private var rateTextAtLoad = ""
     var goldValue = ""
     var makingCharges = ""
     var makingPercent = ""
@@ -84,6 +87,8 @@ struct ItemDraft {
         if let b = parsed.billNumber { billNumber = b; scannedFields.insert("billNumber") }
         if let h = parsed.huid { huid = h; scannedFields.insert("huid") }
         billRates = parsed.billRates
+        rateSource = parsed.ratePerGramSource
+        rateTextAtLoad = ratePerGram
         if let customer = parsed.customerName { billCustomerName = customer; scannedFields.insert("customer") }
     }
 
@@ -104,6 +109,8 @@ struct ItemDraft {
         billNumber = item.billNumber
         huid = item.huid
         ratePerGram = Self.text(item.billRatePerGram)
+        rateSource = item.billRateSource
+        rateTextAtLoad = ratePerGram
         goldValue = Self.text(item.goldValue)
         makingCharges = Self.text(item.makingCharges)
         makingPercent = Self.text(item.makingPercent)
@@ -160,6 +167,13 @@ struct ItemDraft {
         item.billNumber = billNumber.trimmingCharacters(in: .whitespaces)
         item.huid = huid.trimmingCharacters(in: .whitespaces).uppercased()
         item.billRatePerGram = Self.number(ratePerGram)
+        if item.billRatePerGram == nil {
+            item.billRateSource = nil
+        } else if ratePerGram != rateTextAtLoad || rateSource == nil {
+            item.billRateSource = .userEntered
+        } else {
+            item.billRateSource = rateSource
+        }
         item.goldValue = Self.number(goldValue)
         item.makingCharges = Self.number(makingCharges)
         item.makingPercent = Self.number(makingPercent)

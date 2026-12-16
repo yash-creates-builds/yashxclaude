@@ -25,6 +25,9 @@ extension SchemaV1 {
         var billNumber: String = ""
         var huid: String = ""
         var billRatePerGram: Double?
+        /// Where `billRatePerGram` came from (RateProvenance raw value). Lets the bill check tell a rate
+        /// printed on the item apart from one copied from the shop's board-rate line.
+        var billRateSourceRaw: String?
         var goldValue: Double?
         var makingCharges: Double?
         var makingPercent: Double?

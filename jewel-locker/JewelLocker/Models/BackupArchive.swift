@@ -34,6 +34,7 @@ struct BackupArchive: Codable {
         var billNumber: String
         var huid: String
         var billRatePerGram: Double?
+        var billRateSource: String?
         var goldValue: Double?
         var makingCharges: Double?
         var makingPercent: Double?
@@ -67,7 +68,7 @@ extension BackupArchive {
                      netWeight: i.netWeight, stoneWeight: i.stoneWeight, stoneDetails: i.stoneDetails,
                      ownerID: i.owner?.uuid, hasBill: i.hasBill, purchaseDate: i.purchaseDate,
                      purchasePrice: i.purchasePrice, jeweller: i.jeweller, billNumber: i.billNumber, huid: i.huid,
-                     billRatePerGram: i.billRatePerGram, goldValue: i.goldValue, makingCharges: i.makingCharges,
+                     billRatePerGram: i.billRatePerGram, billRateSource: i.billRateSourceRaw, goldValue: i.goldValue, makingCharges: i.makingCharges,
                      makingPercent: i.makingPercent, wastageAmount: i.wastageAmount, wastagePercent: i.wastagePercent,
                      stoneCharges: i.stoneCharges, gstAmount: i.gstAmount, billStandardRate: i.billStandardRate, billCustomerName: i.billCustomerName, notes: i.notes, photo: i.photoData,
                      cutout: i.cutoutData, billPages: i.sortedBillPages.map(\.imageData), createdAt: i.createdAt,
@@ -116,6 +117,7 @@ extension BackupArchive {
             item.billNumber = i.billNumber
             item.huid = i.huid
             item.billRatePerGram = i.billRatePerGram
+            item.billRateSourceRaw = i.billRateSource
             item.goldValue = i.goldValue
             item.makingCharges = i.makingCharges
             item.makingPercent = i.makingPercent
