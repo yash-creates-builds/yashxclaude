@@ -1,4 +1,4 @@
-import UIKit
+import SwiftUI
 import PhotoStudio
 
 /// Decodes stored image data off the main thread and keeps small versions in memory for smooth grids.
