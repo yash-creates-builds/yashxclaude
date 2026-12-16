@@ -1,0 +1,105 @@
+# Jewel Chief (iOS) — builds and tests on a GitHub-hosted Mac, and on request uploads to TestFlight.
+#
+# Upload needs these repository secrets (Settings → Secrets and variables → Actions):
+#   ASC_KEY_ID        App Store Connect API key ID
+#   ASC_ISSUER_ID     App Store Connect issuer ID
+#   ASC_KEY_P8        the .p8 key file contents, base64 encoded  (base64 -i AuthKey_XXXX.p8 | pbcopy)
+#   APPLE_TEAM_ID     your 10-character Apple Developer Team ID
+# and this repository variable:
+#   BUNDLE_ID         e.g. in.yourname.jewelchief  (must match the app you create in App Store Connect)
+name: Jewel Chief iOS
+
+on:
+  push:
+    paths: ["jewel-locker/**", ".github/workflows/jewel-chief-ios.yml"]
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: "Upload a build to TestFlight"
+        type: boolean
+        default: false
+
+concurrency:
+  group: jewel-chief-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: macos-15
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: jewel-locker
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use the newest Xcode
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)" && xcodebuild -version
+      - name: Logic module tests (JewelKit)
+        working-directory: jewel-locker/Packages/JewelKit
+        run: swift test
+      - name: Generate Xcode project
+        run: brew install xcodegen && xcodegen
+      - name: Build and test the app (Simulator)
+        run: |
+          SIM=$(xcrun simctl list devices available | grep -Eo 'iPhone 1[5-9][^(]*' | head -1 | sed 's/ *$//')
+          echo "Testing on: $SIM"
+          xcodebuild test -project JewelLocker.xcodeproj -scheme JewelLocker \
+            -destination "platform=iOS Simulator,name=$SIM" \
+            CODE_SIGNING_ALLOWED=NO -quiet
+
+  testflight:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.upload }}
+    needs: build-and-test
+    runs-on: macos-15
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: jewel-locker
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      BUNDLE_ID: ${{ vars.BUNDLE_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check secrets are set
+        run: |
+          for v in ASC_KEY_ID ASC_ISSUER_ID TEAM_ID BUNDLE_ID; do
+            [ -n "${!v}" ] || { echo "::error::$v is not set — see the top of this workflow file"; exit 1; }
+          done
+      - name: Use the newest Xcode
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+      - name: App Store Connect key
+        run: |
+          mkdir -p ~/.appstoreconnect
+          echo "${{ secrets.ASC_KEY_P8 }}" | base64 --decode > ~/.appstoreconnect/AuthKey.p8
+      - name: Generate Xcode project
+        run: brew install xcodegen && xcodegen
+      - name: Archive (signed automatically with your team)
+        run: |
+          xcodebuild archive -project JewelLocker.xcodeproj -scheme JewelLocker \
+            -destination "generic/platform=iOS" -archivePath "$RUNNER_TEMP/JewelChief.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath ~/.appstoreconnect/AuthKey.p8 \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            DEVELOPMENT_TEAM="$TEAM_ID" APP_BUNDLE_ID="$BUNDLE_ID" \
+            CURRENT_PROJECT_VERSION="${{ github.run_number }}" CODE_SIGN_STYLE=Automatic
+      - name: Upload to App Store Connect (TestFlight)
+        run: |
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>$TEAM_ID</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/JewelChief.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath ~/.appstoreconnect/AuthKey.p8 \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          echo "Uploaded build ${{ github.run_number }}. It appears in App Store Connect → TestFlight after Apple processes it (5–30 min)."

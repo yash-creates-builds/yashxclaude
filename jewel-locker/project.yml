@@ -14,6 +14,8 @@ settings:
     CURRENT_PROJECT_VERSION: "1"
     # ---- The product name lives here (and only here). ----
     APP_DISPLAY_NAME: "Jewel Chief"
+    # Your own reverse-domain ID, the same one you register in App Store Connect (CI passes it in).
+    APP_BUNDLE_ID: com.example.jewelchief.app
     SWIFT_EMIT_LOC_STRINGS: YES
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
@@ -53,13 +55,13 @@ targets:
       - sdk: PDFKit.framework
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.jewelchief.app
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
         TARGETED_DEVICE_FAMILY: "1"
         INFOPLIST_KEY_CFBundleDisplayName: $(APP_DISPLAY_NAME)
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: Sindoor
         ENABLE_PREVIEWS: YES
-        DEVELOPMENT_TEAM: ""
+        DEVELOPMENT_TEAM: ""   # your Team ID (CI passes it in)
         CODE_SIGN_STYLE: Automatic
     info:
       path: JewelLocker/Info.plist
