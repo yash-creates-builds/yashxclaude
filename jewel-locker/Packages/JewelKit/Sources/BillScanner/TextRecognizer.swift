@@ -1,55 +1,64 @@
 #if os(iOS)
 import UIKit
 import Vision
+import CoreImage
 
 /// On-device text recognition (Vision). Nothing leaves the phone.
 ///
 /// Returns one string per *printed row*: Vision gives separate boxes for "Net Wt" and "12.350 g"
-/// even when they sit on the same row, so we join boxes that share a baseline. The BillParser relies on this.
+/// even when they sit on the same row, so we join boxes that share a baseline (see `RowAssembler`).
+/// The BillParser relies on this.
 public enum TextRecognizer {
+    /// Bill vocabulary. Vision only uses custom words when language correction is on; we keep correction off
+    /// (it "fixes" numbers), so these mainly help if a caller enables it.
+    public static let billWords = ["CGST", "SGST", "IGST", "UTGST", "HUID", "BIS", "KDM", "916", "22K", "24K", "18K",
+                                   "Gross", "Net", "Wt", "Making", "Wastage", "Hallmark", "Hallmarking", "GSTIN"]
+
+    private static let ciContext = CIContext(options: [.useSoftwareRenderer: false])
+
     public static func recognizeLines(in images: [UIImage]) async throws -> [String] {
         var all: [String] = []
         for image in images {
+            try Task.checkCancellation()
             all += try await recognizeLines(in: image)
         }
         return all
     }
 
     public static func recognizeLines(in image: UIImage) async throws -> [String] {
-        guard let cgImage = image.cgImage else { return [] }
+        try Task.checkCancellation()
+        guard let source = Self.makeCGImage(image) else { return [] }
         let orientation = CGImagePropertyOrientation(image.imageOrientation)
-        return try await Task.detached(priority: .userInitiated) {
+        let lines = try await Task.detached(priority: .userInitiated) {
             let request = VNRecognizeTextRequest()
+            // Pin the model so results don't change silently with OS updates (revision 3 = iOS 16+).
+            request.revision = VNRecognizeTextRequestRevision3
             request.recognitionLevel = .accurate
             request.usesLanguageCorrection = false
+            request.customWords = TextRecognizer.billWords
             request.recognitionLanguages = ["en-US"]
             request.minimumTextHeight = 0.008
-            let handler = VNImageRequestHandler(cgImage: cgImage, orientation: orientation, options: [:])
+            let handler = VNImageRequestHandler(cgImage: source, orientation: orientation, options: [:])
             try handler.perform([request])
             let observations = request.results ?? []
-            return TextRecognizer.assembleRows(observations.compactMap { observation in
-                observation.topCandidates(1).first.map { (text: $0.string, box: observation.boundingBox) }
+            return RowAssembler.rows(observations.compactMap { observation in
+                observation.topCandidates(1).first.map { RowAssembler.Piece(text: $0.string, box: observation.boundingBox) }
             })
         }.value
+        try Task.checkCancellation()
+        return lines
     }
 
-    /// Groups text boxes into rows (top → bottom), each row read left → right.
+    /// Works for CGImage-backed and CIImage-backed UIImages.
+    static func makeCGImage(_ image: UIImage) -> CGImage? {
+        if let cg = image.cgImage { return cg }
+        if let ci = image.ciImage { return ciContext.createCGImage(ci, from: ci.extent) }
+        return nil
+    }
+
+    /// Kept for source compatibility; see `RowAssembler.rows`.
     static func assembleRows(_ pieces: [(text: String, box: CGRect)]) -> [String] {
-        // Vision's coordinates: origin bottom-left, normalised 0…1.
-        let sorted = pieces.sorted { $0.box.midY > $1.box.midY }
-        var rows: [[(text: String, box: CGRect)]] = []
-        for piece in sorted {
-            if let lastIndex = rows.indices.last,
-               let reference = rows[lastIndex].first,
-               abs(reference.box.midY - piece.box.midY) < max(reference.box.height, piece.box.height) * 0.5 {
-                rows[lastIndex].append(piece)
-            } else {
-                rows.append([piece])
-            }
-        }
-        return rows.map { row in
-            row.sorted { $0.box.minX < $1.box.minX }.map(\.text).joined(separator: "  ")
-        }
+        RowAssembler.rows(pieces.map { RowAssembler.Piece(text: $0.text, box: $0.box) })
     }
 }
 

@@ -23,8 +23,7 @@ public enum SubjectLifter {
                 ofInstances: observation.allInstances, from: handler, croppedToInstancesExtent: true
             )
             let ciImage = CIImage(cvPixelBuffer: buffer)
-            let context = CIContext(options: nil)
-            guard let output = context.createCGImage(ciImage, from: ciImage.extent) else {
+            guard let output = ImageTools.ciContext.createCGImage(ciImage, from: ciImage.extent) else {
                 throw LiftError.unsupported
             }
             return output
@@ -34,15 +33,28 @@ public enum SubjectLifter {
 }
 
 public enum ImageTools {
-    /// Redraws an image upright (orientation .up) and no larger than `maxDimension`.
+    /// One shared Core Image context (they are expensive to create; CIContext is thread-safe).
+    static let ciContext = CIContext(options: nil)
+
+    /// Size in pixels (UIImage.size is in points).
+    public static func pixelSize(of image: UIImage) -> CGSize {
+        CGSize(width: image.size.width * image.scale, height: image.size.height * image.scale)
+    }
+
+    /// Redraws an image upright (orientation .up) with its longest side no larger than `maxDimension` **pixels**.
     public static func normalized(_ image: UIImage, maxDimension: CGFloat) -> UIImage {
-        let size = image.size
-        let longest = max(size.width, size.height)
-        let scale = longest > maxDimension ? maxDimension / longest : 1
-        let target = CGSize(width: (size.width * scale).rounded(), height: (size.height * scale).rounded())
-        if scale == 1 && image.imageOrientation == .up { return image }
+        render(image, maxDimension: maxDimension, opaque: false)
+    }
+
+    static func render(_ image: UIImage, maxDimension: CGFloat, opaque: Bool) -> UIImage {
+        let pixels = pixelSize(of: image)
+        let longest = max(pixels.width, pixels.height)
+        let scale = longest > maxDimension && longest > 0 ? maxDimension / longest : 1
+        if scale == 1 && image.imageOrientation == .up && image.cgImage != nil { return image }
+        let target = CGSize(width: max(1, (pixels.width * scale).rounded()), height: max(1, (pixels.height * scale).rounded()))
         let format = UIGraphicsImageRendererFormat.default()
         format.scale = 1
+        format.opaque = opaque
         return UIGraphicsImageRenderer(size: target, format: format).image { _ in
             image.draw(in: CGRect(origin: .zero, size: target))
         }
@@ -50,21 +62,11 @@ public enum ImageTools {
 
     /// JPEG for photos/bills (smaller), PNG for cut-outs (keeps transparency).
     public static func jpegData(_ image: UIImage, maxDimension: CGFloat = 2048, quality: CGFloat = 0.8) -> Data? {
-        normalized(image, maxDimension: maxDimension).jpegData(compressionQuality: quality)
+        render(image, maxDimension: maxDimension, opaque: true).jpegData(compressionQuality: quality)
     }
 
     public static func pngData(_ image: UIImage, maxDimension: CGFloat = 1400) -> Data? {
-        let format = UIGraphicsImageRendererFormat.default()
-        format.scale = 1
-        format.opaque = false
-        let source = image
-        let longest = max(source.size.width, source.size.height)
-        let scale = longest > maxDimension ? maxDimension / longest : 1
-        let target = CGSize(width: source.size.width * scale, height: source.size.height * scale)
-        let resized = UIGraphicsImageRenderer(size: target, format: format).image { _ in
-            source.draw(in: CGRect(origin: .zero, size: target))
-        }
-        return resized.pngData()
+        render(image, maxDimension: maxDimension, opaque: false).pngData()
     }
 
     /// Small thumbnail for grids (decoded once, then cached by the app).

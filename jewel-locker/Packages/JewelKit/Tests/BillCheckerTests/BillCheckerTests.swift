@@ -22,9 +22,14 @@ final class BillCheckerTests: XCTestCase {
         var facts = fairBill()
         facts.makingCharges = 45_000
         facts.huid = nil
-        facts.totalAmount = 148_225 + 45_000 + 4980.36
+        // Keep GST a correct 3% of the new taxable value so only making + HUID are flagged.
+        let taxable = 148_225.0 + 45_000
+        facts.gstAmount = taxable * 0.03
+        facts.totalAmount = taxable * 1.03
         let report = BillChecker().check(facts, market: nil)
-        XCTAssertEqual(report.verdict, .thingsToAsk(count: 3)) // making, HUID, GST % now off
+        XCTAssertEqual(report.verdict, .thingsToAsk(count: 2)) // making, HUID
+        XCTAssertEqual(report.results.first { $0.kind == .gst }?.status, .fine)
+        XCTAssertEqual(report.results.first { $0.kind == .maths }?.status, .fine)
         XCTAssertTrue(report.results.contains { $0.kind == .making && $0.status == .ask })
         XCTAssertTrue(report.results.contains { $0.kind == .huid && $0.status == .ask })
     }

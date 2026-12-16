@@ -29,7 +29,7 @@ final class TanishqCoinBillTests: XCTestCase {
         "Customer Name :  Asha patel  For TITAN COMPANY LTD",
     ]
 
-    func testReadsCoinBill() {
+    func testReadsCoinBill() throws {
         let bill = BillParser().parse(lines: Self.lines)
         XCTAssertEqual(bill.itemType, .coin)
         XCTAssertEqual(bill.purity, .k24)
@@ -44,13 +44,13 @@ final class TanishqCoinBillTests: XCTestCase {
         XCTAssertEqual(bill.ratePerGram, 14388.97)
         // Change 2: amounts read from the table row using the bill's own maths.
         XCTAssertEqual(bill.makingCharges, 719.45)
-        XCTAssertEqual(bill.goldValue ?? 0, 14388.97, accuracy: 0.01)
-        XCTAssertEqual(bill.gstAmount ?? 0, 453.26, accuracy: 0.01)
-        XCTAssertEqual(bill.gstPercent ?? 0, 3.0, accuracy: 0.05)
+        XCTAssertEqual(try XCTUnwrap(bill.goldValue), 14388.97, accuracy: 0.01)
+        XCTAssertEqual(try XCTUnwrap(bill.gstAmount), 453.26, accuracy: 0.01)
+        XCTAssertEqual(try XCTUnwrap(bill.gstPercent), 3.0, accuracy: 0.05)
         XCTAssertEqual(bill.totalAmount, 15562)
         XCTAssertNil(bill.huid)
         XCTAssertEqual(bill.customerName, "Asha Patel")
-        let day = Calendar(identifier: .gregorian).dateComponents([.day, .month, .year], from: bill.billDate!)
+        let day = Calendar(identifier: .gregorian).dateComponents([.day, .month, .year], from: try XCTUnwrap(bill.billDate))
         XCTAssertEqual([day.day, day.month, day.year], [6, 11, 2026])
     }
 

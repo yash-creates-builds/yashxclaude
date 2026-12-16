@@ -17,7 +17,7 @@ private struct FakeHTTP: HTTPClient {
 }
 
 final class GoldRateServiceTests: XCTestCase {
-    let config = GoldRateConfig(baseURL: URL(string: "https://example.com/api"), apiKey: "test")
+    let config = GoldRateConfig(baseURL: URL(string: "https://example.com/api"), apiKey: "test", format: .goldAPI)
     let now = Date(timeIntervalSince1970: 1_764_000_000)
 
     func testDecodesGoldAPI() throws {
@@ -33,16 +33,17 @@ final class GoldRateServiceTests: XCTestCase {
         let silver = #"{"date":"27/11/2026","lblSilver999_AM":"153900","lblSilver999_PM":"154000"}"#
         let rates = try GoldRateService.decodeIBJA(gold: Data(gold.utf8), silver: Data(silver.utf8), fallbackDate: now)
         XCTAssertEqual(rates.perGram24k, 12629.9, accuracy: 0.001)
-        XCTAssertEqual(rates.perGram22k ?? 0, 11569.0, accuracy: 0.001)
-        XCTAssertEqual(rates.perGram18k ?? 0, 9472.4, accuracy: 0.001)
-        XCTAssertEqual(rates.perGramSilver999 ?? 0, 154.0, accuracy: 0.001)
-        XCTAssertEqual(rates.sourceName, "IBJA")
+        XCTAssertEqual(try XCTUnwrap(rates.perGram22k), 11569.0, accuracy: 0.001)
+        XCTAssertEqual(try XCTUnwrap(rates.perGram18k), 9472.4, accuracy: 0.001)
+        XCTAssertEqual(try XCTUnwrap(rates.perGramSilver999), 154.0, accuracy: 0.001)
+        XCTAssertEqual(rates.sourceName, GoldRates.indicativeSourceName)
+        XCTAssertFalse(rates.sourceName?.contains("IBJA") ?? true)
         XCTAssertEqual(rates.session, "PM")
     }
 
     func testIBJAUsesAMWhenNoClosingRateYet() throws {
         let gold = #"{"lblGold999_AM":"12610.50","lblGold999_PM":""}"#  // already per gram
-        let rates = try GoldRateService.decodeIBJA(gold: Data(gold.utf8), silver: nil, fallbackDate: now)
+        let rates = try GoldRateService.decodeIBJA(gold: Data(gold.utf8), silver: nil, fallbackDate: now, goldUnit: .perGram)
         XCTAssertEqual(rates.perGram24k, 12610.5, accuracy: 0.001)
         XCTAssertEqual(rates.session, "AM")
         XCTAssertNil(rates.perGramSilver999)
@@ -82,13 +83,13 @@ final class GoldRateServiceTests: XCTestCase {
         XCTAssertEqual(snapshot.previous?.perGram24k, 7600)
     }
 
-    func testManualRateWinsForToday() async {
+    func testManualRateWinsForToday() async throws {
         let fixedNow = now
         let service = GoldRateService(config: .notConfigured, cache: InMemoryRateCache(),
                                       http: FakeHTTP(body: ""), now: { fixedNow })
         let snapshot = await service.setManualRate(7010, purity: .k22)
         XCTAssertEqual(snapshot.source, .manual)
-        XCTAssertEqual(snapshot.rates?.perGram24k ?? 0, 7010 / 0.916, accuracy: 0.01)
+        XCTAssertEqual(try XCTUnwrap(snapshot.rates?.perGram24k), 7010 / 0.916, accuracy: 0.01)
     }
 
     func testNotConfiguredWithNoCache() async {

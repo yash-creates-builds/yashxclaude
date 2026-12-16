@@ -3,7 +3,10 @@ import UIKit
 import JewelCore
 
 /// One line in the proof document. All text arrives already localised from the app.
-public struct ProofItem {
+///
+/// Images are stored as compressed `Data` (not `UIImage`), so a `ProofItem` is `Sendable` and the PDF can be
+/// rendered off the main thread without holding full-size bitmaps in memory.
+public struct ProofItem: Sendable {
     public var name: String
     /// e.g. "Necklace · 22K · 24.35 g net"
     public var detailLine: String
@@ -14,11 +17,13 @@ public struct ProofItem {
     public var resaleLow: Double
     public var resaleHigh: Double
     public var purchasePrice: Double?
-    public var photo: UIImage?
-    public var billImages: [UIImage]
+    /// JPEG or PNG data (PNG keeps a cut-out's transparency).
+    public var photoData: Data?
+    /// JPEG data of each bill page.
+    public var billImageData: [Data]
 
     public init(name: String, detailLine: String, provenanceLine: String, ownerLine: String?, valueToday: Double,
-                resaleLow: Double, resaleHigh: Double, purchasePrice: Double?, photo: UIImage?, billImages: [UIImage]) {
+                resaleLow: Double, resaleHigh: Double, purchasePrice: Double?, photoData: Data?, billImageData: [Data]) {
         self.name = name
         self.detailLine = detailLine
         self.provenanceLine = provenanceLine
@@ -27,13 +32,46 @@ public struct ProofItem {
         self.resaleLow = resaleLow
         self.resaleHigh = resaleHigh
         self.purchasePrice = purchasePrice
-        self.photo = photo
-        self.billImages = billImages
+        self.photoData = photoData
+        self.billImageData = billImageData
+    }
+
+    /// Convenience (source-compatible) initialiser: downsamples and compresses the images right away —
+    /// photo to ≤ 600 px, bills to ≤ 1800 px JPEG at 0.7.
+    public init(name: String, detailLine: String, provenanceLine: String, ownerLine: String?, valueToday: Double,
+                resaleLow: Double, resaleHigh: Double, purchasePrice: Double?, photo: UIImage?, billImages: [UIImage]) {
+        self.init(name: name, detailLine: detailLine, provenanceLine: provenanceLine, ownerLine: ownerLine,
+                  valueToday: valueToday, resaleLow: resaleLow, resaleHigh: resaleHigh, purchasePrice: purchasePrice,
+                  photoData: photo.flatMap { PDFImages.encode($0, maxPixels: 600, quality: 0.8) },
+                  billImageData: billImages.compactMap { PDFImages.encode($0, maxPixels: 1800, quality: 0.7, forceJPEG: true) })
+    }
+}
+
+/// Image downsampling / compression for the PDF. UIGraphicsImageRenderer is thread-safe.
+enum PDFImages {
+    static func encode(_ image: UIImage, maxPixels: CGFloat, quality: CGFloat, forceJPEG: Bool = false) -> Data? {
+        let pixelWidth = image.size.width * image.scale
+        let pixelHeight = image.size.height * image.scale
+        let longest = max(pixelWidth, pixelHeight)
+        guard longest > 0 else { return nil }
+        let factor = min(1, maxPixels / longest)
+        let target = CGSize(width: max(1, (pixelWidth * factor).rounded()), height: max(1, (pixelHeight * factor).rounded()))
+        let hasAlpha: Bool = {
+            guard !forceJPEG, let alpha = image.cgImage?.alphaInfo else { return false }
+            return ![CGImageAlphaInfo.none, .noneSkipFirst, .noneSkipLast].contains(alpha)
+        }()
+        let format = UIGraphicsImageRendererFormat.default()
+        format.scale = 1
+        format.opaque = !hasAlpha
+        let resized = UIGraphicsImageRenderer(size: target, format: format).image { _ in
+            image.draw(in: CGRect(origin: .zero, size: target))
+        }
+        return hasAlpha ? resized.pngData() : resized.jpegData(compressionQuality: quality)
     }
 }
 
 /// Localised labels used inside the PDF.
-public struct ProofLabels {
+public struct ProofLabels: Sendable {
     public var sectionLabel: String      // "PROOF OF OWNERSHIP" / "VALUATION REPORT"
     public var title: String             // "Jewellery proof"
     public var generatedLine: String     // "Prepared on 28 Nov 2026"
@@ -42,13 +80,14 @@ public struct ProofLabels {
     public var resaleLabel: String       // "Likely resale"
     public var paidLabel: String         // "Paid"
     public var billsSectionTitle: String // "Original bills"
-    public var billCaption: (String) -> String // item name → "Bill for Rani haar"
+    public var billCaption: @Sendable (String) -> String // item name → "Bill for Rani haar"
     public var disclaimer: String
-    public var pageLabel: (Int) -> String
+    public var pageLabel: @Sendable (Int) -> String
 
     public init(sectionLabel: String, title: String, generatedLine: String, rateLine: String,
                 totalValueLabel: String, resaleLabel: String, paidLabel: String, billsSectionTitle: String,
-                billCaption: @escaping (String) -> String, disclaimer: String, pageLabel: @escaping (Int) -> String) {
+                billCaption: @escaping @Sendable (String) -> String, disclaimer: String,
+                pageLabel: @escaping @Sendable (Int) -> String) {
         self.sectionLabel = sectionLabel
         self.title = title
         self.generatedLine = generatedLine
@@ -63,7 +102,8 @@ public struct ProofLabels {
     }
 }
 
-public struct PDFTheme {
+/// UIColor is immutable and thread-safe, so the theme can cross threads.
+public struct PDFTheme: @unchecked Sendable {
     public var accent: UIColor
     public var ink: UIColor
     public var secondaryInk: UIColor
@@ -95,6 +135,9 @@ public struct PDFTheme {
 
 /// Renders the "proof" / "insurance valuation" PDF: catalogue-style header, a Sindoor statement block
 /// with the total, one row per item, then each original bill on its own page.
+///
+/// Uses only thread-safe drawing APIs (UIGraphicsPDFRenderer, NSAttributedString drawing, UIBezierPath, UIImage
+/// from Data), so `render` can and should be called from a background task, e.g. `Task.detached { render(…) }`.
 public enum PDFExporter {
     static let pageSize = CGSize(width: 595.2, height: 841.8) // A4 in points
     static let margin: CGFloat = 48
@@ -130,8 +173,9 @@ public enum PDFExporter {
                 y += rowHeight
             }
 
-            let bills = items.flatMap { item in item.billImages.map { (item.name, $0) } }
-            for (name, image) in bills {
+            let bills = items.flatMap { item in item.billImageData.map { (item.name, $0) } }
+            for (name, data) in bills {
+                guard let image = UIImage(data: data) else { continue }
                 newPage()
                 y = drawSectionLabel(labels.billsSectionTitle.uppercased(), at: y, theme: theme)
                 let caption = labels.billCaption(name)
@@ -171,15 +215,16 @@ public enum PDFExporter {
         let paragraph = NSMutableParagraphStyle()
         paragraph.alignment = alignment
         paragraph.lineBreakMode = .byWordWrapping
+        let options: NSStringDrawingOptions = [.usesLineFragmentOrigin, .usesFontLeading, .truncatesLastVisibleLine]
         let attributes: [NSAttributedString.Key: Any] = [
             .font: font, .foregroundColor: color, .paragraphStyle: paragraph, .kern: kern,
         ]
         let string = NSAttributedString(string: text, attributes: attributes)
+        // Text that doesn't fit its box is cut with "…" on the last visible line instead of overflowing.
         let bounds = string.boundingRect(with: CGSize(width: rect.width, height: rect.height),
-                                         options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil)
-        string.draw(with: CGRect(x: rect.minX, y: rect.minY, width: rect.width, height: rect.height),
-                    options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil)
-        return rect.minY + ceil(bounds.height)
+                                         options: options, context: nil)
+        string.draw(with: rect, options: options, context: nil)
+        return rect.minY + min(ceil(bounds.height), rect.height)
     }
 
     static func hairline(y: CGFloat, color: UIColor, width: CGFloat = 0.5, from x: CGFloat = margin, to endX: CGFloat? = nil) {
@@ -231,7 +276,7 @@ public enum PDFExporter {
         let tile = CGRect(x: margin, y: y + 12, width: 84, height: 84)
         theme.tile.setFill()
         UIBezierPath(roundedRect: tile, cornerRadius: 2).fill()
-        if let photo = item.photo {
+        if let data = item.photoData, let photo = UIImage(data: data) {
             let fitted = aspectFit(photo.size, in: tile.insetBy(dx: 6, dy: 6))
             photo.draw(in: fitted)
         }
@@ -262,14 +307,9 @@ public enum PDFExporter {
         hairline(y: y + height - 0.5, color: theme.hairline)
     }
 
+    /// The bill is reproduced straight and unaltered (it's evidence), on a white card with a hairline border.
     static func drawBill(_ image: UIImage, in area: CGRect, theme: PDFTheme) {
-        let fitted = aspectFit(image.size, in: area.insetBy(dx: 12, dy: 12))
-        guard let context = UIGraphicsGetCurrentContext() else { return }
-        context.saveGState()
-        // Slightly rotated paper card with a hairline gold border, as in the app.
-        context.translateBy(x: fitted.midX, y: fitted.midY)
-        context.rotate(by: -1.2 * .pi / 180)
-        let card = CGRect(x: -fitted.width / 2, y: -fitted.height / 2, width: fitted.width, height: fitted.height)
+        let card = aspectFit(image.size, in: area.insetBy(dx: 12, dy: 12))
         UIColor.white.setFill()
         UIBezierPath(rect: card.insetBy(dx: -8, dy: -8)).fill()
         image.draw(in: card)
@@ -277,7 +317,6 @@ public enum PDFExporter {
         border.lineWidth = 0.75
         theme.hairline.setStroke()
         border.stroke()
-        context.restoreGState()
     }
 
     static func drawFooter(page: Int, labels: ProofLabels, theme: PDFTheme) {

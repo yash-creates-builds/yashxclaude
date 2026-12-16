@@ -81,7 +81,7 @@ enum BillCheckText {
         case .huidNotNeededUnder2g:
             return String(localized: "Pieces under 2 grams don't need a HUID.")
         case .huidNotRequiredThen(let date):
-            return String(localized: "This bill is from \(Formatters.day(date)), before HUID became compulsory (July 2021).")
+            return String(localized: "This bill is from \(Formatters.day(date)), before HUID became compulsory (April 2023).")
         case .huidNotCheckedNoDate:
             return String(localized: "Add the bill date to check whether a HUID was needed.")
         }

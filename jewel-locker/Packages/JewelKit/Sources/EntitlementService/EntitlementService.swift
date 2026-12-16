@@ -15,14 +15,18 @@ public struct FeatureGate: Sendable, Equatable {
     public var isPlus: Bool
     public var freeItemLimit: Int
     public var freeProofPDFLimit: Int
+    /// Features available without Plus (e.g. during a promotion, or features that become free later).
+    public var freeFeatures: Set<PlusFeature>
 
-    public init(isPlus: Bool, freeItemLimit: Int = 15, freeProofPDFLimit: Int = 3) {
+    public init(isPlus: Bool, freeItemLimit: Int = 15, freeProofPDFLimit: Int = 3, freeFeatures: Set<PlusFeature> = []) {
         self.isPlus = isPlus
         self.freeItemLimit = freeItemLimit
         self.freeProofPDFLimit = freeProofPDFLimit
+        self.freeFeatures = freeFeatures
     }
 
-    public func isUnlocked(_ feature: PlusFeature) -> Bool { isPlus }
+    /// Plus unlocks everything; otherwise only the features listed in `freeFeatures`.
+    public func isUnlocked(_ feature: PlusFeature) -> Bool { isPlus || freeFeatures.contains(feature) }
 
     public func canAddItem(currentCount: Int) -> Bool {
         isUnlocked(.unlimitedItems) || currentCount < freeItemLimit

@@ -565,6 +565,23 @@
         }
       }
     },
+    "Add the bill date to check whether a HUID was needed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HUID જરૂરી હતું કે નહીં તે તપાસવા બિલની તારીખ ભરો."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HUID ज़रूरी था या नहीं, यह जाँचने के लिए बिल की तारीख़ भरें।"
+          }
+        }
+      }
+    },
     "Add the gold rate per gram from the bill (and today's rate) to compare.": {
       "extractionState": "manual",
       "localizations": {
@@ -2809,6 +2826,23 @@
         }
       }
     },
+    "Gross %@ and net %@ differ, but the bill doesn't say what the difference is (stones, beads or thread).": {
+      "extractionState": "manual",
+      "localizations": {
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કુલ વજન %1$@ અને ચોખ્ખું વજન %2$@ માં ફરક છે, પણ બિલમાં લખ્યું નથી કે આ ફરક શેનો છે (નંગ, મોતી કે દોરો)."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कुल वज़न %1$@ और शुद्ध वज़न %2$@ में फ़र्क है, लेकिन बिल में नहीं लिखा कि यह फ़र्क किस चीज़ का है (नग, मोती या धागा)।"
+          }
+        }
+      }
+    },
     "Gross %@ minus stones %@ should be %@, but the bill says %@.": {
       "extractionState": "manual",
       "localizations": {
@@ -4968,6 +5002,23 @@
         }
       }
     },
+    "Pieces under 2 grams don't need a HUID.": {
+      "extractionState": "manual",
+      "localizations": {
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 ગ્રામથી ઓછા દાગીના પર HUID જરૂરી નથી."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 ग्राम से कम के गहनों पर HUID ज़रूरी नहीं है।"
+          }
+        }
+      }
+    },
     "Placing your jewellery on the tile…": {
       "extractionState": "manual",
       "localizations": {
@@ -6551,6 +6602,23 @@
         }
       }
     },
+    "This bill is from %@, before HUID became compulsory (April 2023).": {
+      "extractionState": "manual",
+      "localizations": {
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આ બિલ %@ નું છે, HUID ફરજિયાત થયું તે પહેલાંનું."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह बिल %@ का है, HUID ज़रूरी होने से पहले का।"
+          }
+        }
+      }
+    },
     "This bill is from %@, so we can't compare its rate with today's.": {
       "extractionState": "manual",
       "localizations": {
@@ -6564,6 +6632,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "यह बिल %@ का है, इसलिए इसके भाव की तुलना आज से नहीं कर सकते।"
+          }
+        }
+      }
+    },
+    "This bill is from before GST (July 2017), so it has VAT or sales tax instead.": {
+      "extractionState": "manual",
+      "localizations": {
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આ બિલ GST (જુલાઈ 2017) પહેલાંનું છે, તેથી તેમાં VAT કે સેલ્સ ટૅક્સ છે."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह बिल GST (जुलाई 2017) से पहले का है, इसलिए इसमें VAT या सेल्स टैक्स है।"
+          }
+        }
+      }
+    },
+    "This bill is from before GST (July 2017). It shows %@ tax, which was normal then.": {
+      "extractionState": "manual",
+      "localizations": {
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આ બિલ GST (જુલાઈ 2017) પહેલાંનું છે. તેમાં %@ ટૅક્સ છે, જે ત્યારે સામાન્ય હતો."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह बिल GST (जुलाई 2017) से पहले का है। इसमें %@ टैक्स है, जो तब आम था।"
           }
         }
       }

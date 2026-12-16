@@ -18,3 +18,11 @@ final class FeatureGateTests: XCTestCase {
         XCTAssertFalse(gate.canExportProof(exportedSoFar: 3))
     }
 }
+
+final class FeatureGateFeatureTests: XCTestCase {
+    func testFreeFeaturesAreUnlockedWithoutPlus() {
+        let gate = FeatureGate(isPlus: false, freeFeatures: [.iCloudBackup])
+        XCTAssertTrue(gate.isUnlocked(.iCloudBackup))
+        XCTAssertFalse(gate.isUnlocked(.insuranceReport))
+    }
+}

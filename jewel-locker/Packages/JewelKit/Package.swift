@@ -43,5 +43,6 @@ let package = Package(
         .testTarget(name: "GoldRateServiceTests", dependencies: ["GoldRateService", "JewelCore"]),
         .testTarget(name: "EntitlementServiceTests", dependencies: ["EntitlementService"]),
         .testTarget(name: "VaultSecurityTests", dependencies: ["VaultSecurity"]),
+        .testTarget(name: "BillScannerTests", dependencies: ["BillScanner"]),
     ]
 )

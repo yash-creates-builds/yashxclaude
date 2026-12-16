@@ -59,7 +59,7 @@ final class RealOCRCoinBillTests: XCTestCase {
         ". Ig",
     ]
 
-    func testRealOCRBill() {
+    func testRealOCRBill() throws {
         let bill = BillParser().parse(lines: Self.lines)
         XCTAssertEqual(bill.itemType, .coin)
         XCTAssertEqual(bill.purity, .k24)
@@ -71,10 +71,10 @@ final class RealOCRCoinBillTests: XCTestCase {
         XCTAssertEqual(bill.grossWeight, 1.0)
         XCTAssertEqual(bill.stoneWeight, 0.0)
         XCTAssertEqual(bill.makingCharges, 719.45)
-        XCTAssertEqual(bill.goldValue ?? 0, 14388.97, accuracy: 0.01)
-        XCTAssertEqual(bill.gstAmount ?? 0, 453.26, accuracy: 0.01)
+        XCTAssertEqual(try XCTUnwrap(bill.goldValue), 14388.97, accuracy: 0.01)
+        XCTAssertEqual(try XCTUnwrap(bill.gstAmount), 453.26, accuracy: 0.01)
         XCTAssertEqual(bill.totalAmount, 15562)
-        let day = Calendar(identifier: .gregorian).dateComponents([.day, .month, .year], from: bill.billDate!)
+        let day = Calendar(identifier: .gregorian).dateComponents([.day, .month, .year], from: try XCTUnwrap(bill.billDate))
         XCTAssertEqual([day.day, day.month, day.year], [6, 11, 2026])
     }
 

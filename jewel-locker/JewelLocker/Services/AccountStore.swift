@@ -53,7 +53,7 @@ final class AccountStore {
     }
 
     func signOut() {
-        Keychain.delete(Self.userKey)
+        try? Keychain.delete(Self.userKey)
         UserDefaults.standard.removeObject(forKey: Self.nameKey)
         userID = nil
         firstName = nil

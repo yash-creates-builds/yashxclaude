@@ -16,7 +16,7 @@ enum ProofKind {
 /// Reading the models happens on the main actor; decoding photos and drawing the PDF happen in the background.
 enum ProofBuilder {
     /// Everything taken from one item, as plain values that can leave the main actor.
-    private struct Row: @unchecked Sendable {
+    private struct Row: Sendable {
         var item: ProofItem
         var photoData: Data?
         var billData: [Data]
@@ -51,8 +51,8 @@ enum ProofBuilder {
                 resaleLow: range.lowerBound,
                 resaleHigh: range.upperBound,
                 purchasePrice: item.purchasePrice,
-                photo: nil,
-                billImages: []
+                photoData: nil,
+                billImageData: []
             )
             return Row(item: proof, photoData: item.cutoutData ?? item.photoData,
                        billData: item.sortedBillPages.map(\.imageData))
@@ -87,7 +87,7 @@ enum ProofBuilder {
         return try await Task.detached(priority: .userInitiated) { try render(input) }.value
     }
 
-    private struct RenderInput: @unchecked Sendable {
+    private struct RenderInput: Sendable {
         var rows: [Row]
         var total, low, high: Double
         var labels: ProofLabels
@@ -96,11 +96,14 @@ enum ProofBuilder {
     }
 
     private nonisolated static func render(_ input: RenderInput) throws -> URL {
+        // Decode small copies only, then let the exporter compress them (photo ≤ 600 px, bills ≤ 1800 px).
         let items = input.rows.map { row in
-            var item = row.item
-            item.photo = row.photoData.flatMap { ImageTools.thumbnail(from: $0, maxDimension: 500) }
-            item.billImages = row.billData.compactMap { ImageTools.thumbnail(from: $0, maxDimension: 1800) }
-            return item
+            let p = row.item
+            return ProofItem(name: p.name, detailLine: p.detailLine, provenanceLine: p.provenanceLine,
+                             ownerLine: p.ownerLine, valueToday: p.valueToday, resaleLow: p.resaleLow,
+                             resaleHigh: p.resaleHigh, purchasePrice: p.purchasePrice,
+                             photo: row.photoData.flatMap { ImageTools.thumbnail(from: $0, maxDimension: 600) },
+                             billImages: row.billData.compactMap { ImageTools.thumbnail(from: $0, maxDimension: 1800) })
         }
         let data = PDFExporter.render(items: items, totalValue: input.total, resaleLow: input.low,
                                       resaleHigh: input.high, labels: input.labels, theme: input.theme)

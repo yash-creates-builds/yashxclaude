@@ -20,7 +20,7 @@ final class BillParserTests: XCTestCase {
     Grand Total  1,70,992.36
     """
 
-    func testReadsTypicalBill() {
+    func testReadsTypicalBill() throws {
         let bill = BillParser().parse(text: sample)
         XCTAssertEqual(bill.jewellerName, "Shree Ganesh Jewellers")
         XCTAssertEqual(bill.billNumber, "SGJ/2024/0187")
@@ -34,10 +34,10 @@ final class BillParserTests: XCTestCase {
         XCTAssertEqual(bill.goldValue, 148_225)
         XCTAssertEqual(bill.makingPercent, 12)
         XCTAssertEqual(bill.makingCharges, 17_787)
-        XCTAssertEqual(bill.gstAmount ?? 0, 4980.36, accuracy: 0.01)
+        XCTAssertEqual(try XCTUnwrap(bill.gstAmount), 4980.36, accuracy: 0.01)
         XCTAssertEqual(bill.gstPercent, 3)
         XCTAssertEqual(bill.totalAmount, 170_992.36)
-        let parts = Calendar(identifier: .gregorian).dateComponents([.day, .month, .year], from: bill.billDate!)
+        let parts = Calendar(identifier: .gregorian).dateComponents([.day, .month, .year], from: try XCTUnwrap(bill.billDate))
         XCTAssertEqual(parts.day, 12)
         XCTAssertEqual(parts.month, 3)
         XCTAssertEqual(parts.year, 2024)
