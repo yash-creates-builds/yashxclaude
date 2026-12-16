@@ -31,8 +31,8 @@ struct ItemDetailView: View {
                 hero
                 titleBlock
                 valueBlock
-                billBlock
                 detailsBlock
+                billBlock
                 if !item.notes.isEmpty {
                     VStack(alignment: .leading, spacing: 8) {
                         MiniLabel(text: "Notes")
@@ -142,17 +142,16 @@ struct ItemDetailView: View {
         }
     }
 
+    /// Clean value section, no box: Worth today | You paid, then P&L and likely resale.
     private var valueBlock: some View {
         VStack(alignment: .leading, spacing: 12) {
+            MiniLabel(text: "Value")
             if let value {
-                Text("Gold value today")
-                    .font(.caption)
-                    .textCase(.uppercase)
-                    .tracking(1.2)
-                    .foregroundStyle(.inkSoft)
-                ValueText(amount: value)
-                    .font(JLFont.value(40))
-                    .foregroundStyle(.sindoor)
+                let paid = item.purchasePrice.flatMap { $0 > 0 ? $0 : nil }
+                ValueCompare(leftLabel: "Worth today", left: value,
+                             rightLabel: "You paid", right: paid,
+                             rightNote: paid == nil ? "No bill" : nil,
+                             profit: paid.map { value - $0 }, base: paid)
                 let range = ValuationEngine.resaleRange(value: value, deductionPercent: deduction)
                 HStack(alignment: .firstTextBaseline) {
                     Text("Likely resale")
@@ -163,16 +162,9 @@ struct ItemDetailView: View {
                 }
                 .font(.subheadline)
                 .foregroundStyle(.ink)
-                if let paid = item.purchasePrice, paid > 0 {
-                    HStack(alignment: .firstTextBaseline) {
-                        Text("You paid")
-                        Spacer()
-                        ValueText(amount: paid)
-                    }
-                    .font(.subheadline)
-                    .foregroundStyle(.ink)
-                    GainLine(gain: value - paid, base: paid)
-                }
+                .padding(.vertical, 10)
+                .overlay(alignment: .top) { HairlineDivider() }
+                .overlay(alignment: .bottom) { HairlineDivider() }
                 Text("Gold only. Stones and making charges are not counted.")
                     .font(.caption)
                     .foregroundStyle(.inkSoft)
@@ -184,7 +176,6 @@ struct ItemDetailView: View {
                     .buttonStyle(.sindoor(.small))
             }
         }
-        .hairlineCard()
     }
 
     private var billBlock: some View {
@@ -259,25 +250,6 @@ struct ItemDetailView: View {
         try? await Task.sleep(for: .milliseconds(50))
         shimmerNow = true
         savedTick += 1
-    }
-}
-
-struct GainLine: View {
-    let gain: Double
-    let base: Double
-
-    var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Image(systemName: gain >= 0 ? "arrow.up.right" : "arrow.down.right")
-                .font(.system(size: 12, weight: .light))
-            ValueText(amount: abs(gain))
-            gain >= 0 ? Text("more than you paid") : Text("less than you paid")
-            if base > 0 {
-                Text(verbatim: "(\(PercentFormat.percent(abs(gain) / base * 100, decimals: 0)))")
-            }
-        }
-        .font(.footnote)
-        .foregroundStyle(gain >= 0 ? Color.ink : Color.sindoor)
     }
 }
 

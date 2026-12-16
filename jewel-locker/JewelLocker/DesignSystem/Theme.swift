@@ -34,3 +34,9 @@ enum Motion {
     /// Gentle 0.3s ease-out used for slides and fades.
     static let standard = Animation.easeOut(duration: 0.3)
 }
+
+/// Price-change colours (from the brand's chart reference). Same in light and dark mode.
+extension Color {
+    static let rateUp = Color(red: 0x40 / 255, green: 0x90 / 255, blue: 0x4F / 255)    // #40904F
+    static let rateDown = Color(red: 0xD9 / 255, green: 0x38 / 255, blue: 0x32 / 255)  // #D93832
+}

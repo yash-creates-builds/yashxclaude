@@ -37,17 +37,17 @@ enum BillCheckText {
             return String(localized: "Add the net gold weight from the bill.")
 
         case .rateOK(let bill, let market):
-            return String(localized: "Bill rate \(money(bill, false))/g is close to today's market rate of \(money(market, false))/g.")
+            return String(localized: "Bill rate \(money(bill, false))/gm is close to today's market rate of \(money(market, false))/gm.")
         case .rateHigh(let bill, let market, let percent):
-            return String(localized: "Bill rate \(money(bill, false))/g is \(PercentFormat.percent(percent)) above today's market rate of \(money(market, false))/g.")
+            return String(localized: "Bill rate \(money(bill, false))/gm is \(PercentFormat.percent(percent)) above today's market rate of \(money(market, false))/gm.")
         case .rateFromOlderDate(_, let date):
             return String(localized: "This bill is from \(Formatters.day(date)), so we can't compare its rate with today's.")
         case .rateMissing:
             return String(localized: "Add the gold rate per gram from the bill (and today's rate) to compare.")
         case .rateMatchesPublished(let bill, let published):
-            return String(localized: "Bill rate \(money(bill, false))/g matches the shop's own rate printed on the bill (\(money(published, false))/g).")
+            return String(localized: "Bill rate \(money(bill, false))/gm matches the shop's own rate printed on the bill (\(money(published, false))/gm).")
         case .rateAbovePublished(let bill, let published, let percent):
-            return String(localized: "Bill rate \(money(bill, false))/g is \(PercentFormat.percent(percent)) above the shop's own rate printed on the bill (\(money(published, false))/g).")
+            return String(localized: "Bill rate \(money(bill, false))/gm is \(PercentFormat.percent(percent)) above the shop's own rate printed on the bill (\(money(published, false))/gm).")
 
         case .makingOK(let percent, let typical):
             return String(localized: "Making + wastage is \(PercentFormat.percent(percent)) of the gold value. Usual for this piece: \(PercentFormat.percent(typical.lowerBound, decimals: 0))–\(PercentFormat.percent(typical.upperBound, decimals: 0)).")

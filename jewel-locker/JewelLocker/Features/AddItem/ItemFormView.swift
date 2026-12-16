@@ -12,6 +12,7 @@ struct ItemFormView: View {
     @State private var model: ItemFormViewModel
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    @Environment(RatesStore.self) private var rates
     @Query(sort: \FamilyMember.sortOrder) private var members: [FamilyMember]
 
     @State private var photoPick: PhotosPickerItem?
@@ -180,16 +181,12 @@ struct ItemFormView: View {
     private var weightSection: some View {
         @Bindable var model = model
         return VStack(alignment: .leading, spacing: 18) {
-            FormField(label: "Net gold weight (required)", text: $model.draft.netWeight, unit: "g",
-                      keyboard: .decimalPad, scanned: model.draft.scannedFields.contains("net"),
-                      error: model.showValidation && !model.draft.canSave
-                        ? String(localized: "Please enter the gold weight in grams.") : nil)
-            HStack(spacing: 16) {
-                FormField(label: "Gross weight", text: $model.draft.grossWeight, unit: "g", keyboard: .decimalPad,
-                          scanned: model.draft.scannedFields.contains("gross"))
-                FormField(label: "Stone weight", text: $model.draft.stoneWeight, unit: "g", keyboard: .decimalPad,
-                          scanned: model.draft.scannedFields.contains("stone"))
-            }
+            WeightCard(net: $model.draft.netWeight, gross: $model.draft.grossWeight, stone: $model.draft.stoneWeight,
+                       scannedNet: model.draft.scannedFields.contains("net"),
+                       scannedGross: model.draft.scannedFields.contains("gross"),
+                       scannedStone: model.draft.scannedFields.contains("stone"),
+                       purity: model.draft.purity, rate24k: rates.rate24k,
+                       showError: model.showValidation && !model.draft.canSave)
             FormField(label: "Stones / diamonds (description only)", text: $model.draft.stoneDetails,
                       prompt: Text("e.g. 12 small diamonds, 1 ruby"))
             Text("Value is for gold only. Diamonds and stones are stored for your records but not valued.")
@@ -263,7 +260,7 @@ struct ItemFormView: View {
                 }
                 DisclosureGroup(isExpanded: $showBreakdown) {
                     VStack(alignment: .leading, spacing: 18) {
-                        FormField(label: "Gold rate on bill (per gram)", text: $model.draft.ratePerGram, unit: "₹/g",
+                        FormField(label: "Gold rate on bill (per gram)", text: $model.draft.ratePerGram, unit: "₹/gm",
                                   keyboard: .decimalPad, scanned: model.draft.scannedFields.contains("rate"))
                         FormField(label: "Gold value", text: $model.draft.goldValue, unit: "₹",
                                   keyboard: .decimalPad, scanned: model.draft.scannedFields.contains("goldValue"))

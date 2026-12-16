@@ -5,6 +5,8 @@ import BillParser
 
 /// Sheet: choose how to add → (scan → "We read it") → pre-filled form → save.
 struct AddItemFlow: View {
+    /// When adding from a person's page, the piece is filed under them.
+    var presetOwner: FamilyMember? = nil
     var onSaved: (JewelItem) -> Void
     @Environment(\.dismiss) private var dismiss
 
@@ -71,6 +73,7 @@ struct AddItemFlow: View {
                 choiceButton(illustration: .necklace, title: "Add without a bill",
                              subtitle: "For inherited or gifted pieces. Just weight and purity.") {
                     draft = ItemDraft()
+                    draft.owner = presetOwner
                     readSummary = 0
                     stage = .form
                 }
@@ -137,6 +140,7 @@ struct AddItemFlow: View {
         let lines = (try? await TextRecognizer.recognizeLines(in: images)) ?? []
         let parsed = BillParser().parse(lines: lines)
         draft = ItemDraft(parsed: parsed, billImages: images)
+        if let presetOwner { draft.owner = presetOwner }
         readSummary = parsed.foundFieldCount
         // A short beat so "We read it" registers, then the pre-filled form.
         try? await Task.sleep(for: .milliseconds(400))

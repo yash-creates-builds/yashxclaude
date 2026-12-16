@@ -71,6 +71,10 @@ struct ItemDraft {
             self[keyPath: path] = Self.text(value)
             scannedFields.insert(key)
         }
+        // Weights are shown the way bills print them: 1.050
+        grossWeight = Self.weightText(parsed.grossWeight)
+        netWeight = Self.weightText(parsed.netWeight)
+        stoneWeight = Self.weightText(parsed.stoneWeight)
         if let date = parsed.billDate { purchaseDate = date; hasPurchaseDate = true; scannedFields.insert("date") }
         if let j = parsed.jewellerName { jeweller = j; scannedFields.insert("jeweller") }
         if let b = parsed.billNumber { billNumber = b; scannedFields.insert("billNumber") }
@@ -83,9 +87,9 @@ struct ItemDraft {
         name = item.name
         type = item.type
         purity = item.purity
-        grossWeight = Self.text(item.grossWeight)
-        netWeight = Self.text(item.netWeight)
-        stoneWeight = Self.text(item.stoneWeight)
+        grossWeight = Self.weightText(item.grossWeight)
+        netWeight = Self.weightText(item.netWeight)
+        stoneWeight = Self.weightText(item.stoneWeight)
         stoneDetails = item.stoneDetails
         owner = item.owner
         hasBill = item.hasBill
@@ -149,6 +153,10 @@ struct ItemDraft {
     }
 
     static func number(_ text: String) -> Double? { NumberParsing.double(from: text) }
+
+    static func weightText(_ value: Double?) -> String {
+        value.map(WeightFormat.threeDecimals) ?? ""
+    }
 
     static func text(_ value: Double?) -> String {
         guard let value else { return "" }

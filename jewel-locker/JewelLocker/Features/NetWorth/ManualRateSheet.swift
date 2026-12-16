@@ -22,10 +22,10 @@ struct ManualRateSheet: View {
                             Chip(title: p.rawValue, isSelected: purity == p) { purity = p }
                         }
                     }
-                    FormField(label: "Rate per gram", text: $text, unit: "₹/g", keyboard: .decimalPad)
+                    FormField(label: "Rate per gram", text: $text, unit: "₹/gm", keyboard: .decimalPad)
                         .focused($focused)
                     if let r = rates.snapshot.rates, rates.snapshot.source != .manual {
-                        Text("Current \(purity.rawValue) rate: \(IndianMoney.full(r.displayRate(for: purity)))/g")
+                        Text("Current \(purity.rawValue) rate: \(IndianMoney.full(r.displayRate(for: purity)))/gm")
                             .font(.footnote)
                             .foregroundStyle(.inkSoft)
                     }

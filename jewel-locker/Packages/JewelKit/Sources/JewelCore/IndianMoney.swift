@@ -63,13 +63,23 @@ public enum IndianMoney {
 }
 
 public enum WeightFormat {
-    /// "12.35 g" — up to 3 decimals, trailing zeros removed.
+    /// "gm" for exactly one gram, "gms" otherwise — how Indian jewellers write it.
+    public static func unit(_ value: Double) -> String {
+        abs(value - 1) < 0.0005 ? "gm" : "gms"
+    }
+
+    /// "12.35 gms", "1 gm" — up to 3 decimals, trailing zeros removed.
     public static func grams(_ value: Double) -> String {
         var text = String(format: "%.3f", value)
         while text.contains(".") && (text.hasSuffix("0") || text.hasSuffix(".")) {
             text.removeLast()
         }
-        return text + " g"
+        return text + " " + unit(value)
+    }
+
+    /// "1.050" — always 3 decimals, as weights are printed on bills.
+    public static func threeDecimals(_ value: Double) -> String {
+        String(format: "%.3f", value)
     }
 }
 

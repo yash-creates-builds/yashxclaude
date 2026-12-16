@@ -13,6 +13,18 @@ struct NetWorthView: View {
     @AppStorage(SettingsKey.hideValues) private var hideValues = false
     @State private var grouping: NetWorthViewModel.Grouping = .owner
     @State private var showManualRate = false
+    @State private var range: ChartRange = .days
+
+    enum ChartRange: String, CaseIterable, Identifiable {
+        case days, months, years
+        var id: String { rawValue }
+    }
+
+    struct ChartPoint: Identifiable {
+        let date: Date
+        let value: Double
+        var id: Date { date }
+    }
 
     private var model: NetWorthViewModel {
         NetWorthViewModel(items: items, rate24k: rates.rate24k, deductionPercent: deduction)
@@ -36,10 +48,9 @@ struct NetWorthView: View {
                     } else {
                         statement(model.summary)
                         VStack(alignment: .leading, spacing: 28) {
-                            RateStrip()
                             resaleControl(model.summary)
-                            gainBlock(model.summary)
                             breakdown(model)
+                            HairlineDivider().padding(.horizontal, -Metrics.gutter)
                             chart
                             Text("Values are gold only (net weight × purity × today's 24K rate). Diamonds, stones and making charges are not included.")
                                 .font(.caption)
@@ -72,19 +83,18 @@ struct NetWorthView: View {
 
     // MARK: Blocks
 
+    /// Invested | Current worth, then P&L. Pieces without a bill count as ₹0 invested.
     private func statement(_ s: PortfolioSummary) -> some View {
-        StatementBlock(label: "Total gold value", amount: s.totalValue) {
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 6) {
-                    Text("Likely resale")
-                    ValueText(amount: s.resaleValue, style: .compact)
-                    Text(verbatim: "(−\(PercentFormat.percent(s.deductionPercent, decimals: 0)))")
-                }
-                Text("\(s.itemCount) pieces · \(WeightFormat.grams(s.totalNetWeight)) gold · \(WeightFormat.grams(s.fineGoldWeight)) pure")
-                    .font(.caption)
-                    .opacity(0.85)
-            }
-        }
+        ValueCompare(leftLabel: "Invested", left: s.purchaseTotal,
+                     rightLabel: "Current worth", right: s.totalValue,
+                     profit: s.purchaseTotal > 0 ? s.totalValue - s.purchaseTotal : nil,
+                     base: s.purchaseTotal)
+            .padding(.horizontal, Metrics.gutter)
+            .padding(.top, 22)
+            .padding(.bottom, 8)
+            .background(Color.tileSky)
+            .overlay(alignment: .top) { HairlineDivider() }
+            .overlay(alignment: .bottom) { HairlineDivider() }
     }
 
     private var noRate: some View {
@@ -106,6 +116,13 @@ struct NetWorthView: View {
     private func resaleControl(_ s: PortfolioSummary) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             MiniLabel(text: "If you sell")
+            HStack(alignment: .firstTextBaseline) {
+                Text("Likely resale").font(.subheadline).foregroundStyle(.ink)
+                Spacer()
+                ValueText(amount: s.resaleValue, style: .compact)
+                    .font(JLFont.serif(18, .medium, relativeTo: .headline))
+                    .foregroundStyle(.ink)
+            }
             HStack {
                 Text("Jeweller's deduction")
                     .font(.subheadline)
@@ -123,34 +140,6 @@ struct NetWorthView: View {
                 .font(.caption)
                 .foregroundStyle(.inkSoft)
                 .fixedSize(horizontal: false, vertical: true)
-        }
-    }
-
-    @ViewBuilder
-    private func gainBlock(_ s: PortfolioSummary) -> some View {
-        if let gain = s.gain {
-            VStack(alignment: .leading, spacing: 10) {
-                MiniLabel(text: "Compared with what you paid")
-                HStack(alignment: .firstTextBaseline) {
-                    Text("Paid for \(s.pricedItemCount) billed pieces")
-                        .font(.subheadline)
-                        .foregroundStyle(.ink)
-                    Spacer()
-                    ValueText(amount: s.purchaseTotal).font(.subheadline)
-                }
-                HStack(alignment: .firstTextBaseline) {
-                    Text("Their gold value today")
-                        .font(.subheadline)
-                        .foregroundStyle(.ink)
-                    Spacer()
-                    ValueText(amount: s.valueOfPricedItems).font(.subheadline)
-                }
-                GainLine(gain: gain, base: s.purchaseTotal)
-                Text("What you paid includes making charges and GST, so new pieces often show less than you paid.")
-                    .font(.caption)
-                    .foregroundStyle(.inkSoft)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
         }
     }
 
@@ -191,22 +180,63 @@ struct NetWorthView: View {
         }
     }
 
-    @ViewBuilder
+    private var chartPoints: [ChartPoint] {
+        let calendar = Calendar.current
+        func lastPer(_ component: Calendar.Component, keep: Int) -> [ChartPoint] {
+            var byPeriod: [Date: ValueSnapshot] = [:]
+            for snapshot in history {
+                guard let start = calendar.dateInterval(of: component, for: snapshot.date)?.start else { continue }
+                if let existing = byPeriod[start], existing.date > snapshot.date { continue }
+                byPeriod[start] = snapshot
+            }
+            return byPeriod.values.sorted { $0.date < $1.date }.suffix(keep).map { ChartPoint(date: $0.date, value: $0.totalValue) }
+        }
+        switch range {
+        case .days: return history.suffix(30).map { ChartPoint(date: $0.date, value: $0.totalValue) }
+        case .months: return lastPer(.month, keep: 12)
+        case .years: return lastPer(.year, keep: 5)
+        }
+    }
+
+    private var axisFormat: Date.FormatStyle {
+        switch range {
+        case .days: .dateTime.day().month(.abbreviated)
+        case .months: .dateTime.month(.abbreviated).year(.twoDigits)
+        case .years: .dateTime.year()
+        }
+    }
+
     private var chart: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        let points = chartPoints
+        return VStack(alignment: .leading, spacing: 12) {
             MiniLabel(text: "Value over time")
-            if history.count >= 2 {
-                Chart(history) { point in
-                    AreaMark(x: .value("Date", point.date), y: .value("Value", point.totalValue))
+            Picker("Period", selection: $range) {
+                Text("Days").tag(ChartRange.days)
+                Text("Months").tag(ChartRange.months)
+                Text("Years").tag(ChartRange.years)
+            }
+            .pickerStyle(.segmented)
+
+            if points.count >= 2, let first = points.first, let last = points.last {
+                HStack(alignment: .firstTextBaseline) {
+                    ProfitText(profit: last.value - first.value, base: first.value)
+                    Spacer()
+                    Text(verbatim: "\(Formatters.day(first.date)) – \(Formatters.day(last.date))")
+                        .font(.caption)
+                        .foregroundStyle(.inkSoft)
+                }
+                Chart(points) { point in
+                    AreaMark(x: .value("Date", point.date), y: .value("Value", point.value))
                         .foregroundStyle(LinearGradient(colors: [Color.sindoor.opacity(0.18), .clear], startPoint: .top, endPoint: .bottom))
                         .interpolationMethod(.monotone)
-                    LineMark(x: .value("Date", point.date), y: .value("Value", point.totalValue))
+                    LineMark(x: .value("Date", point.date), y: .value("Value", point.value))
                         .foregroundStyle(Color.sindoor)
                         .lineStyle(StrokeStyle(lineWidth: 1.5))
                         .interpolationMethod(.monotone)
                 }
+                .chartYScale(domain: .automatic(includesZero: false))
                 .chartYAxis {
-                    AxisMarks(position: .trailing) { value in
+                    AxisMarks(position: .trailing, values: .automatic(desiredCount: 3)) { value in
                         AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5)).foregroundStyle(Color.goldHairline.opacity(0.5))
                         AxisValueLabel {
                             if let amount = value.as(Double.self) {
@@ -217,10 +247,11 @@ struct NetWorthView: View {
                 }
                 .chartXAxis {
                     AxisMarks(values: .automatic(desiredCount: 4)) { _ in
-                        AxisValueLabel(format: .dateTime.day().month(.abbreviated))
+                        AxisValueLabel(format: axisFormat)
                     }
                 }
                 .frame(height: 180)
+                .animation(Motion.standard, value: range)
             } else {
                 Text("We save your total once a day. Come back tomorrow to see the line grow.")
                     .font(.subheadline)

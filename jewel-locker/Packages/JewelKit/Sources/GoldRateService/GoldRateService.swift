@@ -21,6 +21,8 @@ public struct URLSessionHTTPClient: HTTPClient {
 
 public struct CachedRateState: Codable, Equatable, Sendable {
     public var lastRates: GoldRates?
+    /// The rate published before `lastRates` (a different day or session), for the daily change.
+    public var previousRates: GoldRates?
     public var lastAttempt: Date?
     public var manual: ManualRate?
 
@@ -106,6 +108,10 @@ public actor GoldRateService {
 
         do {
             let fresh = try await fetch()
+            if let old = state.lastRates, old.updatedAt != fresh.updatedAt || old.session != fresh.session,
+               old.perGram24k != fresh.perGram24k || !Calendar.current.isDate(old.updatedAt, inSameDayAs: fresh.updatedAt) {
+                state.previousRates = old
+            }
             state.lastRates = fresh
             state.lastAttempt = now()
             cache.save(state)
@@ -162,7 +168,7 @@ public actor GoldRateService {
             return RateSnapshot(rates: nil, source: .none, warnings: warnings)
         }
         if now().timeIntervalSince(rates.updatedAt) > config.staleAfter { warnings.append(.stale) }
-        return RateSnapshot(rates: rates, source: .cached, warnings: warnings)
+        return RateSnapshot(rates: rates, source: .cached, warnings: warnings, previous: state.previousRates)
     }
 
     func fetch() async throws -> GoldRates {

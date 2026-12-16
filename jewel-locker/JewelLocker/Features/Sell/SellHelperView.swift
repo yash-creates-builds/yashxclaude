@@ -30,7 +30,7 @@ struct SellHelperView: View {
                         EmptyStateView(illustration: .ringBox, title: "No pieces yet",
                                        message: "Add jewellery to your locker first.")
                     } else {
-                        if !rates.hasRate { RateStrip() }
+                        if !rates.hasRate { RatesTicker() }
                         VStack(spacing: 0) {
                             ForEach(items) { item in
                                 SelectableRow(item: item, rate24k: rates.rate24k, isSelected: selected.contains(item.uuid)) {

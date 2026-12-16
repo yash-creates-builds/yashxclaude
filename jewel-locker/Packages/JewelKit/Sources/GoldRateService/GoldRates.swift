@@ -60,11 +60,14 @@ public struct RateSnapshot: Sendable, Equatable {
     public var rates: GoldRates?
     public var source: RateSource
     public var warnings: [RateWarning]
+    /// The rate published before this one (for the ▲/▼ change), when known.
+    public var previous: GoldRates?
 
-    public init(rates: GoldRates?, source: RateSource, warnings: [RateWarning] = []) {
+    public init(rates: GoldRates?, source: RateSource, warnings: [RateWarning] = [], previous: GoldRates? = nil) {
         self.rates = rates
         self.source = source
         self.warnings = warnings
+        self.previous = previous
     }
 
     public static let empty = RateSnapshot(rates: nil, source: .none, warnings: [])

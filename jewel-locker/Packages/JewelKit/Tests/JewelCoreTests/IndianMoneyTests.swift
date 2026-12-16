@@ -19,8 +19,10 @@ final class IndianMoneyTests: XCTestCase {
     }
 
     func testWeightAndNumberParsing() {
-        XCTAssertEqual(WeightFormat.grams(12.350), "12.35 g")
-        XCTAssertEqual(WeightFormat.grams(10), "10 g")
+        XCTAssertEqual(WeightFormat.grams(12.350), "12.35 gms")
+        XCTAssertEqual(WeightFormat.grams(10), "10 gms")
+        XCTAssertEqual(WeightFormat.grams(1), "1 gm")
+        XCTAssertEqual(WeightFormat.threeDecimals(1.05), "1.050")
         XCTAssertEqual(NumberParsing.double(from: "₹ 1,25,000.50"), 125_000.5)
         XCTAssertEqual(NumberParsing.double(from: "१२.५"), 12.5)
         XCTAssertEqual(NumberParsing.double(from: "૧૦"), 10)

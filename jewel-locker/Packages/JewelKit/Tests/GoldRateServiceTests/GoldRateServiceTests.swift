@@ -71,6 +71,17 @@ final class GoldRateServiceTests: XCTestCase {
         XCTAssertTrue(second.warnings.contains(.stale))
     }
 
+    func testRemembersPreviousRateForDailyChange() async {
+        let cache = InMemoryRateCache()
+        let day1 = now, day2 = now.addingTimeInterval(24 * 3600)
+        let first = GoldRateService(config: config, cache: cache, http: FakeHTTP(body: #"{"price_gram_24k": 7600}"#), now: { day1 })
+        _ = await first.snapshot(forceRefresh: true)
+        let second = GoldRateService(config: config, cache: cache, http: FakeHTTP(body: #"{"price_gram_24k": 7642}"#), now: { day2 })
+        let snapshot = await second.snapshot(forceRefresh: true)
+        XCTAssertEqual(snapshot.rates?.perGram24k, 7642)
+        XCTAssertEqual(snapshot.previous?.perGram24k, 7600)
+    }
+
     func testManualRateWinsForToday() async {
         let fixedNow = now
         let service = GoldRateService(config: .notConfigured, cache: InMemoryRateCache(),

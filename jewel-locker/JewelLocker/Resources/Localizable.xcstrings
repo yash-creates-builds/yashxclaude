@@ -1,6 +1,23 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "! %@ − %@ = %@ %@, but net says %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "! %1$@ − %2$@ = %3$@ %4$@, लेकिन शुद्ध वज़न %5$@ %6$@ लिखा है"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "! %1$@ − %2$@ = %3$@ %4$@, પણ ચોખ્ખું વજન %5$@ %6$@ લખ્યું છે"
+          }
+        }
+      }
+    },
     "%@ gross": {
       "extractionState": "manual",
       "localizations": {
@@ -65,6 +82,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ · નવું"
+          }
+        }
+      }
+    },
+    "%@'s jewellery": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ के गहने"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ના દાગીના"
           }
         }
       }
@@ -184,6 +218,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld બિલ સાથે"
+          }
+        }
+      }
+    },
+    "1 piece": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 गहना"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 દાગીનો"
           }
         }
       }
@@ -354,6 +405,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "સામાન્ય દર સાથે સરખામણી માટે મેકિંગ ચાર્જ (₹ અથવા %) નાખો."
+          }
+        }
+      }
+    },
+    "Add member": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सदस्य जोड़ें"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સભ્ય ઉમેરો"
           }
         }
       }
@@ -558,6 +626,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "લૉકર ટૅબમાં પહેલો દાગીનો ઉમેરો, તેની કિંમત અહીં દેખાશે."
+          }
+        }
+      }
+    },
+    "All": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सभी"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બધા"
+          }
+        }
+      }
+    },
+    "All jewellery": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सारे गहने"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બધા દાગીના"
           }
         }
       }
@@ -834,7 +936,7 @@
         }
       }
     },
-    "Bill rate %@/g is %@ above the shop's own rate printed on the bill (%@/g).": {
+    "Bill rate %@/gm is %@ above the shop's own rate printed on the bill (%@/gm).": {
       "extractionState": "manual",
       "localizations": {
         "hi": {
@@ -851,7 +953,7 @@
         }
       }
     },
-    "Bill rate %@/g is %@ above today's market rate of %@/g.": {
+    "Bill rate %@/gm is %@ above today's market rate of %@/gm.": {
       "extractionState": "manual",
       "localizations": {
         "hi": {
@@ -868,7 +970,7 @@
         }
       }
     },
-    "Bill rate %@/g is close to today's market rate of %@/g.": {
+    "Bill rate %@/gm is close to today's market rate of %@/gm.": {
       "extractionState": "manual",
       "localizations": {
         "hi": {
@@ -885,7 +987,7 @@
         }
       }
     },
-    "Bill rate %@/g matches the shop's own rate printed on the bill (%@/g).": {
+    "Bill rate %@/gm matches the shop's own rate printed on the bill (%@/gm).": {
       "extractionState": "manual",
       "localizations": {
         "hi": {
@@ -1412,7 +1514,7 @@
         }
       }
     },
-    "Current %@ rate: %@/g": {
+    "Current %@ rate: %@/gm": {
       "extractionState": "manual",
       "localizations": {
         "hi": {
@@ -1425,6 +1527,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "હાલનો %1$@ ભાવ: %2$@/ગ્રામ"
+          }
+        }
+      }
+    },
+    "Current worth": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी की क़ीमत"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "હાલની કિંમત"
           }
         }
       }
@@ -1476,6 +1595,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "વહુ"
+          }
+        }
+      }
+    },
+    "Days": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दिन"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "દિવસ"
           }
         }
       }
@@ -1888,6 +2024,23 @@
         }
       }
     },
+    "Gold": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सोना"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સોનું"
+          }
+        }
+      }
+    },
     "Gold coins and bars usually don't have a HUID on the bill. Check the hallmark stamped on the coin's pack.": {
       "extractionState": "manual",
       "localizations": {
@@ -2054,6 +2207,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "દાદી / નાની"
+          }
+        }
+      }
+    },
+    "Gross": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कुल"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કુલ"
           }
         }
       }
@@ -2360,6 +2530,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "વીમા મૂલ્યાંકન રિપોર્ટ"
+          }
+        }
+      }
+    },
+    "Invested": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "निवेश किया"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "રોકાણ કર્યું"
           }
         }
       }
@@ -2857,6 +3044,23 @@
         }
       }
     },
+    "Months": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "महीने"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "મહિના"
+          }
+        }
+      }
+    },
     "Most jewellers deduct 5–10% when buying back old gold. Change this to match yours.": {
       "extractionState": "manual",
       "localizations": {
@@ -2904,6 +3108,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "આજે મારા ઝવેરીનો ભાવ"
+          }
+        }
+      }
+    },
+    "My jewellery": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मेरे गहने"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "મારા દાગીના"
           }
         }
       }
@@ -2976,6 +3197,23 @@
         }
       }
     },
+    "Net gold weight": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सोने का शुद्ध वज़न"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સોનાનું ચોખ્ખું વજન"
+          }
+        }
+      }
+    },
     "Net gold weight (required)": {
       "extractionState": "manual",
       "localizations": {
@@ -2989,6 +3227,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "સોનાનું ચોખ્ખું વજન (જરૂરી)"
+          }
+        }
+      }
+    },
+    "Net gold weight in grams": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सोने का शुद्ध वज़न ग्राम में"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સોનાનું ચોખ્ખું વજન ગ્રામમાં"
           }
         }
       }
@@ -3210,6 +3465,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "હજી સોનાનો ભાવ નથી"
+          }
+        }
+      }
+    },
+    "No jewellery for %@ yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ के लिए अभी कोई गहना नहीं"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ માટે હજી કોઈ દાગીનો નથી"
+          }
+        }
+      }
+    },
+    "No jewellery yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी कोई गहना नहीं"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "હજી કોઈ દાગીનો નથી"
           }
         }
       }
@@ -3452,6 +3741,23 @@
         }
       }
     },
+    "Opens My jeweller's rate today": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज का मेरे ज्वेलर का भाव खोलता है"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આજનો મારા ઝવેરીનો ભાવ ખોલે છે"
+          }
+        }
+      }
+    },
     "Original bill": {
       "extractionState": "manual",
       "localizations": {
@@ -3516,6 +3822,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "માલિક: %@"
+          }
+        }
+      }
+    },
+    "P&L": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लाभ/हानि"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "નફો/નુકસાન"
           }
         }
       }
@@ -3601,6 +3924,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "પેન્ડન્ટ"
+          }
+        }
+      }
+    },
+    "Period": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अवधि"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સમયગાળો"
           }
         }
       }
@@ -4132,6 +4472,23 @@
         }
       }
     },
+    "Scan a bill or add a piece, and it will be filed here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बिल स्कैन करें या गहना जोड़ें, वह यहाँ रखा जाएगा।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બિલ સ્કૅન કરો અથવા દાગીનો ઉમેરો, તે અહીં મુકાશે."
+          }
+        }
+      }
+    },
     "Scan bill": {
       "extractionState": "manual",
       "localizations": {
@@ -4264,6 +4621,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "કિંમતો બતાવો"
+          }
+        }
+      }
+    },
+    "Silver": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चाँदी"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ચાંદી"
           }
         }
       }
@@ -4706,6 +5080,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "ટિપ: કેટલાક ઝવેરી 10 ગ્રામનો ભાવ કહે છે. તેને 10 થી ભાગો."
+          }
+        }
+      }
+    },
+    "Today's rates": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज के भाव"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આજના ભાવ"
           }
         }
       }
@@ -5390,6 +5781,23 @@
         }
       }
     },
+    "Worth today": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज की क़ीमत"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આજની કિંમત"
+          }
+        }
+      }
+    },
     "Wrong password, or the file is damaged.": {
       "extractionState": "manual",
       "localizations": {
@@ -5403,6 +5811,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "પાસવર્ડ ખોટો છે અથવા ફાઇલ બગડેલી છે."
+          }
+        }
+      }
+    },
+    "Years": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साल"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "વર્ષ"
           }
         }
       }
@@ -5437,6 +5862,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "તમારી કુલ સંપત્તિ"
+          }
+        }
+      }
+    },
+    "Your jeweller · today": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके ज्वेलर का · आज"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારા ઝવેરીનો · આજે"
           }
         }
       }
@@ -5577,6 +6019,23 @@
         }
       }
     },
+    "closing": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बंद भाव"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બંધ ભાવ"
+          }
+        }
+      }
+    },
     "e.g. 12 small diamonds, 1 ruby": {
       "extractionState": "manual",
       "localizations": {
@@ -5679,6 +6138,40 @@
         }
       }
     },
+    "opening": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खुला भाव"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ખૂલતો ભાવ"
+          }
+        }
+      }
+    },
+    "worth": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क़ीमत"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કિંમત"
+          }
+        }
+      }
+    },
     "“%@” doesn't look like a 6-character HUID.": {
       "extractionState": "manual",
       "localizations": {
@@ -5692,6 +6185,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "“%@” 6 અક્ષરનો HUID લાગતો નથી."
+          }
+        }
+      }
+    },
+    "≈ %@ at today's rate": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज के भाव पर ≈ %@"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "આજના ભાવે ≈ %@"
+          }
+        }
+      }
+    },
+    "✓ %@ − %@ stones = %@ %@ net": {
+      "extractionState": "manual",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "✓ %1$@ − %2$@ नग = %3$@ %4$@ शुद्ध"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "✓ %1$@ − %2$@ નંગ = %3$@ %4$@ ચોખ્ખું"
           }
         }
       }

@@ -34,6 +34,6 @@ enum Formatters {
     /// For the PDF header: "24K ₹7,650/g · Live rate · updated 2 hours ago".
     static func rateLineForPDF(_ snapshot: RateSnapshot) -> String {
         guard let rates = snapshot.rates else { return String(localized: "No gold rate yet") }
-        return "24K \(IndianMoney.full(rates.perGram24k))/g · \(rateSourceLine(snapshot))"
+        return "24K \(IndianMoney.full(rates.perGram24k))/gm · \(rateSourceLine(snapshot))"
     }
 }
