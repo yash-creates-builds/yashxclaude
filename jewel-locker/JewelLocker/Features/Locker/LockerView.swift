@@ -266,7 +266,9 @@ struct PersonLockerView: View {
                 if pieces.isEmpty {
                     VStack(spacing: 12) {
                         IllustrationView(illustration: .bangles).frame(width: 110, height: 110)
-                        Text("No jewellery for \(member?.name ?? "") yet")
+                        Group {
+                            if let member { Text("No jewellery for \(member.name) yet") } else { Text("No jewellery yet") }
+                        }
                             .font(JLFont.serif(22, .regular, relativeTo: .title3))
                             .foregroundStyle(.ink)
                             .multilineTextAlignment(.center)

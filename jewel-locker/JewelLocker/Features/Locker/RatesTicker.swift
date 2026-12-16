@@ -90,7 +90,7 @@ struct RatesTicker: View {
                 }
             }
             .padding(.vertical, 8)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
             .overlay(alignment: .top) { HairlineDivider() }
             .overlay(alignment: .bottom) { HairlineDivider() }
             .padding(.horizontal, -Metrics.gutter) // full width, edge to edge
@@ -112,22 +112,29 @@ struct RatesTicker: View {
     private var marquee: some View {
         HStack(spacing: 0) {
             row.background(GeometryReader { geometry in
-                Color.clear.onAppear { rowWidth = geometry.size.width; start() }
+                Color.clear
+                    .onAppear { rowWidth = geometry.size.width; start() }
+                    .onChange(of: geometry.size.width) { _, width in rowWidth = width; start() }
             })
-            row
+            row.accessibilityHidden(true) // the second copy is only for the loop
         }
         .fixedSize()
         .offset(x: offset)
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
         .clipped()
-        .onChange(of: rates.snapshot) { _, _ in offset = 0; start() }
+        .onChange(of: rates.snapshot) { _, _ in start() }
     }
 
     private func start() {
         guard rowWidth > 0, !reduceMotion else { return }
-        offset = 0
-        withAnimation(.linear(duration: Double(rowWidth) / 22).repeatForever(autoreverses: false)) {
-            offset = -rowWidth
+        // Jump back to the start without animation, then begin the slow loop on the next run loop.
+        var reset = Transaction()
+        reset.disablesAnimations = true
+        withTransaction(reset) { offset = 0 }
+        DispatchQueue.main.async {
+            withAnimation(.linear(duration: Double(rowWidth) / 22).repeatForever(autoreverses: false)) {
+                offset = -rowWidth
+            }
         }
     }
 
@@ -138,7 +145,7 @@ struct RatesTicker: View {
                     Text(entry.metal).font(.system(size: 11, weight: .medium)).textCase(.uppercase).foregroundStyle(.inkSoft)
                     Text(verbatim: entry.grade).font(.system(size: 11, weight: .semibold)).foregroundStyle(.ink)
                     (Text(verbatim: price(entry.price)).font(JLFont.serif(15, .medium, relativeTo: .subheadline))
-                        + Text(verbatim: " /gm").font(.system(size: 10)).foregroundColor(.inkSoft))
+                        + Text(verbatim: " /gm").font(.system(size: 10)).foregroundColor(Color.inkSoft))
                         .foregroundStyle(.ink)
                         .monospacedDigit()
                     if let change = entry.change, abs(change) >= 0.005 {
