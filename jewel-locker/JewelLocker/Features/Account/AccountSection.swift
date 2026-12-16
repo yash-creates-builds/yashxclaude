@@ -34,7 +34,10 @@ struct AccountSection: View {
         } footer: {
             Text("Your pieces, photos and bills are kept in your own iCloud, so they come back on a new iPhone. Only your Apple ID can see them — not us.")
         }
-        .task { iCloudStatus = try? await CKContainer(identifier: LockerStore.cloudContainerID).accountStatus() }
+        .task {
+            guard LockerStore.cloudKitAvailableInThisBuild else { return }
+            iCloudStatus = try? await CKContainer(identifier: LockerStore.cloudContainerID).accountStatus()
+        }
 
         Section {
             if account.isSignedIn {

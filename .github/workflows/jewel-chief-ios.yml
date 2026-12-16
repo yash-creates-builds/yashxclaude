@@ -48,7 +48,7 @@ jobs:
           echo "Testing on: $SIM"
           xcodebuild test -project JewelLocker.xcodeproj -scheme JewelLocker \
             -destination "platform=iOS Simulator,name=$SIM" \
-            CODE_SIGNING_ALLOWED=NO -quiet
+            CODE_SIGNING_ALLOWED=NO LOCKER_CLOUD_CONTAINER= -quiet
       - name: Show crash reports (if the app crashed)
         if: failure()
         run: |

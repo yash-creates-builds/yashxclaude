@@ -6,13 +6,22 @@ import OSLog
 /// Opens the database. Jewellery, family members and bill pages sync through the user's own
 /// iCloud (CloudKit private database) when iCloud sync is on; the value-history chart stays on this phone.
 enum LockerStore {
-    static let cloudContainerID = Bundle.main.object(forInfoDictionaryKey: "LockerCloudContainer") as? String
-        ?? "iCloud.com.jewelchief.app"
+    static let cloudContainerID = (Bundle.main.object(forInfoDictionaryKey: "LockerCloudContainer") as? String)?
+        .trimmingCharacters(in: .whitespaces) ?? ""
     static let log = Logger(subsystem: Bundle.main.bundleIdentifier ?? "JewelChief", category: "store")
 
     /// Read once at launch. Changing it takes effect the next time the app opens.
     static var iCloudSyncEnabled: Bool {
-        UserDefaults.standard.object(forKey: SettingsKey.iCloudSync) as? Bool ?? true
+        guard cloudKitAvailableInThisBuild else { return false }
+        return UserDefaults.standard.object(forKey: SettingsKey.iCloudSync) as? Bool ?? true
+    }
+
+    /// CloudKit crashes the app (not a catchable error) when the build has no iCloud entitlement —
+    /// unsigned Simulator builds and unit tests. Signed App Store / TestFlight builds always have it.
+    /// CI turns it off by setting LOCKER_CLOUD_CONTAINER to an empty value.
+    static var cloudKitAvailableInThisBuild: Bool {
+        if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil { return false }
+        return !cloudContainerID.isEmpty
     }
 
     private static var syncedModels: [any PersistentModel.Type] { [JewelItem.self, FamilyMember.self, BillPage.self] }

@@ -18,6 +18,8 @@ settings:
     APP_DISPLAY_NAME: "Jewel Chief"
     # Your own reverse-domain ID, the same one you register in App Store Connect (CI passes it in).
     APP_BUNDLE_ID: com.jewelchief.app
+    # iCloud sync container. Leave empty for unsigned Simulator/CI builds (CloudKit crashes without the entitlement).
+    LOCKER_CLOUD_CONTAINER: iCloud.com.jewelchief.app
     SWIFT_EMIT_LOC_STRINGS: YES
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
@@ -87,7 +89,7 @@ targets:
         ITSAppUsesNonExemptEncryption: false
         # iCloud sync: CloudKit tells the app about changes from other devices with silent pushes.
         UIBackgroundModes: [remote-notification]
-        LockerCloudContainer: iCloud.com.jewelchief.app
+        LockerCloudContainer: $(LOCKER_CLOUD_CONTAINER)
         # "Backup file" type, so Files and AirDrop open .jlbackup files with Jewel Chief.
         UTExportedTypeDeclarations:
           - UTTypeIdentifier: com.jewelchief.backup
