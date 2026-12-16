@@ -1,6 +1,7 @@
 import SwiftUI
 import UIKit
 import AVFoundation
+import JewelCore
 
 /// Plain camera for photographing jewellery (bills use the VisionKit document scanner instead).
 /// If camera access was turned off, explains how to turn it back on instead of showing a black screen.

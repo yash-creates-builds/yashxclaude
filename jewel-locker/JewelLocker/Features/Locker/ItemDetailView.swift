@@ -231,7 +231,7 @@ struct ItemDetailView: View {
                             .foregroundStyle(ask == 0 ? Color.ink : Color.sindoor)
                     }
                     Spacer()
-                    NavigationLink(value: LockerRoute.billCheck(item)) {
+                    NavigationLink(value: LockerRoute.billCheck(item.persistentModelID)) {
                         SindoorTag(title: item.lastCheckAskCount == nil ? "Check bill" : "Check again")
                     }
                     .buttonStyle(.plain)
