@@ -1,8 +1,12 @@
-// swift-tools-version: 5.9
+// swift-tools-version: 5.10
 // JewelKit — the app's separate, testable modules.
 // Pure-logic modules (parser, checker, valuation, rates, entitlements) have no UIKit
-// dependency and can be unit-tested on macOS. Camera / Vision / PDF / Face ID modules are iOS-only.
+// dependency and are unit-tested on macOS and Linux. Camera / Vision / PDF / Face ID modules are iOS-only.
 import PackageDescription
+
+/// Complete strict-concurrency checking (Swift 6 data-race diagnostics) while staying in the Swift 5 language
+/// mode, so the app can adopt Swift 6 mode at its own pace.
+let strict: [SwiftSetting] = [.enableExperimentalFeature("StrictConcurrency")]
 
 let package = Package(
     name: "JewelKit",
@@ -21,16 +25,16 @@ let package = Package(
         .library(name: "VaultSecurity", targets: ["VaultSecurity"]),
     ],
     targets: [
-        .target(name: "JewelCore"),
-        .target(name: "BillParser", dependencies: ["JewelCore"]),
-        .target(name: "BillChecker", dependencies: ["JewelCore", "ValuationEngine"]),
-        .target(name: "ValuationEngine", dependencies: ["JewelCore"]),
-        .target(name: "GoldRateService", dependencies: ["JewelCore"]),
-        .target(name: "EntitlementService"),
-        .target(name: "BillScanner"),
-        .target(name: "PhotoStudio"),
-        .target(name: "PDFExporter", dependencies: ["JewelCore"]),
-        .target(name: "VaultSecurity"),
+        .target(name: "JewelCore", swiftSettings: strict),
+        .target(name: "BillParser", dependencies: ["JewelCore"], swiftSettings: strict),
+        .target(name: "BillChecker", dependencies: ["JewelCore", "ValuationEngine"], swiftSettings: strict),
+        .target(name: "ValuationEngine", dependencies: ["JewelCore"], swiftSettings: strict),
+        .target(name: "GoldRateService", dependencies: ["JewelCore"], swiftSettings: strict),
+        .target(name: "EntitlementService", swiftSettings: strict),
+        .target(name: "BillScanner", swiftSettings: strict),
+        .target(name: "PhotoStudio", swiftSettings: strict),
+        .target(name: "PDFExporter", dependencies: ["JewelCore"], swiftSettings: strict),
+        .target(name: "VaultSecurity", swiftSettings: strict),
 
         .testTarget(name: "JewelCoreTests", dependencies: ["JewelCore"]),
         .testTarget(name: "BillParserTests", dependencies: ["BillParser", "JewelCore"]),

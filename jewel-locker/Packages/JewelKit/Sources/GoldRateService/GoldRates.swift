@@ -1,18 +1,22 @@
 import Foundation
 import JewelCore
 
-/// INR per gram. 24K is always present; 22K/18K are kept when the API gives them (for display).
-/// Valuation always uses 24K × purity factor so every number in the app agrees.
+/// INR per gram. `perGram24k` is the 999 reference rate; 22K/18K are kept when the source gives them (for display).
+/// Valuation always uses `perGram24k × purity.factor` (24K factor = 1.0) so every number in the app agrees.
 public struct GoldRates: Codable, Equatable, Sendable {
+    /// User-facing name for rates from the configured market feed. Deliberately neutral (no association names).
+    public static let indicativeSourceName = "Indicative market rate"
+
     public var perGram24k: Double
     public var perGram22k: Double?
     public var perGram18k: Double?
     /// Fine silver (999) per gram, when the source gives it.
     public var perGramSilver999: Double?
+    /// When the source *published* this rate (not when we fetched it).
     public var updatedAt: Date
-    /// Who published the rate, shown in the app: "IBJA", "Your jeweller"…
+    /// Who published the rate, shown in the app: "Indicative market rate", "Your jeweller"…
     public var sourceName: String?
-    /// e.g. "PM" for IBJA's afternoon (closing) rate.
+    /// e.g. "PM" for the afternoon (closing) rate.
     public var session: String?
 
     public init(perGram24k: Double, perGram22k: Double? = nil, perGram18k: Double? = nil, perGramSilver999: Double? = nil,
@@ -26,7 +30,8 @@ public struct GoldRates: Codable, Equatable, Sendable {
         self.session = session
     }
 
-    /// Rate for display. Uses the API's own 22K/18K number when given, else 24K × factor.
+    /// Rate for display. Uses the source's own 22K/18K number when given, else 999 rate × factor
+    /// (24K → the 999 rate itself; it is never multiplied by 0.999).
     public func displayRate(for purity: Purity) -> Double {
         switch purity {
         case .k22: return perGram22k ?? perGram24k * purity.factor
@@ -52,7 +57,7 @@ public enum RateWarning: String, Sendable, Equatable {
     case offline
     /// No API set up in Config.plist — ask the user for their jeweller's rate.
     case notConfigured
-    /// Saved rate is more than a day old.
+    /// The saved rate has missed at least one trading day's update (weekends don't count).
     case stale
 }
 
@@ -70,12 +75,14 @@ public struct RateSnapshot: Sendable, Equatable {
         self.previous = previous
     }
 
+    public var isManual: Bool { source == .manual }
+
     public static let empty = RateSnapshot(rates: nil, source: .none, warnings: [])
 }
 
 /// The user's "My jeweller's rate today". Valid for the calendar day it was entered.
 public struct ManualRate: Codable, Equatable, Sendable {
-    /// Stored as the 24K equivalent so valuation stays consistent.
+    /// Stored as the 999 (24K) equivalent so valuation stays consistent: entered ÷ purity factor (24K → unchanged).
     public var perGram24k: Double
     /// What the user actually typed, and for which purity (to show it back).
     public var enteredRate: Double
