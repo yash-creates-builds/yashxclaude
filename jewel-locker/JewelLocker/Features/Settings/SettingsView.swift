@@ -8,39 +8,38 @@ import VaultSecurity
 struct SettingsView: View {
     @Environment(AppEnvironment.self) private var app
     @Environment(RatesStore.self) private var rates
+    @Environment(LockController.self) private var lock
     @AppStorage(SettingsKey.appLockEnabled) private var lockEnabled = false
     @AppStorage(SettingsKey.hideValues) private var hideValues = false
     @AppStorage(SettingsKey.deductionPercent) private var deduction = ValuationEngine.defaultDeductionPercent
     @State private var showManualRate = false
-    @State private var plusFeature: PlusFeature?
 
     var body: some View {
         NavigationStack {
             List {
-                Section {
-                    SectionHeader(label: "Settings", title: "Your locker")
-                        .listRowBackground(Color.paper)
-                        .listRowSeparator(.hidden)
-                }
-
-                AccountSection()
-
                 Section(header: SettingsHeader(text: "Privacy")) {
                     if AppLock.canLock {
-                        Toggle(isOn: Binding(get: { lockEnabled }, set: { setLock($0) })) {
-                            SettingsLabel(title: "Lock with Face ID", symbol: "faceid")
+                        Toggle(isOn: Binding(get: { lockEnabled }, set: { on in Task { _ = await lock.setEnabled(on) } })) {
+                            VStack(alignment: .leading, spacing: 4) {
+                                SettingsLabel(title: AppLock.availableBiometry.unlockLabel, symbol: AppLock.availableBiometry.symbol)
+                                Text("Locks when you leave the app for more than a minute.")
+                                    .font(.caption)
+                                    .foregroundStyle(.inkSoft)
+                            }
                         }
                     }
                     Toggle(isOn: $hideValues.animation(Motion.standard)) {
                         SettingsLabel(title: "Hide values", symbol: "eye.slash")
                     }
                     VStack(alignment: .leading, spacing: 6) {
-                        SettingsLabel(title: "Everything stays on this phone", symbol: "iphone")
-                        Text("No account, no cloud, no tracking. Photos and bills are stored with iOS data protection.")
+                        SettingsLabel(title: "No tracking, no ads", symbol: "hand.raised")
+                        Text("Your pieces are stored on this iPhone and, if iCloud sync is on, in your own iCloud. We never see them.")
                             .font(.caption)
                             .foregroundStyle(.inkSoft)
                     }
                 }
+
+                AccountSection()
 
                 Section(header: SettingsHeader(text: "Gold rate")) {
                     Button { showManualRate = true } label: {
@@ -71,7 +70,14 @@ struct SettingsView: View {
                             Spacer()
                             Text(verbatim: PercentFormat.percent(deduction, decimals: 0)).foregroundStyle(.sindoor)
                         }
-                        Slider(value: $deduction, in: 0...20, step: 1).tint(.sindoor)
+                        Slider(value: $deduction, in: 0...20, step: 1) {
+                            Text("Resale deduction")
+                        }
+                        .tint(.sindoor)
+                        .accessibilityValue(Text(verbatim: PercentFormat.percent(deduction, decimals: 0)))
+                        Text("What a jeweller usually keeps when buying back old gold.")
+                            .font(.caption)
+                            .foregroundStyle(.inkSoft)
                     }
                 }
 
@@ -79,19 +85,11 @@ struct SettingsView: View {
                     NavigationLink { FamilyMembersView() } label: {
                         SettingsLabel(title: "Family members", symbol: "person.2")
                     }
-                    PlusRow(title: "Family Vault — share with family", symbol: "person.2.badge.key",
-                            feature: .familyVault, gate: app.gate) { plusFeature = .familyVault }
                 }
 
-                Section(header: SettingsHeader(text: "Backup")) {
+                Section(header: SettingsHeader(text: "Backup file")) {
                     NavigationLink { BackupView() } label: {
                         SettingsLabel(title: "Backup file (password protected)", symbol: "lock.doc")
-                    }
-                    PlusRow(title: "iCloud backup", symbol: "icloud", feature: .iCloudBackup, gate: app.gate) {
-                        plusFeature = .iCloudBackup
-                    }
-                    PlusRow(title: "Price alerts", symbol: "bell", feature: .priceAlerts, gate: app.gate) {
-                        plusFeature = .priceAlerts
                     }
                 }
 
@@ -109,14 +107,13 @@ struct SettingsView: View {
                 }
 
                 Section(header: SettingsHeader(text: "About")) {
-                    HStack {
-                        SettingsLabel(title: "Locker Plus", symbol: "sparkle")
-                        Spacer()
-                        (app.gate.isPlus ? Text("Free for everyone right now") : Text("Free plan"))
-                            .font(.caption)
-                            .foregroundStyle(.inkSoft)
+                    Link(destination: Brand.privacyPolicyURL) {
+                        SettingsLabel(title: "Privacy policy", symbol: "doc.text")
                     }
-                    Text("Values are estimates for gold only. Diamonds and stones are not valued. This app does not buy, sell or lend.")
+                    Link(destination: Brand.supportURL) {
+                        SettingsLabel(title: "Help and support", symbol: "questionmark.circle")
+                    }
+                    Text("Values are estimates for gold only, using an indicative market rate. Diamonds and stones are not valued. This is not a certified valuation, and this app does not buy, sell or lend.")
                         .font(.caption)
                         .foregroundStyle(.inkSoft)
                     Text(verbatim: "\(Brand.appName) \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")")
@@ -129,19 +126,10 @@ struct SettingsView: View {
             .background(Color.paper)
             .tint(.sindoor)
             .foregroundStyle(.ink)
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationTitle("Settings")
+            .navigationBarTitleDisplayMode(.large)
             .toolbarBackground(Color.paper, for: .navigationBar)
             .sheet(isPresented: $showManualRate) { ManualRateSheet() }
-            .sheet(item: $plusFeature) { feature in PlusInfoSheet(feature: feature) }
-        }
-    }
-
-    private func setLock(_ on: Bool) {
-        Task {
-            // Confirm it's really the owner before turning the lock on or off.
-            if await AppLock.authenticate(reason: String(localized: "Confirm to change the app lock")) {
-                lockEnabled = on
-            }
         }
     }
 }
@@ -150,9 +138,10 @@ struct SettingsHeader: View {
     let text: LocalizedStringKey
     var body: some View {
         Text(text)
-            .font(JLFont.serif(13, .medium, italic: true, relativeTo: .caption))
-            .tracking(1.8)
+            .font(JLFont.serif(15, .medium, italic: true, relativeTo: .footnote))
+            .tracking(JLFont.script == .latin ? 1.2 : 0)
             .foregroundStyle(.sindoor)
+            .accessibilityAddTraits(.isHeader)
     }
 }
 
@@ -164,32 +153,8 @@ struct SettingsLabel: View {
             Text(title).foregroundStyle(.ink)
         } icon: {
             Image(systemName: symbol)
-                .font(.system(size: 16, weight: .light))
+                .font(.callout.weight(.light))
                 .foregroundStyle(.sindoor)
-        }
-    }
-}
-
-/// A Plus feature row. In v1 everything is unlocked, but iCloud / sharing / alerts are "coming soon".
-struct PlusRow: View {
-    let title: LocalizedStringKey
-    let symbol: String
-    let feature: PlusFeature
-    let gate: FeatureGate
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            HStack {
-                SettingsLabel(title: title, symbol: symbol)
-                Spacer()
-                (gate.isUnlocked(feature) ? Text("Coming soon") : Text("Plus"))
-                    .font(.caption2.weight(.medium))
-                    .foregroundStyle(.sindoor)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 3)
-                    .overlay(RoundedRectangle(cornerRadius: Metrics.corner).stroke(Color.sindoor, lineWidth: 0.5))
-            }
         }
     }
 }

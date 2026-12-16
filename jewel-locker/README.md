@@ -93,10 +93,28 @@ Each "ask" comes with a polite question to say to the jeweller.
 
 ## Privacy
 
-- No account, no cloud, no analytics. Text recognition and cut-outs run on the phone.
+- No account needed (Sign in with Apple is optional), no analytics, no ads. Text recognition and cut-outs run on the phone.
+- iCloud sync (on by default): SwiftData + CloudKit **private** database `iCloud.com.jewelchief.app`. Only the user's Apple ID can read it. Turn off in Settings → iCloud. Value history stays on the phone.
 - SwiftData store folder uses iOS Data Protection.
 - Optional Face ID / passcode lock; app-switcher cover; "hide values" toggle.
 - Backup = one `.jlbackup` file: PBKDF2-SHA256 (310k rounds) → AES-GCM. Lost password = no restore (by design).
+
+---
+
+## Before each App Store release (checklist)
+
+| # | Step | Where |
+|---|---|---|
+| 1 | **Once, and again whenever the data models change:** run the app from Xcode on a device/simulator signed in to iCloud, with launch argument `-initCloudKitSchema` (Scheme → Run → Arguments). This creates the record types in the CloudKit **Development** environment. | Xcode |
+| 2 | CloudKit Console → `iCloud.com.jewelchief.app` → **Deploy Schema Changes** to Production. Without this, sync silently fails for App Store users. | icloud.developer.apple.com |
+| 3 | App ID `com.jewelchief.app` has **iCloud (CloudKit)**, **Push Notifications** and **Sign in with Apple** ticked. | developer.apple.com → Identifiers |
+| 4 | Privacy & support pages are live (GitHub Pages from `/docs`). | repo Settings → Pages |
+| 5 | Bump `MARKETING_VERSION` in `project.yml` for a new App Store version. Build numbers come from CI automatically. | `project.yml` |
+| 6 | Test on a **real iPhone** from TestFlight: scan a bill, add a photo, Face ID lock, export PDF, delete a piece, iCloud sync to a second device. | TestFlight |
+
+Notes:
+- Changing a model after release needs a new `SchemaV2` + a migration stage in `Models/Schema.swift`. With CloudKit you may only **add** optional/defaulted properties — never rename or delete.
+- Sign in with Apple: Apple asks apps to revoke the token when an account is deleted. Jewel Chief keeps no server account (the identifier stays on the phone), so "Delete all my data" signs out locally. If a server is ever added, add token revocation.
 
 ---
 

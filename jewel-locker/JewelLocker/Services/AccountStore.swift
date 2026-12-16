@@ -3,8 +3,9 @@ import Observation
 import AuthenticationServices
 import VaultSecurity
 
-/// Sign in with Apple. We keep only Apple's anonymous user ID (in the Keychain) and the first name
-/// Apple shares the first time. No email, no password, no server.
+/// Optional Sign in with Apple. Nothing in the app needs it (iCloud sync uses the iPhone's own
+/// iCloud account). We keep only Apple's anonymous user ID (in the Keychain) and the first name Apple
+/// shares the first time, to greet the person. No email, no password, no server.
 @Observable
 @MainActor
 final class AccountStore {
@@ -30,7 +31,7 @@ final class AccountStore {
     func handle(_ result: Result<ASAuthorization, Error>) -> Bool {
         guard case .success(let authorization) = result,
               let credential = authorization.credential as? ASAuthorizationAppleIDCredential else { return false }
-        Keychain.set(credential.user, for: Self.userKey)
+        try? Keychain.set(credential.user, for: Self.userKey)
         userID = credential.user
         if let given = credential.fullName?.givenName, !given.isEmpty {
             firstName = given
@@ -42,12 +43,13 @@ final class AccountStore {
     /// If the person stopped using Sign in with Apple for this app (Settings → Apple ID), sign out here too.
     func refreshCredentialState() async {
         guard let userID else { return }
-        let state = await withCheckedContinuation { continuation in
-            ASAuthorizationAppleIDProvider().getCredentialState(forUserID: userID) { state, _ in
-                continuation.resume(returning: state)
+        let state: ASAuthorizationAppleIDProvider.CredentialState? = await withCheckedContinuation { continuation in
+            ASAuthorizationAppleIDProvider().getCredentialState(forUserID: userID) { state, error in
+                continuation.resume(returning: error == nil ? state : nil)
             }
         }
-        if state == .revoked || state == .notFound { signOut() }
+        // Only an explicit "revoked" signs out — a lookup error (e.g. offline) must not.
+        if state == .revoked { signOut() }
     }
 
     func signOut() {

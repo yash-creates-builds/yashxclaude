@@ -3,6 +3,7 @@ import SwiftData
 import PhotosUI
 import JewelCore
 import ValuationEngine
+import PhotoStudio
 
 struct ItemDetailView: View {
     @Bindable var item: JewelItem
@@ -22,6 +23,8 @@ struct ItemDetailView: View {
     @State private var viewingBill: BillPage?
     @State private var showManualRate = false
     @State private var savedTick = 0
+    @State private var photoError = false
+    @State private var isRemoving = false
 
     private var value: Double? { item.value(rate24k: rates.rate24k) }
 
@@ -36,7 +39,7 @@ struct ItemDetailView: View {
                 if !item.notes.isEmpty {
                     VStack(alignment: .leading, spacing: 8) {
                         MiniLabel(text: "Notes")
-                        Text(item.notes).font(.body).foregroundStyle(.ink)
+                        Text(verbatim: item.notes).font(.body).foregroundStyle(.ink)
                     }
                 }
                 Button(role: .destructive) { confirmDelete = true } label: {
@@ -49,7 +52,7 @@ struct ItemDetailView: View {
             .padding(.bottom, 40)
         }
         .background(Color.paper)
-        .navigationBarTitleDisplayMode(.inline)
+        .screenTitle(verbatim: item.name)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button("Edit") { showEdit = true }
@@ -65,19 +68,18 @@ struct ItemDetailView: View {
                 .ignoresSafeArea()
         }
         .confirmationDialog("Remove this piece from your locker?", isPresented: $confirmDelete, titleVisibility: .visible) {
-            Button("Remove", role: .destructive) {
-                modelContext.delete(item)
-                try? modelContext.save()
-                dismiss()
-            }
+            Button("Remove", role: .destructive) { remove() }
         } message: {
             Text("Its photos and bill will be deleted from this phone.")
         }
         .onChange(of: pickerItem) { _, newValue in
             guard let newValue else { return }
             Task {
-                if let data = try? await newValue.loadTransferable(type: Data.self), let image = UIImage(data: data) {
+                if let data = try? await newValue.loadTransferable(type: Data.self),
+                   let image = await Task.detached(operation: { ImageTools.thumbnail(from: data, maxDimension: 2400) }).value {
                     await usePhoto(image)
+                } else {
+                    photoError = true
                 }
                 pickerItem = nil
             }
@@ -86,13 +88,31 @@ struct ItemDetailView: View {
             if celebrate { shimmerNow = true; savedTick += 1 }
         }
         .sensoryFeedback(.success, trigger: savedTick)
+        .alert("Couldn't use that photo", isPresented: $photoError) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Please try another photo.")
+        }
+    }
+
+    /// Leave the screen first, then delete — a deleted piece must never be drawn again.
+    private func remove() {
+        guard !isRemoving else { return }
+        isRemoving = true
+        let context = modelContext
+        let target = item
+        dismiss()
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(450))
+            context.delete(target)
+            context.saveOrLog("removing a piece")
+        }
     }
 
     // MARK: Sections
 
     private var hero: some View {
-        StudioTile(cutout: item.cutoutImage(maxDimension: 1200), photo: item.photoImage(maxDimension: 1200),
-                   tileIndex: item.tileIndex, placeholder: item.type.illustration, shimmer: shimmerNow)
+        ItemStudioTile(item: item, maxDimension: 1200, shimmer: shimmerNow)
             .overlay {
                 if isProcessingPhoto {
                     VStack(spacing: 10) {
@@ -111,9 +131,9 @@ struct ItemDetailView: View {
                     }
                 } label: {
                     Image(systemName: item.photoData == nil ? "camera" : "camera.rotate")
-                        .font(.system(size: 17, weight: .light))
+                        .font(.body.weight(.light))
                         .foregroundStyle(.sindoor)
-                        .padding(10)
+                        .frame(width: 44, height: 44)
                         .background(Circle().fill(Color.paper))
                         .overlay(Circle().stroke(Color.goldHairline, lineWidth: Metrics.hairline))
                 }
@@ -125,8 +145,8 @@ struct ItemDetailView: View {
 
     private var titleBlock: some View {
         VStack(alignment: .leading, spacing: 8) {
-            MiniLabel(text: LocalizedStringKey(item.type.localizedName))
-            Text(item.name)
+            MiniLabel(verbatim: item.type.localizedName)
+            Text(verbatim: item.name)
                 .font(JLFont.serif(36, .regular, relativeTo: .largeTitle))
                 .foregroundStyle(.ink)
                 .fixedSize(horizontal: false, vertical: true)
@@ -192,13 +212,13 @@ struct ItemDetailView: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 4) {
                         ForEach(Array(pages.enumerated()), id: \.element.uuid) { index, page in
-                            if let image = page.image(maxDimension: 600) {
-                                Button { viewingBill = page } label: {
-                                    BillPaperCard(image: image, rotation: index.isMultiple(of: 2) ? -2.2 : 1.6)
-                                        .frame(width: 170, height: 220)
-                                }
-                                .buttonStyle(.plain)
+                            Button { viewingBill = page } label: {
+                                BillPageThumbnail(page: page, rotation: index.isMultiple(of: 2) ? -2.2 : 1.6,
+                                                  label: Text("Bill page \(index + 1) of \(pages.count)"))
+                                    .frame(width: 170, height: 220)
                             }
+                            .buttonStyle(.plain)
+                            .accessibilityHint(Text("Opens the bill full screen"))
                         }
                     }
                 }
@@ -244,7 +264,7 @@ struct ItemDetailView: View {
         item.photoData = result.photo
         item.cutoutData = result.cutout
         item.updatedAt = .now
-        try? modelContext.save()
+        modelContext.saveOrLog("saving a photo")
         isProcessingPhoto = false
         shimmerNow = false
         try? await Task.sleep(for: .milliseconds(50))
@@ -253,26 +273,85 @@ struct ItemDetailView: View {
     }
 }
 
-/// Full-screen view of one bill page, pinch to zoom.
+/// Full-screen view of one bill page: pinch or double-tap to zoom (a real zooming scroll view).
 struct BillViewer: View {
     let page: BillPage
     @Environment(\.dismiss) private var dismiss
-    @State private var scale: CGFloat = 1
+    @State private var image: UIImage?
 
     var body: some View {
         NavigationStack {
-            ScrollView([.horizontal, .vertical]) {
-                if let image = UIImage(data: page.imageData) {
-                    Image(uiImage: image)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: UIScreen.main.bounds.width * scale)
-                        .gesture(MagnifyGesture().onChanged { scale = min(max($0.magnification, 1), 4) })
+            Group {
+                if let image {
+                    ZoomableImage(image: image)
+                        .accessibilityLabel(Text("Bill photo"))
+                } else {
+                    ProgressView()
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color.paper)
+            .navigationTitle("Bill")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+            }
+        }
+        .task(id: page.uuid) {
+            image = await ImageCache.shared.image(for: page.imageData, key: "bill-full-\(page.uuid.uuidString)", maxDimension: 2400)
+        }
+    }
+}
+
+/// UIScrollView-backed zoom: keeps the zoom level between pinches, double-tap toggles 1× / 2.5×.
+struct ZoomableImage: UIViewRepresentable {
+    let image: UIImage
+
+    func makeUIView(context: Context) -> UIScrollView {
+        let scroll = UIScrollView()
+        scroll.minimumZoomScale = 1
+        scroll.maximumZoomScale = 5
+        scroll.delegate = context.coordinator
+        scroll.showsHorizontalScrollIndicator = false
+        scroll.showsVerticalScrollIndicator = false
+        let imageView = UIImageView(image: image)
+        imageView.contentMode = .scaleAspectFit
+        imageView.translatesAutoresizingMaskIntoConstraints = false
+        scroll.addSubview(imageView)
+        NSLayoutConstraint.activate([
+            imageView.widthAnchor.constraint(equalTo: scroll.frameLayoutGuide.widthAnchor),
+            imageView.heightAnchor.constraint(equalTo: scroll.frameLayoutGuide.heightAnchor),
+            imageView.leadingAnchor.constraint(equalTo: scroll.contentLayoutGuide.leadingAnchor),
+            imageView.trailingAnchor.constraint(equalTo: scroll.contentLayoutGuide.trailingAnchor),
+            imageView.topAnchor.constraint(equalTo: scroll.contentLayoutGuide.topAnchor),
+            imageView.bottomAnchor.constraint(equalTo: scroll.contentLayoutGuide.bottomAnchor),
+        ])
+        context.coordinator.imageView = imageView
+        let doubleTap = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.doubleTapped(_:)))
+        doubleTap.numberOfTapsRequired = 2
+        scroll.addGestureRecognizer(doubleTap)
+        return scroll
+    }
+
+    func updateUIView(_ scroll: UIScrollView, context: Context) {
+        context.coordinator.imageView?.image = image
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
+    final class Coordinator: NSObject, UIScrollViewDelegate {
+        weak var imageView: UIImageView?
+
+        func viewForZooming(in scrollView: UIScrollView) -> UIView? { imageView }
+
+        @objc func doubleTapped(_ gesture: UITapGestureRecognizer) {
+            guard let scroll = gesture.view as? UIScrollView else { return }
+            if scroll.zoomScale > 1 {
+                scroll.setZoomScale(1, animated: true)
+            } else {
+                let point = gesture.location(in: imageView)
+                let size = CGSize(width: scroll.bounds.width / 2.5, height: scroll.bounds.height / 2.5)
+                scroll.zoom(to: CGRect(origin: CGPoint(x: point.x - size.width / 2, y: point.y - size.height / 2), size: size), animated: true)
             }
         }
     }

@@ -18,6 +18,7 @@ struct JourneyStrip: View {
     ]
 
     @State private var appeared = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
@@ -37,14 +38,14 @@ struct JourneyStrip: View {
                     }
                     .frame(width: 96)
                     .opacity(appeared ? 1 : 0)
-                    .offset(y: appeared ? 0 : 8)
-                    .animation(Motion.standard.delay(Double(step.id) * 0.12), value: appeared)
+                    .offset(y: appeared || reduceMotion ? 0 : 8)
+                    .animation(reduceMotion ? nil : Motion.standard.delay(Double(step.id) * 0.12), value: appeared)
 
                     if step.id < Self.steps.count - 1 {
                         JourneyArrow()
                             .frame(width: 30, height: 64)
                             .opacity(appeared ? 1 : 0)
-                            .animation(Motion.standard.delay(Double(step.id) * 0.12 + 0.06), value: appeared)
+                            .animation(reduceMotion ? nil : Motion.standard.delay(Double(step.id) * 0.12 + 0.06), value: appeared)
                     }
                 }
             }

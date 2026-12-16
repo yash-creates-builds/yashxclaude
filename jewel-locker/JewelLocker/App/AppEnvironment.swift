@@ -9,6 +9,7 @@ import GoldRateService
 final class AppEnvironment {
     let rates: RatesStore
     let account = AccountStore()
+    let lock = LockController()
     let entitlements: EntitlementProviding
 
     var gate: FeatureGate { entitlements.gate }
@@ -27,5 +28,5 @@ enum SettingsKey {
     static let appLockEnabled = "appLockEnabled"
     static let deductionPercent = "deductionPercent"
     static let proofExportCount = "proofExportCount"
-    static let lastCloudBackup = "lastCloudBackup"
+    static let iCloudSync = "iCloudSync"
 }

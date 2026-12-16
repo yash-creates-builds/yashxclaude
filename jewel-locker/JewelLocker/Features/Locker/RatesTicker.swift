@@ -9,6 +9,8 @@ import GoldRateService
 struct RatesTicker: View {
     @Environment(RatesStore.self) private var rates
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var showManual = false
     @State private var rowWidth: CGFloat = 0
     @State private var offset: CGFloat = 0
@@ -57,8 +59,7 @@ struct RatesTicker: View {
             HStack(alignment: .firstTextBaseline) {
                 Text("Today's rates")
                     .font(JLFont.serif(12, .medium, italic: true, relativeTo: .caption))
-                    .textCase(.uppercase)
-                    .tracking(1.8)
+                    .catalogueCase(tracking: 1.8)
                     .foregroundStyle(.sindoor)
                 Spacer()
                 if rates.isRefreshing { ProgressView().controlSize(.mini) }
@@ -67,36 +68,38 @@ struct RatesTicker: View {
                         Circle().fill(Color.sindoor).frame(width: 6, height: 6)
                         Text(verbatim: sourceLine)
                     }
-                    .font(.caption2)
+                    .font(.caption)
                     .foregroundStyle(.inkSoft)
                 }
             }
 
-            Group {
-                if entries.isEmpty {
-                    Button { showManual = true } label: {
+            Button { showManual = true } label: {
+                Group {
+                    if entries.isEmpty {
                         HStack {
                             Text("Add today's gold rate to see values").font(.subheadline).foregroundStyle(.ink)
                             Spacer()
-                            Image(systemName: "chevron.right").font(.system(size: 12, weight: .light)).foregroundStyle(.inkSoft)
+                            Image(systemName: "chevron.right").font(.footnote.weight(.light)).foregroundStyle(.inkSoft)
                         }
                         .padding(.horizontal, Metrics.gutter)
+                    } else if isStatic {
+                        // Reduce Motion, VoiceOver or very large text: a still, wrapping list.
+                        FlowLayout(spacing: 6) { cells }
+                            .padding(.horizontal, Metrics.gutter - 12)
+                    } else {
+                        marquee
                     }
-                    .buttonStyle(.plain)
-                } else if reduceMotion {
-                    ScrollView(.horizontal, showsIndicators: false) { row }
-                } else {
-                    marquee
                 }
+                .padding(.vertical, 8)
+                .frame(minWidth: 0, maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .overlay(alignment: .top) { HairlineDivider() }
+                .overlay(alignment: .bottom) { HairlineDivider() }
+                .contentShape(Rectangle())
             }
-            .padding(.vertical, 8)
-            .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
-            .overlay(alignment: .top) { HairlineDivider() }
-            .overlay(alignment: .bottom) { HairlineDivider() }
+            .buttonStyle(.plain)
             .padding(.horizontal, -Metrics.gutter) // full width, edge to edge
-            .contentShape(Rectangle())
-            .onTapGesture { showManual = true }
-            .accessibilityElement(children: .combine)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(accessibilitySummary)
             .accessibilityHint(Text("Opens My jeweller's rate today"))
 
             if rates.snapshot.warnings.contains(.offline) || rates.snapshot.warnings.contains(.stale) {
@@ -106,6 +109,21 @@ struct RatesTicker: View {
             }
         }
         .sheet(isPresented: $showManual) { ManualRateSheet() }
+    }
+
+    private var isStatic: Bool { reduceMotion || voiceOver || typeSize.isAccessibilitySize }
+
+    private var accessibilitySummary: Text {
+        guard !entries.isEmpty else { return Text("Add today's gold rate to see values") }
+        let parts = entries.map { entry -> String in
+            var line = "\(entry.grade) \(IndianMoney.spoken(entry.price))"
+            if let change = entry.change, abs(change) >= 0.005 {
+                line += ", " + (change >= 0 ? String(localized: "up \(IndianMoney.spoken(abs(change)))")
+                                            : String(localized: "down \(IndianMoney.spoken(abs(change)))"))
+            }
+            return line
+        }
+        return Text("Today's rates per gram: \(parts.joined(separator: "; "))")
     }
 
     /// Two copies of the row side by side, sliding left forever; when the first copy has gone, it starts again.
@@ -123,44 +141,50 @@ struct RatesTicker: View {
         .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
         .clipped()
         .onChange(of: rates.snapshot) { _, _ in start() }
+        .onDisappear { stop() }
     }
 
+    /// Starts (or restarts) the slow loop. Stops when the ticker leaves the screen.
     private func start() {
-        guard rowWidth > 0, !reduceMotion else { return }
-        // Jump back to the start without animation, then begin the slow loop on the next run loop.
-        var reset = Transaction()
-        reset.disablesAnimations = true
-        withTransaction(reset) { offset = 0 }
-        DispatchQueue.main.async {
+        guard rowWidth > 0, !isStatic else { return }
+        stop()
+        Task { @MainActor in
             withAnimation(.linear(duration: Double(rowWidth) / 22).repeatForever(autoreverses: false)) {
                 offset = -rowWidth
             }
         }
     }
 
+    private func stop() {
+        var reset = Transaction()
+        reset.disablesAnimations = true
+        withTransaction(reset) { offset = 0 }
+    }
+
     private var row: some View {
-        HStack(spacing: 0) {
-            ForEach(entries) { entry in
-                HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text(entry.metal).font(.system(size: 11, weight: .medium)).textCase(.uppercase).foregroundStyle(.inkSoft)
-                    Text(verbatim: entry.grade).font(.system(size: 11, weight: .semibold)).foregroundStyle(.ink)
-                    (Text(verbatim: price(entry.price)).font(JLFont.serif(15, .medium, relativeTo: .subheadline))
-                        + Text(verbatim: " /gm").font(.system(size: 10)).foregroundColor(Color.inkSoft))
-                        .foregroundStyle(.ink)
-                        .monospacedDigit()
-                    if let change = entry.change, abs(change) >= 0.005 {
-                        Text(verbatim: "\(change >= 0 ? "▲" : "▼") \(price(abs(change)))")
-                            .font(.system(size: 11, weight: .semibold))
-                            .foregroundStyle(change >= 0 ? Color.rateUp : Color.rateDown)
-                    }
-                }
-                .padding(.horizontal, 12)
-                .overlay(alignment: .leading) {
-                    Rectangle().fill(Color.goldHairline).frame(width: 0.75, height: 14)
+        HStack(spacing: 0) { cells }.fixedSize()
+    }
+
+    @ViewBuilder private var cells: some View {
+        ForEach(entries) { entry in
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Text(entry.metal).font(.caption.weight(.medium)).catalogueCase(tracking: 0.6).foregroundStyle(.inkSoft)
+                Text(verbatim: entry.grade).font(.caption.weight(.semibold)).foregroundStyle(.ink)
+                (Text(verbatim: price(entry.price)).font(JLFont.serif(15, .medium, relativeTo: .subheadline))
+                    + Text(" /gm").font(.caption2).foregroundColor(Color.inkSoft))
+                    .foregroundStyle(.ink)
+                    .monospacedDigit()
+                if let change = entry.change, abs(change) >= 0.005 {
+                    Text(verbatim: "\(change >= 0 ? "▲" : "▼") \(price(abs(change)))")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(change >= 0 ? Color.rateUp : Color.rateDown)
                 }
             }
+            .padding(.horizontal, 12)
+            .overlay(alignment: .leading) {
+                Rectangle().fill(Color.goldHairline).frame(width: 0.75, height: 14)
+            }
         }
-        .fixedSize()
     }
 
     private func price(_ value: Double) -> String {

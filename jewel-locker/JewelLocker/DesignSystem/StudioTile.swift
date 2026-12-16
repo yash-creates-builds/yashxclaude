@@ -40,6 +40,7 @@ struct StudioTile: View {
 struct BillPaperCard: View {
     let image: UIImage
     var rotation: Double = -2.2
+    var label: Text = Text("Bill photo")
 
     var body: some View {
         Image(uiImage: image)
@@ -51,6 +52,6 @@ struct BillPaperCard: View {
             .shadow(color: .black.opacity(0.08), radius: 6, x: 0, y: 4)
             .rotationEffect(.degrees(rotation))
             .padding(10)
-            .accessibilityLabel(Text("Bill photo"))
+            .accessibilityLabel(label)
     }
 }

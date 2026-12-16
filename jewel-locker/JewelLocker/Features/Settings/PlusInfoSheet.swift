@@ -1,7 +1,7 @@
 import SwiftUI
 import EntitlementService
 
-/// Explains Locker Plus. No purchase screen in v1 (StoreKit comes in phase 2).
+/// Shown only if the free-tier limit is switched on (it is off in v1). No purchase screen in v1.
 struct PlusInfoSheet: View {
     let feature: PlusFeature
     @Environment(\.dismiss) private var dismiss
@@ -15,17 +15,6 @@ struct PlusInfoSheet: View {
                         .font(.body)
                         .foregroundStyle(.ink)
                         .fixedSize(horizontal: false, vertical: true)
-                    VStack(alignment: .leading, spacing: 12) {
-                        bullet("Unlimited pieces")
-                        bullet("Encrypted iCloud backup and restore")
-                        bullet("Family Vault — share with family")
-                        bullet("Unlimited proof PDFs and insurance reports")
-                        bullet("Price alerts when your gold is worth more")
-                    }
-                    .hairlineCard()
-                    Text("Right now everything in the app is free.")
-                        .font(.footnote)
-                        .foregroundStyle(.inkSoft)
                     Button("OK") { dismiss() }.buttonStyle(.sindoor(.large))
                 }
                 .pageStyle()
@@ -48,18 +37,6 @@ struct PlusInfoSheet: View {
     }
 
     private var message: LocalizedStringKey {
-        switch feature {
-        case .iCloudBackup, .familyVault, .priceAlerts:
-            "This is coming soon. Until then, use the password-protected backup file in Settings."
-        default:
-            "This is part of Locker Plus."
-        }
-    }
-
-    private func bullet(_ text: LocalizedStringKey) -> some View {
-        HStack(alignment: .top, spacing: 10) {
-            Image(systemName: "sparkle").font(.system(size: 12, weight: .light)).foregroundStyle(.sindoor).padding(.top, 3)
-            Text(text).font(.subheadline).foregroundStyle(.ink)
-        }
+        "This is part of Locker Plus, which isn't available yet. Everything you can see in the app is free."
     }
 }

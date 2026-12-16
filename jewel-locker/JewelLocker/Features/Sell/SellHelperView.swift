@@ -17,6 +17,8 @@ struct SellHelperView: View {
     @State private var exported: ExportedFile?
     @State private var plusFeature: PlusFeature?
     @State private var isExporting = false
+    @State private var exportFailed = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var chosen: [JewelItem] { items.filter { selected.contains($0.uuid) } }
 
@@ -46,13 +48,12 @@ struct SellHelperView: View {
                 .padding(.bottom, chosen.isEmpty ? 40 : 230)
             }
             .background(Color.paper)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(Color.paper, for: .navigationBar)
+            .screenTitle("Sell or exchange")
             .toolbar {
                 if !items.isEmpty {
                     ToolbarItem(placement: .topBarTrailing) {
                         Button {
-                            withAnimation(Motion.standard) {
+                            withAnimation(reduceMotion ? nil : Motion.standard) {
                                 selected = selected.count == items.count ? [] : Set(items.map(\.uuid))
                             }
                         } label: {
@@ -64,9 +65,16 @@ struct SellHelperView: View {
             .safeAreaInset(edge: .bottom) {
                 if !chosen.isEmpty { summaryPanel.transition(.move(edge: .bottom).combined(with: .opacity)) }
             }
-            .animation(Motion.standard, value: chosen.isEmpty)
+            .animation(reduceMotion ? nil : Motion.standard, value: chosen.isEmpty)
             .sensoryFeedback(.selection, trigger: selected)
-            .sheet(item: $exported) { file in ProofPreview(file: file) }
+            .sheet(item: $exported, onDismiss: cleanUpExport) { file in
+                ProofPreview(file: file) { exportCount += 1 }
+            }
+            .alert("Couldn't make the PDF", isPresented: $exportFailed) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Please try again. If it keeps happening, try with fewer pieces.")
+            }
             .sheet(item: $plusFeature) { feature in PlusInfoSheet(feature: feature) }
         }
     }
@@ -80,8 +88,7 @@ struct SellHelperView: View {
             HStack(alignment: .firstTextBaseline) {
                 Text("\(chosen.count) selected")
                     .font(JLFont.serif(15, .medium, italic: true, relativeTo: .caption))
-                    .textCase(.uppercase)
-                    .tracking(1.6)
+                    .catalogueCase(tracking: 1.6)
                     .opacity(0.85)
                 Spacer()
                 Text("\(billCount) with bills").font(.caption).opacity(0.85)
@@ -96,20 +103,21 @@ struct SellHelperView: View {
                 Text("after deduction")
             }
             .font(.subheadline)
-            HStack(spacing: 10) {
+            FlowLayout(spacing: 10) {
                 Button { export(.proof) } label: {
                     Label("Proof PDF", systemImage: "doc.richtext")
                 }
                 .buttonStyle(InverseButtonStyle())
                 Button { export(.insurance) } label: {
-                    Label("Insurance report", systemImage: "shield.lefthalf.filled")
+                    Label("Insurance summary", systemImage: "shield.lefthalf.filled")
                 }
                 .buttonStyle(InverseOutlineButtonStyle())
+                if isExporting { ProgressView().tint(.onSindoor) }
             }
             .disabled(isExporting || !rates.hasRate)
             .padding(.top, 4)
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(.onSindoor)
         .padding(.horizontal, Metrics.gutter)
         .padding(.vertical, 18)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -121,17 +129,25 @@ struct SellHelperView: View {
         let gate = app.gate
         if kind == .insurance && !gate.isUnlocked(.insuranceReport) { plusFeature = .insuranceReport; return }
         if !gate.canExportProof(exportedSoFar: exportCount) { plusFeature = .unlimitedProofPDFs; return }
-        guard let rate = rates.rate24k else { return }
+        guard let rate = rates.rate24k, !isExporting else { return }
         isExporting = true
-        do {
-            let url = try ProofBuilder.makePDF(kind: kind, items: chosen, rate24k: rate, deduction: deduction,
-                                               snapshot: rates.snapshot)
-            exportCount += 1
-            exported = ExportedFile(url: url)
-        } catch {
-            exported = nil
+        let pieces = chosen
+        Task {
+            defer { isExporting = false }
+            do {
+                let url = try await ProofBuilder.makePDF(kind: kind, items: pieces, rate24k: rate, deduction: deduction,
+                                                         snapshot: rates.snapshot)
+                exported = ExportedFile(url: url)
+            } catch {
+                exportFailed = true
+            }
         }
-        isExporting = false
+    }
+
+    /// The PDF holds bill photos — don't leave copies lying in the temp folder.
+    private func cleanUpExport() {
+        guard let url = exported?.url else { return }
+        try? FileManager.default.removeItem(at: url)
     }
 }
 
@@ -154,13 +170,14 @@ struct SelectableRow: View {
         Button(action: toggle) {
             HStack(spacing: 14) {
                 Image(systemName: isSelected ? "checkmark.square.fill" : "square")
-                    .font(.system(size: 22, weight: .light))
+                    .font(.title2.weight(.light))
                     .foregroundStyle(.sindoor)
-                StudioTile(cutout: item.cutoutImage(maxDimension: 200), photo: item.photoImage(maxDimension: 200),
-                           tileIndex: item.tileIndex, placeholder: item.type.illustration)
+                    .accessibilityHidden(true)
+                ItemStudioTile(item: item, maxDimension: 200)
                     .frame(width: 58, height: 58)
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(item.name)
+                    Text(verbatim: item.name)
                         .font(JLFont.serif(19, .medium, relativeTo: .headline))
                         .foregroundStyle(.ink)
                         .lineLimit(1)
@@ -189,7 +206,8 @@ struct InverseButtonStyle: ButtonStyle {
             .foregroundStyle(.sindoor)
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
-            .background(RoundedRectangle(cornerRadius: Metrics.corner).fill(Color.white))
+            .frame(minHeight: 44)
+            .background(RoundedRectangle(cornerRadius: Metrics.corner).fill(Color.onSindoor))
             .opacity(configuration.isPressed ? 0.8 : 1)
     }
 }
@@ -198,10 +216,11 @@ struct InverseOutlineButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.system(.subheadline, weight: .medium))
-            .foregroundStyle(.white)
+            .foregroundStyle(.onSindoor)
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
-            .overlay(RoundedRectangle(cornerRadius: Metrics.corner).stroke(Color.white, lineWidth: 0.75))
+            .frame(minHeight: 44)
+            .overlay(RoundedRectangle(cornerRadius: Metrics.corner).stroke(Color.onSindoor, lineWidth: 0.75))
             .opacity(configuration.isPressed ? 0.7 : 1)
     }
 }
@@ -209,17 +228,20 @@ struct InverseOutlineButtonStyle: ButtonStyle {
 /// PDF preview + share.
 struct ProofPreview: View {
     let file: ExportedFile
+    /// Called when the person taps Share — that's when a proof counts as used.
+    var onShare: () -> Void = {}
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
             PDFKitView(url: file.url)
                 .background(Color.paper)
-                .navigationBarTitleDisplayMode(.inline)
+                .screenTitle("Preview")
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } }
                     ToolbarItem(placement: .topBarTrailing) {
                         ShareLink(item: file.url) { Label("Share", systemImage: "square.and.arrow.up") }
+                            .simultaneousGesture(TapGesture().onEnded(onShare))
                     }
                 }
         }

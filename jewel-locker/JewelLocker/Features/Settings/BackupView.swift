@@ -5,6 +5,11 @@ import VaultSecurity
 import JewelCore
 
 /// Password-protected (AES-GCM) backup file the user can save to Files, AirDrop or email to themselves.
+extension UTType {
+    /// Declared in Info.plist (UTExportedTypeDeclarations), so Files and AirDrop open it with this app.
+    static let jewelChiefBackup = UTType(exportedAs: "com.jewelchief.backup", conformingTo: .data)
+}
+
 struct BackupView: View {
     @Environment(\.modelContext) private var modelContext
     @State private var password = ""
@@ -14,6 +19,7 @@ struct BackupView: View {
     @State private var importData: Data?
     @State private var importPassword = ""
     @State private var message: String?
+    @State private var isError = false
     @State private var isWorking = false
 
     private var canExport: Bool { password.count >= 6 && password == confirm }
@@ -66,9 +72,13 @@ struct BackupView: View {
 
                 if isWorking { ProgressView().frame(maxWidth: .infinity) }
                 if let message {
-                    Text(verbatim: message)
+                    Label {
+                        Text(verbatim: message)
+                    } icon: {
+                        Image(systemName: isError ? "exclamationmark.triangle" : "checkmark.circle")
+                    }
                         .font(.subheadline)
-                        .foregroundStyle(.sindoor)
+                        .foregroundStyle(isError ? Color.sindoor : Color.ink)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -76,13 +86,31 @@ struct BackupView: View {
             .padding(.vertical, 8)
         }
         .background(Color.paper)
-        .fileImporter(isPresented: $showImporter, allowedContentTypes: [.data]) { result in
+        .navigationTitle("Backup file")
+        .fileImporter(isPresented: $showImporter, allowedContentTypes: [.jewelChiefBackup, .data]) { result in
             guard case .success(let url) = result else { return }
-            let scoped = url.startAccessingSecurityScopedResource()
-            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-            importData = try? Data(contentsOf: url)
-            if importData == nil { message = String(localized: "Couldn't open that file.") }
+            Task {
+                let data = await Task.detached(priority: .userInitiated) { () -> Data? in
+                    let scoped = url.startAccessingSecurityScopedResource()
+                    defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+                    return try? Data(contentsOf: url)
+                }.value
+                importData = data
+                if data == nil { show(String(localized: "Couldn't open that file."), error: true) }
+            }
         }
+        .onDisappear(perform: removeExportFile)
+    }
+
+    private func show(_ text: String, error: Bool) {
+        message = text
+        isError = error
+    }
+
+    /// The decrypted-then-encrypted file holds private data: don't leave it in the temp folder.
+    private func removeExportFile() {
+        if let exportURL { try? FileManager.default.removeItem(at: exportURL) }
+        exportURL = nil
     }
 
     @MainActor
@@ -90,25 +118,29 @@ struct BackupView: View {
         isWorking = true
         message = nil
         defer { isWorking = false }
+        removeExportFile()
         do {
+            // Reading the models happens here (main actor); encoding and encryption run in the background.
             let archive = try BackupArchive.make(from: modelContext)
-            let encoder = JSONEncoder()
-            encoder.dateEncodingStrategy = .iso8601
-            let plain = try encoder.encode(archive)
             let pass = password
-            // Key derivation is deliberately slow — keep it off the main thread.
-            let sealed = try await Task.detached(priority: .userInitiated) {
-                try BackupCrypto.encrypt(plain, password: pass)
-            }.value
             let stamp = Date.now.formatted(.iso8601.year().month().day())
-            let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(Brand.appName.replacingOccurrences(of: " ", with: ""))-backup-\(stamp).jlbackup")
-            try sealed.write(to: url, options: [.atomic, .completeFileProtection])
+            let name = "\(Brand.appName.replacingOccurrences(of: " ", with: ""))-backup-\(stamp).jlbackup"
+            let url = try await Task.detached(priority: .userInitiated) {
+                let encoder = JSONEncoder()
+                encoder.dateEncodingStrategy = .iso8601
+                let sealed = try BackupCrypto.encrypt(try encoder.encode(archive), password: pass)
+                let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+                try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+                let url = folder.appending(path: name)
+                try sealed.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+                return url
+            }.value
             exportURL = url
             password = ""
             confirm = ""
-            message = String(localized: "Backup ready. Save it to Files or send it to yourself.")
+            show(String(localized: "Backup ready. Save it to Files or send it to yourself."), error: false)
         } catch {
-            message = String(localized: "Couldn't create the backup. Please try again.")
+            show(String(localized: "Couldn't create the backup. Please try again."), error: true)
         }
     }
 
@@ -120,22 +152,24 @@ struct BackupView: View {
         Task {
             defer { isWorking = false }
             do {
-                let plain = try await Task.detached(priority: .userInitiated) {
-                    try BackupCrypto.decrypt(data, password: pass)
+                let archive = try await Task.detached(priority: .userInitiated) {
+                    let plain = try BackupCrypto.decrypt(data, password: pass)
+                    let decoder = JSONDecoder()
+                    decoder.dateDecodingStrategy = .iso8601
+                    return try decoder.decode(BackupArchive.self, from: plain)
                 }.value
-                let decoder = JSONDecoder()
-                decoder.dateDecodingStrategy = .iso8601
-                let archive = try decoder.decode(BackupArchive.self, from: plain)
                 let added = try archive.restore(into: modelContext)
-                message = String(localized: "Restored \(added) pieces.")
+                show(String(localized: "Restored \(added) pieces."), error: false)
                 importData = nil
                 importPassword = ""
             } catch BackupCrypto.CryptoError.wrongPasswordOrDamaged {
-                message = String(localized: "Wrong password, or the file is damaged.")
+                show(String(localized: "Wrong password, or the file is damaged."), error: true)
             } catch BackupCrypto.CryptoError.notABackup {
-                message = String(localized: "This isn't a backup file from this app.")
+                show(String(localized: "This isn't a backup file from this app."), error: true)
+            } catch BackupArchive.ArchiveError.newerVersion {
+                show(String(localized: "This backup was made by a newer version of the app. Please update the app first."), error: true)
             } catch {
-                message = String(localized: "Couldn't restore this backup.")
+                show(String(localized: "Couldn't restore this backup."), error: true)
             }
         }
     }

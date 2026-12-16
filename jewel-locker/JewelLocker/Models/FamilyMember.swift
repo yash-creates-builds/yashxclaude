@@ -1,24 +1,29 @@
 import Foundation
 import SwiftData
 
-@Model
-final class FamilyMember {
-    @Attribute(.unique) var uuid: UUID
-    var name: String
-    var relationRaw: String
-    var sortOrder: Int
-    var createdAt: Date
+extension SchemaV1 {
+    /// Someone in the family the jewellery belongs to.
+    @Model
+    final class FamilyMember {
+        var uuid: UUID = UUID()
+        var name: String = ""
+        var relationRaw: String = Relation.other.rawValue
+        var sortOrder: Int = 0
+        var createdAt: Date = Date()
 
-    @Relationship(deleteRule: .nullify, inverse: \JewelItem.owner)
-    var items: [JewelItem] = []
+        @Relationship(deleteRule: .nullify, inverse: \JewelItem.owner)
+        var ownedItems: [JewelItem]?
 
-    init(name: String, relation: Relation, sortOrder: Int) {
-        uuid = UUID()
-        self.name = name
-        relationRaw = relation.rawValue
-        self.sortOrder = sortOrder
-        createdAt = .now
+        init(name: String, relation: Relation, sortOrder: Int) {
+            self.name = name
+            relationRaw = relation.rawValue
+            self.sortOrder = sortOrder
+        }
     }
+}
+
+extension FamilyMember {
+    var items: [JewelItem] { ownedItems ?? [] }
 
     var relation: Relation {
         get { Relation(rawValue: relationRaw) ?? .other }

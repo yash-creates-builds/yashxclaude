@@ -1,22 +1,42 @@
 import SwiftUI
 import SwiftData
+import CloudKit
 import AuthenticationServices
 
-/// Settings → Your account: who is signed in, the iCloud backup, sign out and delete account.
+/// Settings → iCloud and account: iCloud sync status, optional Sign in with Apple, delete all data.
 struct AccountSection: View {
     @Environment(AccountStore.self) private var account
     @Environment(\.modelContext) private var modelContext
     @Environment(\.colorScheme) private var colorScheme
-    @AppStorage(SettingsKey.lastCloudBackup) private var lastBackup: Double = 0
+    @AppStorage(SettingsKey.iCloudSync) private var syncOn = true
     @AppStorage(SettingsKey.onboardingDone) private var onboardingDone = false
-    @Query private var items: [JewelItem]
-    @State private var working = false
-    @State private var message: String?
+    @State private var iCloudStatus: CKAccountStatus?
+    @State private var syncChanged = false
     @State private var confirmDelete = false
     @State private var confirmSignOut = false
+    @State private var errorMessage: LocalizedStringKey?
 
     var body: some View {
-        Section(header: SettingsHeader(text: "Your account")) {
+        Section {
+            Toggle(isOn: Binding(get: { syncOn }, set: { syncOn = $0; syncChanged = true })) {
+                VStack(alignment: .leading, spacing: 4) {
+                    SettingsLabel(title: "Sync with iCloud", symbol: "icloud")
+                    statusText.font(.caption).foregroundStyle(.inkSoft)
+                }
+            }
+            if syncChanged {
+                Text("Close and reopen the app to apply this change.")
+                    .font(.caption)
+                    .foregroundStyle(.sindoor)
+            }
+        } header: {
+            SettingsHeader(text: "iCloud")
+        } footer: {
+            Text("Your pieces, photos and bills are kept in your own iCloud, so they come back on a new iPhone. Only your Apple ID can see them — not us.")
+        }
+        .task { iCloudStatus = try? await CKContainer(identifier: LockerStore.cloudContainerID).accountStatus() }
+
+        Section {
             if account.isSignedIn {
                 VStack(alignment: .leading, spacing: 4) {
                     SettingsLabel(title: "Signed in with Apple", symbol: "apple.logo")
@@ -24,81 +44,72 @@ struct AccountSection: View {
                         Text(verbatim: name).font(.caption).foregroundStyle(.inkSoft)
                     }
                 }
-                VStack(alignment: .leading, spacing: 4) {
-                    SettingsLabel(title: "iCloud backup (encrypted)", symbol: "lock.icloud")
-                    (lastBackup > 0 ? Text("Last backup: \(Formatters.relative(Date(timeIntervalSince1970: lastBackup)))") : Text("Not backed up yet"))
-                        .font(.caption)
-                        .foregroundStyle(.inkSoft)
-                }
-                Button { run { try await CloudBackup.backUp(context: modelContext); return String(localized: "Backed up.") } } label: {
-                    SettingsLabel(title: "Back up now", symbol: "icloud.and.arrow.up")
-                }
-                Button {
-                    run {
-                        let added = try await CloudBackup.restore(into: modelContext)
-                        return String(localized: "Restored \(added) pieces.")
-                    }
-                } label: {
-                    SettingsLabel(title: "Restore from iCloud", symbol: "icloud.and.arrow.down")
-                }
                 Button { confirmSignOut = true } label: {
                     SettingsLabel(title: "Sign out", symbol: "rectangle.portrait.and.arrow.right")
                 }
-                Button(role: .destructive) { confirmDelete = true } label: {
-                    Label("Delete account", systemImage: "trash").foregroundStyle(.sindoor)
-                }
             } else {
-                Text("Sign in to back up your locker to iCloud, or to bring back a locker from another iPhone.")
-                    .font(.caption)
-                    .foregroundStyle(.inkSoft)
                 SignInWithAppleButton(.signIn, onRequest: account.configure) { result in
-                    if account.handle(result) {
-                        run {
-                            let added = try await CloudBackup.restore(into: modelContext)
-                            return String(localized: "Restored \(added) pieces.")
-                        }
-                    }
+                    account.handle(result)
                 }
                 .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
-                .frame(height: 46)
+                .frame(minHeight: 46)
             }
-            if working { ProgressView() }
-            if let message {
-                Text(verbatim: message).font(.caption).foregroundStyle(.sindoor)
+        } header: {
+            SettingsHeader(text: "Account (optional)")
+        } footer: {
+            Text("Signing in is optional and only shows your name in the app. Everything works without it.")
+        }
+
+        Section {
+            Button(role: .destructive) { confirmDelete = true } label: {
+                Label(account.isSignedIn ? "Delete account and all data" : "Delete all my data", systemImage: "trash")
+                    .foregroundStyle(.sindoor)
             }
+            if let errorMessage {
+                Text(errorMessage).font(.caption).foregroundStyle(.sindoor)
+            }
+        }
+        .confirmationDialog("Delete everything?", isPresented: $confirmDelete, titleVisibility: .visible) {
+            Button("Delete everything", role: .destructive) { deleteEverything() }
+        } message: {
+            Text("This deletes every piece, photo and bill on this iPhone and, if iCloud sync is on, from your iCloud and your other devices. It can't be undone.")
         }
         .confirmationDialog("Sign out?", isPresented: $confirmSignOut, titleVisibility: .visible) {
             Button("Sign out") { account.signOut() }
         } message: {
-            Text("Your locker stays on this iPhone. You'll be asked to sign in again to keep using it.")
-        }
-        .confirmationDialog("Delete your account?", isPresented: $confirmDelete, titleVisibility: .visible) {
-            Button("Delete account and locker", role: .destructive) { Task { await deleteAccount() } }
-        } message: {
-            Text("This deletes your iCloud backup and everything in your locker on this iPhone. It can't be undone.")
+            Text("Your locker stays as it is.")
         }
     }
 
-    private func run(_ action: @escaping () async throws -> String) {
-        working = true
-        message = nil
-        Task {
-            do { message = try await action() } catch { message = error.localizedDescription }
-            working = false
+    private var statusText: Text {
+        guard syncOn else { return Text("Off — kept only on this iPhone") }
+        switch iCloudStatus {
+        case .available: return Text("On")
+        case .noAccount: return Text("Sign in to iCloud in iPhone Settings to sync")
+        case .restricted: return Text("iCloud is restricted on this iPhone")
+        case .temporarilyUnavailable: return Text("iCloud is temporarily unavailable")
+        default: return Text("Checking iCloud…")
         }
     }
 
-    /// Apple requires in-app account deletion: remove the iCloud backup, the key, the sign-in, and the local locker.
-    private func deleteAccount() async {
-        working = true
-        await CloudBackup.deleteEverything()
-        try? modelContext.delete(model: BillPage.self)
-        try? modelContext.delete(model: JewelItem.self)
-        try? modelContext.delete(model: FamilyMember.self)
-        try? modelContext.delete(model: ValueSnapshot.self)
-        try? modelContext.save()
+    /// Apple requires an in-app way to delete the account and its data.
+    private func deleteEverything() {
+        do {
+            // One by one (not a batch delete) so the deletions also reach iCloud.
+            try modelContext.fetch(FetchDescriptor<BillPage>()).forEach(modelContext.delete)
+            try modelContext.fetch(FetchDescriptor<JewelItem>()).forEach(modelContext.delete)
+            try modelContext.fetch(FetchDescriptor<FamilyMember>()).forEach(modelContext.delete)
+            try modelContext.fetch(FetchDescriptor<ValueSnapshot>()).forEach(modelContext.delete)
+            try modelContext.save()
+        } catch {
+            errorMessage = "Couldn't delete everything. Please try again."
+            return
+        }
         account.signOut()
-        working = false
+        for key in [SettingsKey.hideValues, SettingsKey.proofExportCount, SettingsKey.deductionPercent] {
+            UserDefaults.standard.removeObject(forKey: key)
+        }
+        ImageCache.shared.removeAll()
         onboardingDone = false
     }
 }

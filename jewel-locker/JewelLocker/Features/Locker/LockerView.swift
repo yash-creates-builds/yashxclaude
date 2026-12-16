@@ -3,16 +3,38 @@ import SwiftData
 import JewelCore
 import EntitlementService
 
+/// Navigation uses saved-data IDs, never live objects, so deleting a piece or a person while its
+/// page is open (or arriving deleted from iCloud) can't crash the navigation stack.
 enum LockerRoute: Hashable {
     case person(PersonFilter)
-    case item(JewelItem)
-    case billCheck(JewelItem)
+    case item(PersistentIdentifier)
+    case billCheck(PersistentIdentifier)
 }
 
 /// Whose jewellery a person page shows.
 enum PersonFilter: Hashable {
     case everyone
-    case member(FamilyMember)
+    case member(PersistentIdentifier)
+}
+
+/// Resolves a route ID with a live query: if the piece is deleted, this shows a note instead of crashing.
+struct ItemRoute<Content: View>: View {
+    @Query private var matches: [JewelItem]
+    private let content: (JewelItem) -> Content
+
+    init(id: PersistentIdentifier, @ViewBuilder content: @escaping (JewelItem) -> Content) {
+        _matches = Query(filter: #Predicate<JewelItem> { $0.persistentModelID == id })
+        self.content = content
+    }
+
+    var body: some View {
+        if let item = matches.first {
+            content(item)
+        } else {
+            ContentUnavailableView("This piece is no longer in your locker", systemImage: "tray")
+                .background(Color.paper)
+        }
+    }
 }
 
 /// Locker home: one box per family member (3 across), plus "All" and "Add member".
@@ -32,8 +54,13 @@ struct LockerView: View {
     @State private var celebrateID: UUID?
     @State private var addingPerson = false
     @State private var newPersonName = ""
+    @Environment(\.dynamicTypeSize) private var typeSize
 
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: 8, alignment: .top), count: 3)
+    /// 3 boxes across; fewer when the text is very large so names and values still fit.
+    private var columns: [GridItem] {
+        let count = typeSize.isAccessibilitySize ? 1 : (typeSize >= .xxLarge ? 2 : 3)
+        return Array(repeating: GridItem(.flexible(), spacing: 8, alignment: .top), count: count)
+    }
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -48,7 +75,7 @@ struct LockerView: View {
                         }
                         .buttonStyle(.plain)
                         ForEach(members) { member in
-                            NavigationLink(value: LockerRoute.person(.member(member))) {
+                            NavigationLink(value: LockerRoute.person(.member(member.persistentModelID))) {
                                 PersonBox(title: member.name, avatar: AvatarView.kind(for: member.relation),
                                           pieces: items.filter { $0.owner?.uuid == member.uuid }, rate24k: rates.rate24k)
                             }
@@ -78,13 +105,12 @@ struct LockerView: View {
             }
             .background(Color.paper)
             .refreshable { await rates.refresh(force: true) }
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(Color.paper, for: .navigationBar)
+            .screenTitle("Locker")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { add(for: nil) } label: {
                         Image(systemName: "plus")
-                            .font(.system(size: 20, weight: .light))
+                            .font(.title3.weight(.light))
                             .foregroundStyle(.sindoor)
                     }
                     .accessibilityLabel(Text("Add jewellery"))
@@ -94,10 +120,10 @@ struct LockerView: View {
                 switch route {
                 case .person(let filter):
                     PersonLockerView(filter: filter) { owner in add(for: owner) }
-                case .item(let item):
-                    ItemDetailView(item: item, celebrate: item.uuid == celebrateID)
-                case .billCheck(let item):
-                    BillCheckView(item: item)
+                case .item(let id):
+                    ItemRoute(id: id) { item in ItemDetailView(item: item, celebrate: item.uuid == celebrateID) }
+                case .billCheck(let id):
+                    ItemRoute(id: id) { item in BillCheckView(item: item) }
                 }
             }
             .sheet(isPresented: $showAdd, onDismiss: openSavedItem) {
@@ -131,15 +157,15 @@ struct LockerView: View {
         let name = newPersonName.trimmingCharacters(in: .whitespacesAndNewlines)
         newPersonName = ""
         guard !name.isEmpty else { return }
-        modelContext.insert(FamilyMember(name: name, relation: .other, sortOrder: members.count))
-        try? modelContext.save()
+        modelContext.insert(FamilyMember(name: name, relation: .other, sortOrder: (members.map(\.sortOrder).max() ?? -1) + 1))
+        modelContext.saveOrLog("adding a family member")
     }
 
     private func openSavedItem() {
         guard let item = savedItem else { return }
         savedItem = nil
         celebrateID = item.uuid
-        path.append(LockerRoute.item(item))
+        path.append(LockerRoute.item(item.persistentModelID))
     }
 }
 
@@ -162,18 +188,18 @@ struct PersonBox: View {
             AvatarView(kind: avatar, size: 48, highlighted: highlighted)
                 .padding(.bottom, 6)
             Text(verbatim: title)
-                .font(JLFont.serif(15, .medium, relativeTo: .subheadline))
+                .font(JLFont.serif(16, .medium, relativeTo: .subheadline))
                 .foregroundStyle(.ink)
-                .lineLimit(2)
+                .lineLimit(3)
                 .multilineTextAlignment(.center)
             Group {
                 if pieces.isEmpty {
                     Text("No jewellery yet")
                 } else {
-                    (pieces.count == 1 ? Text("1 piece") : Text("\(pieces.count) pieces")) + Text(verbatim: "\n" + WeightFormat.grams(weight))
+                    Text("\(pieces.count) pieces") + Text(verbatim: "\n" + WeightFormat.grams(weight))
                 }
             }
-            .font(.system(size: 10.5))
+            .font(.caption)
             .foregroundStyle(.inkSoft)
             .multilineTextAlignment(.center)
             Spacer(minLength: 6)
@@ -198,12 +224,12 @@ struct AddPersonBox: View {
     var body: some View {
         VStack(spacing: 8) {
             Image(systemName: "plus")
-                .font(.system(size: 18, weight: .light))
+                .font(.body.weight(.light))
                 .foregroundStyle(.sindoor)
                 .frame(width: 48, height: 48)
                 .overlay(Circle().stroke(Color.sindoor, style: StrokeStyle(lineWidth: 0.75, dash: [3, 3])))
             Text("Add member")
-                .font(JLFont.serif(13, .medium, relativeTo: .footnote))
+                .font(JLFont.serif(15, .medium, relativeTo: .footnote))
                 .foregroundStyle(.sindoor)
                 .multilineTextAlignment(.center)
         }
@@ -220,12 +246,21 @@ struct PersonLockerView: View {
     var onAdd: (FamilyMember?) -> Void
     @Environment(RatesStore.self) private var rates
     @Query(sort: \JewelItem.createdAt, order: .reverse) private var items: [JewelItem]
+    @Query private var allMembers: [FamilyMember]
 
     private let columns = [GridItem(.flexible(), spacing: Metrics.gridSpacing, alignment: .top),
                            GridItem(.flexible(), spacing: Metrics.gridSpacing, alignment: .top)]
 
+    @AppStorage(SettingsKey.hideValues) private var hideValues = false
+
+    private func valueString(_ value: Double?) -> String {
+        guard let value else { return "₹ —" }
+        return hideValues ? "₹ • • • •" : IndianMoney.full(value)
+    }
+
+    /// nil = everyone (or the person was deleted meanwhile, which falls back safely).
     private var member: FamilyMember? {
-        if case .member(let member) = filter { return member }
+        if case .member(let id) = filter { return allMembers.first { $0.persistentModelID == id } }
         return nil
     }
 
@@ -241,7 +276,7 @@ struct PersonLockerView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 VStack(alignment: .leading, spacing: 10) {
-                    MiniLabel(text: member.map { LocalizedStringKey($0.name) } ?? "Everyone")
+                    if let member { MiniLabel(verbatim: member.name) } else { MiniLabel(text: "Everyone") }
                     Group {
                         if let member {
                             member.relation == .me ? Text("My jewellery") : Text("\(member.name)'s jewellery")
@@ -252,14 +287,11 @@ struct PersonLockerView: View {
                     .font(JLFont.serif(32, .regular, relativeTo: .largeTitle))
                     .foregroundStyle(.ink)
                     if !pieces.isEmpty {
-                        HStack(spacing: 4) {
-                            pieces.count == 1 ? Text("1 piece") : Text("\(pieces.count) pieces")
-                            Text(verbatim: "· \(WeightFormat.grams(weight)) ·")
-                            Text("worth")
-                            ValueText(amount: value)
-                        }
-                        .font(.subheadline)
-                        .foregroundStyle(.inkSoft)
+                        // One sentence per language (word order differs in Hindi and Gujarati).
+                        Text("\(pieces.count) pieces · \(WeightFormat.grams(weight)) · worth \(valueString(value))")
+                            .font(.subheadline)
+                            .foregroundStyle(.inkSoft)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
 
@@ -269,6 +301,7 @@ struct PersonLockerView: View {
                         Group {
                             if let member { Text("No jewellery for \(member.name) yet") } else { Text("No jewellery yet") }
                         }
+                            .accessibilityAddTraits(.isHeader)
                             .font(JLFont.serif(22, .regular, relativeTo: .title3))
                             .foregroundStyle(.ink)
                             .multilineTextAlignment(.center)
@@ -294,13 +327,12 @@ struct PersonLockerView: View {
             .padding(.bottom, 40)
         }
         .background(Color.paper)
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(Color.paper, for: .navigationBar)
+        .screenTitle(verbatim: member?.name ?? String(localized: "All jewellery"))
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { onAdd(member) } label: {
                     Image(systemName: "plus")
-                        .font(.system(size: 20, weight: .light))
+                        .font(.title3.weight(.light))
                         .foregroundStyle(.sindoor)
                 }
                 .accessibilityLabel(Text("Add jewellery"))
@@ -309,23 +341,25 @@ struct PersonLockerView: View {
     }
 }
 
-/// Grid tile: studio photo, serif name, weight · purity, value in Sindoor, grey note, small button.
+/// Grid tile: studio photo, serif name, weight · purity, value in Sindoor, small button.
+/// The whole tile is one link (one VoiceOver element); "Check bill" is a separate link only when it goes elsewhere.
 struct ItemTile: View {
     let item: JewelItem
     let rate24k: Double?
     var showOwner = false
 
+    private var needsCheck: Bool { item.hasBill && item.lastCheckAskCount == nil }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            NavigationLink(value: LockerRoute.item(item)) {
+            NavigationLink(value: LockerRoute.item(item.persistentModelID)) {
                 VStack(alignment: .leading, spacing: 6) {
-                    StudioTile(cutout: item.cutoutImage(), photo: item.photoImage(), tileIndex: item.tileIndex,
-                               placeholder: item.type.illustration)
+                    ItemStudioTile(item: item, maxDimension: 600)
                         .padding(.bottom, 4)
-                    Text(item.name)
+                    Text(verbatim: item.name)
                         .font(JLFont.serif(19, .medium, relativeTo: .headline))
                         .foregroundStyle(.ink)
-                        .lineLimit(2)
+                        .lineLimit(3)
                         .multilineTextAlignment(.leading)
                     Text(verbatim: item.weightPurityLine)
                         .font(.caption)
@@ -334,20 +368,21 @@ struct ItemTile: View {
                         .font(JLFont.serif(18, .medium, relativeTo: .subheadline))
                         .foregroundStyle(.sindoor)
                     if showOwner, let owner = item.owner {
-                        Text(verbatim: owner.name).font(.caption2).foregroundStyle(.inkSoft)
+                        Text(verbatim: owner.name).font(.caption).foregroundStyle(.inkSoft)
+                    }
+                    if !needsCheck {
+                        SindoorTag(title: "View").accessibilityHidden(true)
                     }
                 }
+                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .accessibilityElement(children: .combine)
 
-            if item.hasBill && item.lastCheckAskCount == nil {
-                NavigationLink(value: LockerRoute.billCheck(item)) { SindoorTag(title: "Check bill") }
-                    .buttonStyle(.plain)
-            } else {
-                NavigationLink(value: LockerRoute.item(item)) { SindoorTag(title: "View") }
+            if needsCheck {
+                NavigationLink(value: LockerRoute.billCheck(item.persistentModelID)) { SindoorTag(title: "Check bill") }
                     .buttonStyle(.plain)
             }
         }
-        .accessibilityElement(children: .contain)
     }
 }

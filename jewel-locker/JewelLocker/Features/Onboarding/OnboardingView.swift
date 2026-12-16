@@ -8,6 +8,7 @@ struct OnboardingView: View {
     @AppStorage(SettingsKey.onboardingDone) private var onboardingDone = false
     @AppStorage(SettingsKey.appLockEnabled) private var lockEnabled = false
     @Environment(\.modelContext) private var modelContext
+    @Environment(LockController.self) private var lock
     @State private var page = 0
     @State private var owners: Set<Relation> = [.me]
 
@@ -25,12 +26,20 @@ struct OnboardingView: View {
 
             pageDots.padding(.bottom, 14)
 
-            Button {
-                if page < 2 { page += 1 } else { finish() }
-            } label: {
-                page < 2 ? Text("Continue") : Text("Open my locker")
+            HStack(spacing: 12) {
+                if page > 0 {
+                    Button("Back") { page -= 1 }
+                        .buttonStyle(.outline(.large))
+                        .frame(maxWidth: 120)
+                }
+                Button {
+                    if page < 2 { page += 1 } else { finish() }
+                } label: {
+                    page < 2 ? Text("Continue") : Text("Open my locker")
+                }
+                .buttonStyle(.sindoor(.large))
+                .accessibilityHint(Text("Page \(page + 1) of 3"))
             }
-            .buttonStyle(.sindoor(.large))
             .padding(.horizontal, Metrics.gutter)
             .padding(.bottom, 24)
         }
@@ -87,19 +96,21 @@ struct OnboardingView: View {
     private var privacy: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
-                SectionHeader(label: "Privacy", title: "Only on this phone",
-                              subtitle: "No account. No cloud. Your photos, bills and values never leave this phone.")
+                SectionHeader(label: "Privacy", title: "Yours alone",
+                              subtitle: "No sign-up needed. Your pieces stay on this iPhone and, if you use iCloud, in your own iCloud so they come back on a new phone. We never see them.")
                     .padding(.top, 40)
                 VStack(alignment: .leading, spacing: 14) {
-                    privacyPoint("lock", "Lock with Face ID or your phone passcode")
+                    privacyPoint("lock", "Lock the app with Face ID, Touch ID or your passcode")
                     privacyPoint("eye.slash", "Hide values with one tap when others are around")
-                    privacyPoint("externaldrive", "Make a password-protected backup file anytime")
+                    privacyPoint("icloud", "Syncs through your own iCloud — you can turn this off in Settings")
+                    privacyPoint("hand.raised", "No ads, no tracking")
                 }
                 .hairlineCard()
 
                 if AppLock.canLock {
-                    Toggle(isOn: $lockEnabled) {
-                        Text("Lock the app with Face ID")
+                    // Turning the lock on asks for Face ID / passcode first, so nobody locks themselves out by mistake.
+                    Toggle(isOn: Binding(get: { lockEnabled }, set: { on in Task { _ = await lock.setEnabled(on) } })) {
+                        Text(AppLock.availableBiometry.unlockLabel)
                             .font(.body)
                             .foregroundStyle(.ink)
                     }
@@ -117,9 +128,10 @@ struct OnboardingView: View {
     private func privacyPoint(_ symbol: String, _ text: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: symbol)
-                .font(.system(size: 18, weight: .light))
+                .font(.title3.weight(.light))
                 .foregroundStyle(.sindoor)
-                .frame(width: 24)
+                .frame(width: 28)
+                .accessibilityHidden(true)
             Text(text)
                 .font(.body)
                 .foregroundStyle(.ink)
@@ -146,7 +158,7 @@ struct OnboardingView: View {
             for (index, relation) in (chosen.isEmpty ? [.me] : chosen).enumerated() {
                 modelContext.insert(FamilyMember(name: relation.defaultName, relation: relation, sortOrder: index))
             }
-            try? modelContext.save()
+            modelContext.saveOrLog("creating family members")
         }
         onboardingDone = true
     }

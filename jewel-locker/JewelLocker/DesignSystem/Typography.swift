@@ -19,8 +19,9 @@ enum JLFont {
     static func serif(_ size: CGFloat, _ weight: Weight = .regular, italic: Bool = false,
                       relativeTo style: Font.TextStyle = .body) -> Font {
         let name = postScriptName(weight: weight, italic: italic)
-        // Sizes in the app were tuned for a narrow display face; Lora is wider, so scale it a touch.
-        let scaled = script == .latin ? (size * 0.86).rounded() : size
+        // Sizes in the app were tuned for a narrow display face; Lora is wider, so scale it a touch —
+        // but never below 13 pt at the default text size (it still grows with Dynamic Type).
+        let scaled = max(script == .latin ? (size * 0.86).rounded() : size, 13)
         if UIFont(name: name, size: scaled) != nil {
             // All bundled serif files are variable fonts with one PostScript name — ask for the weight.
             return Font.custom(name, size: scaled, relativeTo: style).weight(swiftUIWeight(weight))
@@ -31,7 +32,7 @@ enum JLFont {
     }
 
     /// Small italic catalogue label ("MY LOCKER").
-    static var label: Font { serif(14, .medium, italic: true, relativeTo: .caption) }
+    static var label: Font { serif(15, .medium, italic: true, relativeTo: .footnote) }
 
     /// Big statement numbers — light serif.
     static func value(_ size: CGFloat) -> Font { serif(size, .light, relativeTo: .largeTitle) }
@@ -58,5 +59,15 @@ enum JLFont {
     /// UIKit font for the PDF (same family choice as the app).
     static func pdfSerifName(italic: Bool) -> String {
         postScriptName(weight: .medium, italic: italic)
+    }
+}
+
+extension View {
+    /// Uppercase + letter-spacing for small catalogue labels — in English only. Spacing out
+    /// Devanagari or Gujarati breaks the joined letters, and those scripts have no capitals.
+    func catalogueCase(tracking: CGFloat = 1.8) -> some View {
+        self
+            .textCase(JLFont.script == .latin ? .uppercase : nil)
+            .tracking(JLFont.script == .latin ? tracking : 0)
     }
 }

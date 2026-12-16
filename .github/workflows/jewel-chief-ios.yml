@@ -32,8 +32,11 @@ jobs:
         working-directory: jewel-locker
     steps:
       - uses: actions/checkout@v4
-      - name: Use the newest Xcode
-        run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)" && xcodebuild -version
+      # App Store uploads must use Apple's current SDK, so take the newest *release* Xcode (never a beta).
+      - name: Use the newest release Xcode
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | grep -viE 'beta|rc' | sort -V | tail -1)"
+          xcodebuild -version
       - name: Logic module tests (JewelKit)
         working-directory: jewel-locker/Packages/JewelKit
         run: swift test
@@ -67,12 +70,17 @@ jobs:
           for v in ASC_KEY_ID ASC_ISSUER_ID TEAM_ID BUNDLE_ID; do
             [ -n "${!v}" ] || { echo "::error::$v is not set — see the top of this workflow file"; exit 1; }
           done
-      - name: Use the newest Xcode
-        run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+      - name: Use the newest release Xcode
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | grep -viE 'beta|rc' | sort -V | tail -1)"
+          xcodebuild -version
       - name: App Store Connect key
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
           mkdir -p ~/.appstoreconnect
-          echo "${{ secrets.ASC_KEY_P8 }}" | base64 --decode > ~/.appstoreconnect/AuthKey.p8
+          umask 077
+          printf '%s' "$ASC_KEY_P8" | base64 --decode > ~/.appstoreconnect/AuthKey.p8
       - name: Generate Xcode project
         run: brew install xcodegen && xcodegen
       - name: Archive (signed automatically with your team)
@@ -103,3 +111,7 @@ jobs:
             -authenticationKeyPath ~/.appstoreconnect/AuthKey.p8 \
             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
           echo "Uploaded build ${{ github.run_number }}. It appears in App Store Connect → TestFlight after Apple processes it (5–30 min)."
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.appstoreconnect/AuthKey.p8
+        working-directory: .

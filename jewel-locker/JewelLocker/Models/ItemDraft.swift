@@ -40,6 +40,10 @@ struct ItemDraft {
     var newPhoto: UIImage?
     var newCutout: UIImage?
     var newBillImages: [UIImage] = []
+    /// Saved bill pages the person removed while editing.
+    var removedPageIDs: Set<UUID> = []
+    /// The person removed the saved photo while editing.
+    var removePhoto = false
 
     /// Which fields came from the scan — shown with a small "read from bill" mark.
     var scannedFields: Set<String> = []
@@ -109,6 +113,23 @@ struct ItemDraft {
         gstAmount = Self.text(item.gstAmount)
         notes = item.notes
         billCustomerName = item.billCustomerName
+    }
+
+    // MARK: - Change tracking
+
+    /// Everything the bill check looks at. If it changes, the old check result no longer applies.
+    var billFingerprint: String {
+        [purity.rawValue, type.rawValue, netWeight, grossWeight, stoneWeight, purchasePrice, ratePerGram, goldValue,
+         makingCharges, makingPercent, wastageAmount, wastagePercent, stoneCharges, gstAmount, huid,
+         hasPurchaseDate ? "\(purchaseDate.timeIntervalSince1970)" : "-", "\(newBillImages.count)", "\(removedPageIDs.count)"]
+            .joined(separator: "|")
+    }
+
+    /// Everything the person can type or pick — used to ask "Discard changes?" before closing.
+    var fingerprint: String {
+        [billFingerprint, name, stoneDetails, notes, jeweller, billNumber, billCustomerName,
+         owner?.uuid.uuidString ?? "-", newOwnerName ?? "-", "\(hasBill)", newPhoto == nil ? "" : "photo", "\(removePhoto)"]
+            .joined(separator: "|")
     }
 
     // MARK: - Validation

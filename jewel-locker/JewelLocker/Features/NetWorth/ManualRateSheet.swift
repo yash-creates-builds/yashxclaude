@@ -17,7 +17,7 @@ struct ManualRateSheet: View {
                 VStack(alignment: .leading, spacing: 24) {
                     SectionHeader(label: "Gold rate", title: "My jeweller's rate today",
                                   subtitle: "Enter the rate per gram your jeweller quotes. We use it for today only.")
-                    HStack(spacing: 8) {
+                    FlowLayout(spacing: 8) {
                         ForEach([Purity.k24, .k22, .k18]) { p in
                             Chip(title: p.rawValue, isSelected: purity == p) { purity = p }
                         }
@@ -58,13 +58,15 @@ struct ManualRateSheet: View {
                 .padding(.top, 8)
             }
             .background(Color.paper)
+            .screenTitle("Gold rate")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
             }
             .onAppear {
                 if let manual = rates.manual {
                     purity = manual.enteredPurity
-                    text = String(Int(manual.enteredRate.rounded()))
+                    // Keep paise (e.g. 7,412.50) — rounding would change the person's own number.
+                    text = manual.enteredRate.formatted(.number.precision(.fractionLength(0...2)).grouping(.never))
                 }
                 focused = true
             }

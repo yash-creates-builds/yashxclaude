@@ -14,8 +14,7 @@ struct SectionHeader: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text(label)
                     .font(JLFont.label)
-                    .textCase(.uppercase)
-                    .tracking(2.2)
+                    .catalogueCase(tracking: 2.2)
                     .foregroundStyle(.sindoor)
                 Rectangle()
                     .fill(Color.sindoor)
@@ -41,13 +40,18 @@ struct SectionHeader: View {
 
 /// Smaller in-page label with a hairline, used between blocks.
 struct MiniLabel: View {
-    let text: LocalizedStringKey
+    private let text: Text
+
+    init(text: LocalizedStringKey) { self.text = Text(text) }
+    /// For user data such as a family member's name (never looked up as a translation key).
+    init(verbatim: String) { self.text = Text(verbatim: verbatim) }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
-            Text(text)
-                .font(JLFont.serif(13, .medium, italic: true, relativeTo: .caption))
-                .textCase(.uppercase)
-                .tracking(1.8)
+            text
+                .font(JLFont.serif(14, .medium, italic: true, relativeTo: .footnote))
+                .textCase(JLFont.script == .latin ? .uppercase : nil)
+                .tracking(JLFont.script == .latin ? 1.8 : 0)
                 .foregroundStyle(.sindoor)
             Rectangle().fill(Color.goldHairline).frame(height: Metrics.hairline)
         }
@@ -56,7 +60,8 @@ struct MiniLabel: View {
 
 // MARK: - Buttons
 
-/// Small solid Sindoor rectangle, 4pt corners, white text.
+/// Small solid Sindoor rectangle, 4pt corners, white text (near-black in dark mode, for contrast).
+/// Every size is at least 44 pt tall to tap, even when it looks smaller.
 struct SindoorButtonStyle: ButtonStyle {
     enum Size { case small, regular, large }
     var size: Size = .regular
@@ -64,25 +69,27 @@ struct SindoorButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(font)
-            .foregroundStyle(.white)
+            .foregroundStyle(.onSindoor)
             .padding(.horizontal, horizontalPadding)
             .padding(.vertical, verticalPadding)
             .frame(maxWidth: size == .large ? .infinity : nil)
             .background(RoundedRectangle(cornerRadius: Metrics.corner).fill(Color.sindoor))
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
             .opacity(configuration.isPressed ? 0.8 : 1)
             .animation(Motion.standard, value: configuration.isPressed)
     }
 
     var font: Font {
         switch size {
-        case .small: .system(.caption, weight: .medium)
+        case .small: .system(.footnote, weight: .medium)
         case .regular: .system(.subheadline, weight: .medium)
         case .large: .system(.body, weight: .semibold)
         }
     }
 
     var horizontalPadding: CGFloat { size == .small ? 12 : 18 }
-    var verticalPadding: CGFloat { size == .small ? 6 : (size == .large ? 15 : 10) }
+    var verticalPadding: CGFloat { size == .small ? 8 : (size == .large ? 15 : 11) }
 }
 
 /// Secondary: thin Sindoor outline.
@@ -99,6 +106,8 @@ struct OutlineButtonStyle: ButtonStyle {
             .frame(maxWidth: size == .large ? .infinity : nil)
             .background(RoundedRectangle(cornerRadius: Metrics.corner).fill(Color.paper.opacity(0.001)))
             .overlay(RoundedRectangle(cornerRadius: Metrics.corner).stroke(Color.sindoor, lineWidth: 0.75))
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
             .opacity(configuration.isPressed ? 0.6 : 1)
     }
 }
@@ -119,10 +128,10 @@ struct SindoorTag: View {
     var outlined = false
     var body: some View {
         Text(title)
-            .font(.system(.caption, weight: .medium))
-            .foregroundStyle(outlined ? Color.sindoor : Color.white)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 6)
+            .font(.system(.footnote, weight: .medium))
+            .foregroundStyle(outlined ? Color.sindoor : Color.onSindoor)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
             .background(RoundedRectangle(cornerRadius: Metrics.corner).fill(outlined ? Color.clear : Color.sindoor))
             .overlay(RoundedRectangle(cornerRadius: Metrics.corner).stroke(Color.sindoor, lineWidth: outlined ? 0.75 : 0))
     }
@@ -143,6 +152,33 @@ struct HairlineCard: ViewModifier {
 }
 
 extension View {
+    /// Gives the screen a real navigation title (used for the back button and VoiceOver) while the
+    /// page keeps its catalogue-style heading in the content instead of a second title in the bar.
+    func screenTitle(_ title: LocalizedStringKey) -> some View {
+        self
+            .navigationTitle(title)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text(verbatim: "").accessibilityHidden(true)
+                }
+            }
+            .toolbarBackground(Color.paper, for: .navigationBar)
+    }
+
+    /// Same, for user data such as a person's or a piece's name.
+    func screenTitle(verbatim title: String) -> some View {
+        self
+            .navigationTitle(Text(verbatim: title))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text(verbatim: "").accessibilityHidden(true)
+                }
+            }
+            .toolbarBackground(Color.paper, for: .navigationBar)
+    }
+
     func hairlineCard(padding: CGFloat = 16) -> some View { modifier(HairlineCard(padding: padding)) }
 
     /// Standard page background + side gutters.
@@ -161,12 +197,14 @@ struct Chip: View {
         Button(action: action) {
             Text(title)
                 .font(.system(.subheadline, weight: isSelected ? .semibold : .regular))
-                .foregroundStyle(isSelected ? Color.white : Color.ink)
+                .foregroundStyle(isSelected ? Color.onSindoor : Color.ink)
                 .padding(.horizontal, 14)
-                .padding(.vertical, 8)
+                .padding(.vertical, 10)
+                .frame(minHeight: 44)
                 .background(RoundedRectangle(cornerRadius: Metrics.corner).fill(isSelected ? Color.sindoor : Color.clear))
                 .overlay(RoundedRectangle(cornerRadius: Metrics.corner)
-                    .stroke(isSelected ? Color.sindoor : Color.goldHairline, lineWidth: 0.75))
+                    .stroke(isSelected ? Color.sindoor : Color.fieldBorder, lineWidth: 1))
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
@@ -185,50 +223,26 @@ struct ValueText: View {
     let amount: Double?
     var style: Style = .full
     @AppStorage(SettingsKey.hideValues) private var hideValues = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         Text(verbatim: text)
             .monospacedDigit()
-            .contentTransition(.numericText())
-            .accessibilityLabel(hideValues ? Text("Value hidden") : Text(verbatim: text))
+            .contentTransition(reduceMotion ? .identity : .numericText())
+            .accessibilityLabel(accessibilityText)
+    }
+
+    /// "1.25 lakh rupees" instead of "rupee one point two five L".
+    private var accessibilityText: Text {
+        if hideValues { return Text("Value hidden") }
+        guard let amount else { return Text("No value yet") }
+        return Text(verbatim: IndianMoney.spoken(amount))
     }
 
     var text: String {
         guard let amount else { return "₹ —" }
         if hideValues { return "₹ • • • •" }
         return style == .full ? IndianMoney.full(amount) : IndianMoney.compact(amount)
-    }
-}
-
-// MARK: - Statement block
-
-/// Full-width solid Sindoor panel with the white serif total — "like a statement".
-struct StatementBlock<Footer: View>: View {
-    let label: LocalizedStringKey
-    let amount: Double?
-    @ViewBuilder var footer: () -> Footer
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(label)
-                .font(JLFont.serif(14, .medium, italic: true, relativeTo: .caption))
-                .textCase(.uppercase)
-                .tracking(2)
-                .foregroundStyle(.white.opacity(0.85))
-            ValueText(amount: amount)
-                .font(JLFont.value(52))
-                .foregroundStyle(.white)
-                .minimumScaleFactor(0.5)
-                .lineLimit(1)
-            Rectangle().fill(.white.opacity(0.35)).frame(height: Metrics.hairline)
-            footer()
-                .font(.subheadline)
-                .foregroundStyle(.white.opacity(0.92))
-        }
-        .padding(.horizontal, Metrics.gutter)
-        .padding(.vertical, 26)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.sindoor)
     }
 }
 

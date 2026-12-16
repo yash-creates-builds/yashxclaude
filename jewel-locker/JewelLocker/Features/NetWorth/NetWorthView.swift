@@ -9,6 +9,7 @@ struct NetWorthView: View {
     @Environment(RatesStore.self) private var rates
     @Query private var items: [JewelItem]
     @Query(sort: \ValueSnapshot.date) private var history: [ValueSnapshot]
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage(SettingsKey.deductionPercent) private var deduction = ValuationEngine.defaultDeductionPercent
     @AppStorage(SettingsKey.hideValues) private var hideValues = false
     @State private var grouping: NetWorthViewModel.Grouping = .owner
@@ -35,7 +36,7 @@ struct NetWorthView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    SectionHeader(label: "Vault", title: "Your Networth")
+                    SectionHeader(label: "Value", title: "Your net worth")
                         .pageStyle()
                         .padding(.top, 8)
                         .padding(.bottom, 22)
@@ -65,13 +66,12 @@ struct NetWorthView: View {
             }
             .background(Color.paper)
             .refreshable { await rates.refresh(force: true) }
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(Color.paper, for: .navigationBar)
+            .screenTitle("Your net worth")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { withAnimation(Motion.standard) { hideValues.toggle() } } label: {
                         Image(systemName: hideValues ? "eye.slash" : "eye")
-                            .font(.system(size: 17, weight: .light))
+                            .font(.body.weight(.light))
                             .foregroundStyle(.sindoor)
                     }
                     .accessibilityLabel(hideValues ? Text("Show values") : Text("Hide values"))
@@ -83,7 +83,7 @@ struct NetWorthView: View {
 
     // MARK: Blocks
 
-    /// Invested | Current worth, then P&L. Pieces without a bill count as ₹0 invested.
+    /// Invested | Current worth, then gain or loss. Pieces without a bill count as ₹0 invested.
     private func statement(_ s: PortfolioSummary) -> some View {
         ValueCompare(leftLabel: "Invested", left: s.purchaseTotal,
                      rightLabel: "Current worth", right: s.totalValue,
@@ -136,6 +136,7 @@ struct NetWorthView: View {
             Slider(value: $deduction, in: 0...20, step: 1)
                 .tint(.sindoor)
                 .accessibilityLabel(Text("Jeweller's deduction"))
+                .accessibilityValue(Text(verbatim: PercentFormat.percent(deduction, decimals: 0)))
             Text("Most jewellers deduct 5–10% when buying back old gold. Change this to match yours.")
                 .font(.caption)
                 .foregroundStyle(.inkSoft)
@@ -233,7 +234,10 @@ struct NetWorthView: View {
                         .foregroundStyle(Color.sindoor)
                         .lineStyle(StrokeStyle(lineWidth: 1.5))
                         .interpolationMethod(.monotone)
+                        .accessibilityLabel(Text(verbatim: Formatters.day(point.date)))
+                        .accessibilityValue(hideValues ? Text("Hidden") : Text(verbatim: IndianMoney.full(point.value)))
                 }
+                .accessibilityLabel(Text("Value over time"))
                 .chartYScale(domain: .automatic(includesZero: false))
                 .chartYAxis {
                     AxisMarks(position: .trailing, values: .automatic(desiredCount: 3)) { value in
@@ -251,7 +255,7 @@ struct NetWorthView: View {
                     }
                 }
                 .frame(height: 180)
-                .animation(Motion.standard, value: range)
+                .animation(reduceMotion ? nil : Motion.standard, value: range)
             } else {
                 Text("We save your total once a day. Come back tomorrow to see the line grow.")
                     .font(.subheadline)

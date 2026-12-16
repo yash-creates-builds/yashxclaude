@@ -28,8 +28,7 @@ struct WeightCard: View {
             HStack {
                 Text("Net gold weight")
                     .font(JLFont.serif(12, .medium, italic: true, relativeTo: .caption))
-                    .textCase(.uppercase)
-                    .tracking(1.6)
+                    .catalogueCase(tracking: 1.6)
                     .foregroundStyle(.sindoor)
                 Spacer()
                 if scannedNet { FromBillTag() }
@@ -72,7 +71,7 @@ struct WeightCard: View {
 
             if let check = checkLine {
                 Text(verbatim: check.text)
-                    .font(.system(size: 12.5, weight: .medium))
+                    .font(.caption.weight(.medium))
                     .foregroundStyle(check.ok ? Color.rateUp : Color.rateDown)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
@@ -87,7 +86,7 @@ struct WeightCard: View {
     private func smallField(_ title: LocalizedStringKey, text: Binding<String>, field: Field, scanned: Bool) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(spacing: 6) {
-                Text(title).font(.system(size: 11, weight: .medium)).foregroundStyle(.inkSoft)
+                Text(title).font(.caption2.weight(.medium)).foregroundStyle(.inkSoft)
                 if scanned { FromBillTag() }
             }
             HStack(alignment: .firstTextBaseline, spacing: 4) {

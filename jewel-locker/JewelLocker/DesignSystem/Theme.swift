@@ -12,8 +12,12 @@ extension ShapeStyle where Self == Color {
     static var inkSoft: Color { Color("InkSoft") }
     /// The single bold accent: buttons, headings, icons.
     static var sindoor: Color { Color("Sindoor") }
-    /// Hairline dividers and borders.
+    /// Hairline dividers and borders (decoration only).
     static var goldHairline: Color { Color("GoldHairline") }
+    /// Edges of text fields and unselected chips — darker than the hairline so controls are visible (≥ 3:1).
+    static var fieldBorder: Color { Color("FieldBorder") }
+    /// Text and icons on a solid Sindoor background (white in light mode, near-black in dark mode).
+    static var onSindoor: Color { Color("OnSindoor") }
 }
 
 extension Color {
@@ -35,8 +39,9 @@ enum Motion {
     static let standard = Animation.easeOut(duration: 0.3)
 }
 
-/// Price-change colours (from the brand's chart reference). Same in light and dark mode.
+/// Price-change colours, based on the brand's chart reference but darkened (light mode) and
+/// brightened (dark mode) so they pass 4.5:1 contrast on the page and the tiles.
 extension Color {
-    static let rateUp = Color(red: 0x40 / 255, green: 0x90 / 255, blue: 0x4F / 255)    // #40904F
-    static let rateDown = Color(red: 0xD9 / 255, green: 0x38 / 255, blue: 0x32 / 255)  // #D93832
+    static let rateUp = Color("RateUp")
+    static let rateDown = Color("RateDown")
 }

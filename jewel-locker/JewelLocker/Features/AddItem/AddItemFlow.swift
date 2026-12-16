@@ -2,6 +2,7 @@ import SwiftUI
 import PhotosUI
 import BillScanner
 import BillParser
+import PhotoStudio
 
 /// Sheet: choose how to add → (scan → "We read it") → pre-filled form → save.
 struct AddItemFlow: View {
@@ -16,6 +17,7 @@ struct AddItemFlow: View {
     @State private var showScanner = false
     @State private var billPick: PhotosPickerItem?
     @State private var readSummary: Int = 0
+    @State private var pickError = false
 
     var body: some View {
         NavigationStack {
@@ -32,6 +34,12 @@ struct AddItemFlow: View {
             }
             .animation(Motion.standard, value: stage)
         }
+        .interactiveDismissDisabled(stage == .reading)
+        .alert("Couldn't open that photo", isPresented: $pickError) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Please try another photo, or scan the bill instead.")
+        }
         .fullScreenCover(isPresented: $showScanner) {
             DocumentScannerView { images in
                 showScanner = false
@@ -44,8 +52,11 @@ struct AddItemFlow: View {
         .onChange(of: billPick) { _, newValue in
             guard let newValue else { return }
             Task {
-                if let data = try? await newValue.loadTransferable(type: Data.self), let image = UIImage(data: data) {
+                let data = try? await newValue.loadTransferable(type: Data.self)
+                if let data, let image = await Task.detached(operation: { UIImage(data: data) }).value {
                     await read([image])
+                } else {
+                    pickError = true
                 }
                 billPick = nil
             }
@@ -125,7 +136,7 @@ struct AddItemFlow: View {
             }
             Spacer(minLength: 0)
             Image(systemName: "chevron.right")
-                .font(.system(size: 14, weight: .light))
+                .font(.footnote.weight(.light))
                 .foregroundStyle(.sindoor)
         }
         .hairlineCard()
@@ -135,8 +146,12 @@ struct AddItemFlow: View {
     // MARK: Reading
 
     private func read(_ images: [UIImage]) async {
-        guard !images.isEmpty else { return }
+        guard !images.isEmpty, stage != .reading else { return }
         stage = .reading
+        // Shrink once, up front: a 10-page scan at full size can use hundreds of MB.
+        let images = await Task.detached(priority: .userInitiated) {
+            images.map { ImageTools.normalized($0, maxDimension: ItemFormViewModel.maxImageDimension) }
+        }.value
         let lines = (try? await TextRecognizer.recognizeLines(in: images)) ?? []
         let parsed = BillParser().parse(lines: lines)
         draft = ItemDraft(parsed: parsed, billImages: images)

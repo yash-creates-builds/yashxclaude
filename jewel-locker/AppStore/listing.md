@@ -25,7 +25,7 @@ CHECK THE BILL
 In seconds, see "Looks fair" or the exact questions to ask your jeweller: does the maths add up, is the gold rate fair, are making charges usual for this piece, is GST 3%, is there a HUID.
 
 KNOW ITS VALUE
-See what your family's gold is worth today at the IBJA benchmark rate — invested vs current worth, profit or loss, likely resale value, and how the value changes over days, months and years.
+See what your family's gold is worth today at today's indicative market rate (or your jeweller's own rate) — invested vs current worth, profit or loss, likely resale value, and how the value changes over days, months and years.
 
 FOR THE WHOLE FAMILY
 File each piece under the person it belongs to — Mom, Wife, Daughter, yourself. Bills are filed automatically under the name printed on them.
@@ -34,7 +34,7 @@ READY PROOF
 Selling, exchanging or insuring? Make a proof PDF with today's value and the original bills in one tap.
 
 PRIVATE BY DESIGN
-Sign in with Apple — no password, and we never see your email. Your locker is backed up, encrypted, to your own iCloud and comes back on a new iPhone. No ads, no tracking. Lock the app with Face ID and hide values with one tap.
+No account needed. Your locker stays on your iPhone and in your own private iCloud, so it comes back on a new iPhone. We never see it. No ads, no tracking. Lock the app with Face ID and hide values with one tap.
 
 In English, हिन्दी and ગુજરાતી.
 
@@ -45,23 +45,24 @@ Values are estimates of gold value only (net weight × purity × 24K rate). Diam
 
 बिल की फ़ोटो लें — Jewel Chief आपके फ़ोन पर ही वज़न, शुद्धता, सोने का भाव, मेकिंग चार्ज, GST, HUID और टोटल पढ़कर भर देता है। कुछ भी अपलोड नहीं होता।
 बिल जाँचें — कुछ ही सेकंड में "ठीक लगता है" या ज्वेलर से पूछने के सवाल देखें।
-क़ीमत जानें — IBJA भाव पर आज परिवार के सोने की क़ीमत, निवेश बनाम मौजूदा क़ीमत, लाभ/हानि और बिक्री पर लगभग क़ीमत।
+क़ीमत जानें — आज के बाज़ार भाव पर आज परिवार के सोने की क़ीमत, निवेश बनाम मौजूदा क़ीमत, लाभ/हानि और बिक्री पर लगभग क़ीमत।
 पूरे परिवार के लिए — हर गहना उसके मालिक के नाम पर।
 सबूत तैयार — बेचने, बदलने या बीमा के लिए एक टैप में PDF।
-पूरी गोपनीयता — Apple से साइन इन, कोई पासवर्ड नहीं। आपके अपने iCloud में एन्क्रिप्टेड बैकअप। न विज्ञापन, न ट्रैकिंग। Face ID लॉक।
+पूरी गोपनीयता — कोई अकाउंट ज़रूरी नहीं। आपका लॉकर आपके फ़ोन और आपके अपने iCloud में रहता है — हम इसे कभी नहीं देखते। न विज्ञापन, न ट्रैकिंग। Face ID लॉक।
 
 क़ीमतें सिर्फ़ सोने का अनुमान हैं। हीरे, नग और मेकिंग चार्ज शामिल नहीं। यह प्रमाणित मूल्यांकन नहीं है।
 
 ## Keywords (≤100, comma-separated, no spaces)
-**EN:** `gold,jewellery,jewelry,hallmark,HUID,bill,gold rate,IBJA,22K,silver,valuation,locker,proof,family`
+**EN:** `gold,jewellery,jewelry,hallmark,HUID,bill,gold rate,22K,24K,silver,valuation,locker,proof,family`
 **HI:** `सोना,गहने,हॉलमार्क,HUID,बिल,सोने का भाव,चाँदी,22K,लॉकर,परिवार`
 
 ## URLs
-- **Privacy policy URL:** https://github.com/yash-creates-builds/yashxclaude/blob/main/jewel-locker/AppStore/privacy-policy.md *(after merging to `main`; or host it on your own site)*
-- **Support URL:** https://github.com/yash-creates-builds/yashxclaude/issues
+- **Privacy policy URL:** https://yash-creates-builds.github.io/yashxclaude/jewel-chief/privacy.html *(turn on GitHub Pages first — see README)*
+- **Support URL:** https://yash-creates-builds.github.io/yashxclaude/jewel-chief/support.html
 
 ## App Privacy ("nutrition label")
 Answer **"No, we do not collect data from this app."** → shows **Data Not Collected**.
+(iCloud sync goes to the user's own iCloud account and the developer can't read it, and Sign in with Apple data stays on the device, so neither counts as "collection" by the developer.)
 
 ## Export compliance
 Uses only Apple's built-in encryption (CryptoKit, iOS data protection) → `ITSAppUsesNonExemptEncryption = NO` (already set). No documents needed.

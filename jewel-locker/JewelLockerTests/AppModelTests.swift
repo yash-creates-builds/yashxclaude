@@ -7,13 +7,11 @@ import BillParser
 @MainActor
 final class AppModelTests: XCTestCase {
     private func makeContext() throws -> ModelContext {
-        let config = ModelConfiguration(isStoredInMemoryOnly: true)
-        let container = try ModelContainer(for: JewelItem.self, FamilyMember.self, BillPage.self, ValueSnapshot.self,
-                                           configurations: config)
-        return ModelContext(container)
+        // The same schema, migration plan and two stores as the app — only in memory and without iCloud.
+        ModelContext(try LockerStore.makeContainer(inMemory: true))
     }
 
-    func testDraftFromParsedBillSavesItem() throws {
+    func testDraftFromParsedBillSavesItem() async throws {
         let context = try makeContext()
         var parsed = ParsedBill()
         parsed.itemType = .bangle
@@ -23,7 +21,7 @@ final class AppModelTests: XCTestCase {
         parsed.huid = "AB12CD"
         let model = ItemFormViewModel(mode: .create(ItemDraft(parsed: parsed, billImages: [])))
         XCTAssertTrue(model.draft.scannedFields.contains("net"))
-        let item = try XCTUnwrap(model.save(in: context))
+        let item = try XCTUnwrap(await model.save(in: context))
         XCTAssertEqual(item.netWeight, 30.12)
         XCTAssertEqual(item.type, .bangle)
         XCTAssertEqual(item.purchasePrice, 200_000)
@@ -31,11 +29,54 @@ final class AppModelTests: XCTestCase {
         XCTAssertTrue(item.hasBill)
     }
 
-    func testCannotSaveWithoutWeight() throws {
+    func testCannotSaveWithoutWeight() async throws {
         let context = try makeContext()
         let model = ItemFormViewModel(mode: .create(ItemDraft()))
-        XCTAssertNil(model.save(in: context))
+        let saved = await model.save(in: context)
+        XCTAssertNil(saved)
         XCTAssertTrue(model.showValidation)
+        XCTAssertEqual(try context.fetchCount(FetchDescriptor<JewelItem>()), 0)
+    }
+
+    func testRenamingKeepsBillCheckButChangingWeightClearsIt() async throws {
+        let context = try makeContext()
+        let item = JewelItem(name: "Chain", type: .chain, purity: .k22, netWeight: 10)
+        context.insert(item)
+        item.lastCheckAskCount = 2
+        try context.save()
+
+        let rename = ItemFormViewModel(mode: .edit(item))
+        rename.draft.name = "Wedding chain"
+        _ = await rename.save(in: context)
+        XCTAssertEqual(item.lastCheckAskCount, 2)
+
+        let reweigh = ItemFormViewModel(mode: .edit(item))
+        reweigh.draft.netWeight = "11"
+        _ = await reweigh.save(in: context)
+        XCTAssertNil(item.lastCheckAskCount)
+    }
+
+    func testUnsavedChangesAreNoticed() throws {
+        let model = ItemFormViewModel(mode: .create(ItemDraft()))
+        XCTAssertFalse(model.hasUnsavedChanges)
+        model.draft.netWeight = "5"
+        XCTAssertTrue(model.hasUnsavedChanges)
+    }
+
+    func testDuplicateFamilyFromTwoPhonesIsMerged() throws {
+        let context = try makeContext()
+        let first = FamilyMember(name: "Mom", relation: .mother, sortOrder: 0)
+        let second = FamilyMember(name: "mom ", relation: .mother, sortOrder: 0)
+        context.insert(first); context.insert(second)
+        let ring = JewelItem(name: "Ring", type: .ring, purity: .k22, netWeight: 3)
+        context.insert(ring)
+        ring.owner = second
+        try context.save()
+
+        SyncCleanup.mergeDuplicateMembers(in: context)
+        let members = try context.fetch(FetchDescriptor<FamilyMember>())
+        XCTAssertEqual(members.count, 1)
+        XCTAssertEqual(ring.owner?.uuid, members.first?.uuid)
     }
 
     func testNetWorthBreakdownByOwner() throws {
@@ -77,10 +118,8 @@ final class OwnerFilingTests: XCTestCase {
         XCTAssertNil(OwnerMatcher.match("Meena Shah", in: [asha, ravi]))
     }
 
-    func testNewNameOnBillCreatesFamilyMemberOnSave() throws {
-        let container = try ModelContainer(for: JewelItem.self, FamilyMember.self, BillPage.self, ValueSnapshot.self,
-                                           configurations: ModelConfiguration(isStoredInMemoryOnly: true))
-        let context = ModelContext(container)
+    func testNewNameOnBillCreatesFamilyMemberOnSave() async throws {
+        let context = ModelContext(try LockerStore.makeContainer(inMemory: true))
         var parsed = ParsedBill()
         parsed.itemType = .coin
         parsed.purity = .k24
@@ -89,7 +128,7 @@ final class OwnerFilingTests: XCTestCase {
         let model = ItemFormViewModel(mode: .create(ItemDraft(parsed: parsed, billImages: [])))
         model.resolveOwner(from: [])
         XCTAssertEqual(model.draft.newOwnerName, "Asha Patel")
-        let item = try XCTUnwrap(model.save(in: context))
+        let item = try XCTUnwrap(await model.save(in: context))
         XCTAssertEqual(item.owner?.name, "Asha Patel")
         XCTAssertEqual(item.billCustomerName, "Asha Patel")
         XCTAssertEqual(try context.fetchCount(FetchDescriptor<FamilyMember>()), 1)

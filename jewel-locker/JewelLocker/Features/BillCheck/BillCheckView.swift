@@ -11,6 +11,7 @@ struct BillCheckView: View {
     @Environment(\.modelContext) private var modelContext
     @State private var showEdit = false
     @State private var revealed = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var report: BillCheckReport {
         BillChecker().check(item.billFacts, market: rates.marketReference)
@@ -23,7 +24,7 @@ struct BillCheckView: View {
                 SectionHeader(label: "Bill check", title: nil)
                 verdictBlock(report)
                     .opacity(revealed ? 1 : 0)
-                    .offset(y: revealed ? 0 : 10)
+                    .offset(y: revealed || reduceMotion ? 0 : 10)
 
                 VStack(spacing: 0) {
                     ForEach(report.ordered) { result in
@@ -53,15 +54,15 @@ struct BillCheckView: View {
             .padding(.bottom, 40)
         }
         .background(Color.paper)
-        .navigationBarTitleDisplayMode(.inline)
+        .screenTitle("Bill check")
         .sheet(isPresented: $showEdit) {
             NavigationStack { ItemFormView(mode: .edit(item)) { _ in } }
         }
         .onAppear {
-            withAnimation(Motion.standard.delay(0.1)) { revealed = true }
-            store(report)
+            withAnimation(reduceMotion ? nil : Motion.standard.delay(0.1)) { revealed = true }
         }
-        .onChange(of: item.updatedAt) { _, _ in store(self.report) }
+        // Remember the result for the locker tile — once per change, not on every redraw.
+        .task(id: TaskKey(updated: item.updatedAt, rate: rates.rate24k)) { store(report) }
         .sensoryFeedback(report.askCount == 0 ? .success : .warning, trigger: revealed)
     }
 
@@ -69,8 +70,13 @@ struct BillCheckView: View {
         let count: Int? = report.verdict == .notEnoughInfo ? nil : report.askCount
         if item.lastCheckAskCount != count {
             item.lastCheckAskCount = count
-            try? modelContext.save()
+            modelContext.saveOrLog("storing the bill check result")
         }
+    }
+
+    private struct TaskKey: Equatable {
+        var updated: Date
+        var rate: Double?
     }
 
     @ViewBuilder
@@ -101,16 +107,16 @@ struct VerdictCard: View {
 
     var body: some View {
         HStack(alignment: .center, spacing: 16) {
-            IllustrationView(illustration: illustration, color: accent ? .white : .sindoor)
+            IllustrationView(illustration: illustration, color: accent ? .onSindoor : .sindoor)
                 .frame(width: 64, height: 64)
             VStack(alignment: .leading, spacing: 6) {
                 title
                     .font(JLFont.serif(28, .medium, relativeTo: .title))
-                    .foregroundStyle(accent ? Color.white : Color.ink)
+                    .foregroundStyle(accent ? Color.onSindoor : Color.ink)
                     .fixedSize(horizontal: false, vertical: true)
                 message
                     .font(.subheadline)
-                    .foregroundStyle(accent ? Color.white.opacity(0.9) : Color.inkSoft)
+                    .foregroundStyle(accent ? Color.onSindoor.opacity(0.9) : Color.inkSoft)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -128,7 +134,8 @@ struct CheckRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: 14) {
             Image(systemName: symbol)
-                .font(.system(size: 20, weight: .light))
+                .font(.title3.weight(.light))
+                .accessibilityLabel(statusLabel)
                 .foregroundStyle(result.status == .notChecked ? Color.inkSoft : Color.sindoor)
                 .frame(width: 26)
                 .padding(.top, 2)
@@ -152,6 +159,15 @@ struct CheckRow: View {
         }
         .padding(.vertical, 14)
         .accessibilityElement(children: .combine)
+    }
+
+    /// Read first by VoiceOver, so the result is clear without seeing the icon.
+    private var statusLabel: Text {
+        switch result.status {
+        case .fine: Text("OK")
+        case .ask: Text("Worth asking")
+        case .notChecked: Text("Not checked")
+        }
     }
 
     private var symbol: String {

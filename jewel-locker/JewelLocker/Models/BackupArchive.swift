@@ -1,7 +1,7 @@
 import Foundation
 import SwiftData
 
-/// Plain Codable copy of the whole locker, encrypted into a `.jlbackup` file.
+/// Plain Codable copy of the whole locker, encrypted into a password-protected `.jlbackup` file.
 struct BackupArchive: Codable {
     static let currentVersion = 1
 
@@ -48,7 +48,11 @@ struct BackupArchive: Codable {
         var cutout: Data?
         var billPages: [Data]
         var createdAt: Date
+        var updatedAt: Date?
+        var lastCheckAskCount: Int?
     }
+
+    enum ArchiveError: Error { case newerVersion }
 }
 
 extension BackupArchive {
@@ -66,17 +70,30 @@ extension BackupArchive {
                      billRatePerGram: i.billRatePerGram, goldValue: i.goldValue, makingCharges: i.makingCharges,
                      makingPercent: i.makingPercent, wastageAmount: i.wastageAmount, wastagePercent: i.wastagePercent,
                      stoneCharges: i.stoneCharges, gstAmount: i.gstAmount, billStandardRate: i.billStandardRate, billCustomerName: i.billCustomerName, notes: i.notes, photo: i.photoData,
-                     cutout: i.cutoutData, billPages: i.sortedBillPages.map(\.imageData), createdAt: i.createdAt)
+                     cutout: i.cutoutData, billPages: i.sortedBillPages.map(\.imageData), createdAt: i.createdAt,
+                     updatedAt: i.updatedAt, lastCheckAskCount: i.lastCheckAskCount)
             }
         )
     }
 
     /// Adds anything not already in the locker (matched by id). Returns how many items were added.
+    /// Family members are matched by id, then by relation + name, so a restore never doubles "Me" or "Mom".
     @MainActor
     func restore(into context: ModelContext) throws -> Int {
+        guard version <= Self.currentVersion else { throw ArchiveError.newerVersion }
         let existingMembers = try context.fetch(FetchDescriptor<FamilyMember>())
-        var memberByID = Dictionary(uniqueKeysWithValues: existingMembers.map { ($0.uuid, $0) })
+        var memberByID = Dictionary(existingMembers.map { ($0.uuid, $0) }, uniquingKeysWith: { first, _ in first })
+        func sameMember(_ m: Member) -> FamilyMember? {
+            existingMembers.first {
+                $0.relationRaw == m.relation
+                    && $0.name.trimmingCharacters(in: .whitespaces).lowercased() == m.name.trimmingCharacters(in: .whitespaces).lowercased()
+            }
+        }
         for m in members where memberByID[m.uuid] == nil {
+            if let match = sameMember(m) {
+                memberByID[m.uuid] = match
+                continue
+            }
             let member = FamilyMember(name: m.name, relation: Relation(rawValue: m.relation) ?? .other, sortOrder: m.sortOrder)
             member.uuid = m.uuid
             context.insert(member)
@@ -112,6 +129,8 @@ extension BackupArchive {
             item.photoData = i.photo
             item.cutoutData = i.cutout
             item.createdAt = i.createdAt
+            item.updatedAt = i.updatedAt ?? i.createdAt
+            item.lastCheckAskCount = i.lastCheckAskCount
             context.insert(item)
             item.owner = i.ownerID.flatMap { memberByID[$0] }
             for (index, data) in i.billPages.enumerated() {

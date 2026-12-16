@@ -10,6 +10,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
+    # Report every data-race risk now (as warnings) so moving to Swift 6 later is easy.
+    SWIFT_STRICT_CONCURRENCY: complete
     MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
     # ---- The product name lives here (and only here). ----
@@ -58,7 +60,6 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
         CODE_SIGN_ENTITLEMENTS: JewelLocker/JewelLocker.entitlements
         TARGETED_DEVICE_FAMILY: "1"
-        INFOPLIST_KEY_CFBundleDisplayName: $(APP_DISPLAY_NAME)
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: Sindoor
         ENABLE_PREVIEWS: YES
@@ -68,6 +69,9 @@ targets:
       path: JewelLocker/Info.plist
       properties:
         CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        # Without these two, XcodeGen writes a fixed "1.0" / "1" and every upload clashes.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [en, hi, gu]
         UILaunchScreen:
@@ -81,6 +85,21 @@ targets:
         NSCameraUsageDescription: "To scan your jewellery bills and photograph your jewellery. Photos stay on this phone."
         NSFaceIDUsageDescription: "To keep your jewellery locker private."
         ITSAppUsesNonExemptEncryption: false
+        # iCloud sync: CloudKit tells the app about changes from other devices with silent pushes.
+        UIBackgroundModes: [remote-notification]
+        LockerCloudContainer: iCloud.com.jewelchief.app
+        # "Backup file" type, so Files and AirDrop open .jlbackup files with Jewel Chief.
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.jewelchief.backup
+            UTTypeDescription: Jewel Chief backup
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [jlbackup]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Jewel Chief backup
+            LSHandlerRank: Owner
+            LSItemContentTypes: [com.jewelchief.backup]
+        LSSupportsOpeningDocumentsInPlace: false
         # v1: every Locker Plus feature is free. Set to NO to try the free tier.
         LockerPlusForAll: true
 

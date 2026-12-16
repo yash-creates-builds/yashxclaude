@@ -20,13 +20,11 @@ enum Formatters {
         let when = relative(rates.updatedAt)
         switch snapshot.source {
         case .manual: return String(localized: "Your jeweller's rate · \(when)")
-        case .live, .cached:
-            if let name = rates.sourceName {
-                let label = rates.session.map { "\(name) \($0)" } ?? name
-                return String(localized: "\(label) rate · \(Formatters.day(rates.updatedAt))")
-            }
-            return snapshot.source == .live ? String(localized: "Live rate · updated \(when)")
-                                            : String(localized: "Saved rate · updated \(when)")
+        case .live:
+            // Never show the feed's own name: it's an indicative market rate, not an official one.
+            return String(localized: "Indicative market rate · updated \(when)")
+        case .cached:
+            return String(localized: "Saved market rate · updated \(when)")
         case .none: return String(localized: "No gold rate yet")
         }
     }
