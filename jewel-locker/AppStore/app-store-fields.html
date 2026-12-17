@@ -1,0 +1,128 @@
+<title>Jewel Chief store details</title>
+<meta name="claude:search" content="A copy-paste checklist for filling in the Jewel Chief App Store Connect listing. Each field from App Information, Pricing, App Privacy and the version page is shown in order with a Copy button and a tick box. Styled like the app: warm white paper, sindoor red and a thin gold rule.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBFAF8,#1A1614);--ink:light-dark(#2B2522,#F3F0EC);--soft:light-dark(#6E645E,#A89D96);--red:light-dark(#C8102E,#E0263F);--gold:light-dark(#B8975A,#A88A55);--card:light-dark(#FFFFFF,#231E1B);--sky:light-dark(#E4F2F7,#1E2D33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto}
+header{background:var(--red);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+header h1{font:600 clamp(32px,6vw,48px)/1.05 Lora,Georgia,serif;margin:0 0 10px}
+header p{margin:0;max-width:60ch;opacity:.92}
+.prog{display:flex;align-items:center;gap:12px;margin-top:22px}
+.bar{flex:1;height:8px;background:rgba(255,255,255,.3);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;width:0;transition:width .3s}
+.prog b{font-weight:600;white-space:nowrap}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px}
+nav a{flex:none;color:var(--red);text-decoration:none;border:1px solid var(--gold);border-radius:4px;padding:8px 12px;font-size:14px}
+h2{font:600 28px/1.15 Lora,Georgia,serif;color:var(--red);margin:36px 0 4px;padding-bottom:8px;border-bottom:.5px solid var(--red)}
+.where{color:var(--soft);font-size:14px;margin:0 0 14px}
+.f{background:var(--card);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:6px;padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+.f.done{opacity:.55}
+.f input[type=checkbox]{width:24px;height:24px;margin:2px 0 0 4px;accent-color:var(--red);grid-row:span 2}
+.f .k{font:500 15px Lora,Georgia,serif}
+.f .k small{font:13px Inter,sans-serif;color:var(--soft);margin-left:6px}
+.f .v{grid-column:2/4;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;background:var(--sky);border-radius:4px;padding:10px 12px}
+.f .v.tip{background:none;padding:0;color:var(--soft)}
+button{font:600 14px Inter,sans-serif;background:var(--red);color:#fff;border:0;border-radius:4px;min-height:40px;padding:0 14px;cursor:pointer}
+button:focus-visible,input:focus-visible,nav a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button.ok{background:var(--gold)}
+.note{border-left:3px solid var(--gold);padding:10px 14px;background:var(--card);border-radius:0 6px 6px 0;margin:10px 0 0;font-size:15px}
+footer{color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<header class="band"><div class="wrap">
+<h1>Jewel Chief store details</h1>
+<p>Everything App Store Connect asks for, in the order you'll see it. Tap <b>Copy</b>, paste it into the matching box, then tick it off.</p>
+<div class="prog"><div class="bar"><i id="pbar"></i></div><b id="ptxt">0 done</b></div>
+</div></header>
+
+<main class="band"><div class="wrap">
+<nav class="scroll" id="nav"></nav>
+<div id="list"></div>
+<footer><p>Screenshots: I'll make these separately and send them. Everything else on this page is final.</p></footer>
+</div></main>
+
+<script>
+{
+const S=[
+{id:'info',t:'1. App Information',w:'Jewel Chief → Distribution tab → left menu: General → App Information. Click Save at the top when done.',f:[
+['Name','Jewel Chief','already set'],
+['Subtitle','Your family\'s jewellery vault','30 characters max'],
+['Primary category','Finance','pick from the list',1],
+['Secondary category','Lifestyle','pick from the list',1],
+['Content Rights','Choose: "No, it does not contain, show, or access third-party content"','',1],
+['Age Rating','Click Set Up / Edit → answer "None" or "No" to every question → result is 4+','',1]]},
+{id:'price',t:'2. Pricing and Availability',w:'Left menu: Pricing and Availability.',f:[
+['Price','Free (₹0)','',1],
+['Countries','Keep all countries, but untick "China mainland" — China needs extra government paperwork you don\'t have.','',1]]},
+{id:'privacy',t:'3. App Privacy',w:'Left menu: Trust & Safety → App Privacy.',f:[
+['Privacy Policy URL','https://yash-creates-builds.github.io/yashxclaude/jewel-chief/privacy.html','works once GitHub Pages is on'],
+['Data collection','Click Get Started → "No, we do not collect data from this app" → Save → Publish. The label shows "Data Not Collected".','',1]]},
+{id:'version',t:'4. Version 1.0 page',w:'Left menu: iOS App → 1.0 Prepare for Submission. Scroll down past the screenshots.',f:[
+['Promotional Text','Scan a jewellery bill and Jewel Chief fills in the weight, purity and price, checks the bill, and shows what your family\'s gold is worth today.','170 max'],
+['Description',`Keep every piece of your family's jewellery — and its bill — in one private vault on your phone.
+
+SNAP THE BILL
+Scan a jewellery bill with your camera. Jewel Chief reads the weight, purity, gold rate, making charges, GST, HUID and total on your phone, and fills in the details for you. Nothing is uploaded.
+
+CHECK THE BILL
+In seconds, see "Looks fair" or the exact questions to ask your jeweller: does the maths add up, is the gold rate fair, are making charges usual for this piece, is GST 3%, is there a HUID.
+
+KNOW ITS VALUE
+See what your family's gold is worth today at today's indicative market rate (or your jeweller's own rate) — invested vs current worth, profit or loss, likely resale value, and how the value changes over days, months and years.
+
+FOR THE WHOLE FAMILY
+File each piece under the person it belongs to — Mom, Wife, Daughter, yourself. Bills are filed automatically under the name printed on them.
+
+READY PROOF
+Selling, exchanging or insuring? Make a proof PDF with today's value and the original bills in one tap.
+
+PRIVATE BY DESIGN
+No account needed. Your locker stays on your iPhone and in your own private iCloud, so it comes back on a new iPhone. We never see it. No ads, no tracking. Lock the app with Face ID and hide values with one tap.
+
+In English, हिन्दी and ગુજરાતી.
+
+Values are estimates of gold value only (net weight × purity × 24K rate). Diamonds, stones and making charges are not valued. Not a certified valuation.`,''],
+['Keywords','gold,jewellery,jewelry,hallmark,HUID,bill,gold rate,22K,24K,silver,valuation,locker,proof,family','100 max'],
+['Support URL','https://yash-creates-builds.github.io/yashxclaude/jewel-chief/support.html',''],
+['Marketing URL','Leave empty','optional',1],
+['Version','1.0',''],
+['Copyright','2026 Yash Parikh',''],
+['Build','Click "Add Build" → pick build 22 → Done','',1]]},
+{id:'review',t:'5. App Review Information',w:'Same Version 1.0 page, near the bottom.',f:[
+['Sign-in required','Untick it — no login is needed','',1],
+['First name','Yash',''],
+['Last name','Parikh',''],
+['Phone','Type your own mobile with +91 (only Apple sees it)','',1],
+['Email','yashparikhcreates@gmail.com',''],
+['Notes',`Jewel Chief is a private record of a family's jewellery. No account is needed and no demo login is required. Sign in with Apple is optional (Settings → Account). Data is stored on the device and, if the user is signed in to iCloud, synced through the user's own private CloudKit database. Deleting all data: Settings → Delete all my data.
+
+How to test:
+1. Onboarding: tap Continue, then "Open my locker".
+2. Tap + → "Add without a bill" and enter 10 g, 22K (or scan any jewellery bill).
+3. Tap Save to locker.
+4. Open the piece → "Check bill" to see the bill check.
+5. Value tab shows invested vs current worth; Sell tab makes a proof PDF.
+
+Permissions: Camera (to scan bills and photograph jewellery; photos stay on the device / the user's own iCloud). Face ID (optional app lock).
+
+The developer collects no data. The only network request downloads an indicative gold/silver market rate (no personal data). Values are labelled as gold-only estimates, not certified valuations. The app does not buy, sell, lend or give financial advice.`,''],
+['Release','Choose "Manually release this version" so you decide the launch day','',1]]}
+];
+let done={};try{done=JSON.parse(localStorage.getItem('jc-done')||'{}')}catch(e){}
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let n=0;
+document.getElementById('nav').innerHTML=S.map(s=>`<a href="#${s.id}">${esc(s.t)}</a>`).join('');
+document.getElementById('list').innerHTML=S.map(s=>`<section id="${s.id}"><h2>${esc(s.t)}</h2><p class="where">${esc(s.w)}</p>`+s.f.map(([k,v,h,tip])=>{const id='f'+(n++);return `<div class="f${done[id]?' done':''}" data-id="${id}"><input type="checkbox" id="${id}" aria-label="Done: ${esc(k)}"${done[id]?' checked':''}><label class="k" for="${id}">${esc(k)}${h?`<small>${esc(h)}</small>`:''}</label>${tip?'<span></span>':`<button type="button" data-v="${id}">Copy</button>`}<div class="v${tip?' tip':''}" id="v-${id}">${esc(v)}</div></div>`}).join('')+'</section>').join('');
+const prog=()=>{const t=document.querySelectorAll('.f').length,d=document.querySelectorAll('.f input:checked').length;document.getElementById('pbar').style.width=(d/t*100)+'%';document.getElementById('ptxt').textContent=`${d} of ${t} done`};
+document.addEventListener('change',e=>{const c=e.target.closest('.f input');if(!c)return;c.closest('.f').classList.toggle('done',c.checked);done[c.id]=c.checked;try{localStorage.setItem('jc-done',JSON.stringify(done))}catch(e){}prog()});
+document.addEventListener('click',async e=>{const b=e.target.closest('button[data-v]');if(!b)return;const txt=document.getElementById('v-'+b.dataset.v).textContent;try{await navigator.clipboard.writeText(txt);b.textContent='Copied';b.classList.add('ok')}catch(err){const r=document.createRange();r.selectNodeContents(document.getElementById('v-'+b.dataset.v));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected — press ⌘C'}setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1800)});
+prog();
+}
+</script>
