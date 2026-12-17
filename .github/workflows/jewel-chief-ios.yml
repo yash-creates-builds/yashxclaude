@@ -24,7 +24,7 @@ on:
         default: false
 
 concurrency:
-  group: jewel-chief-${{ github.ref }}
+  group: jewel-chief-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:
