@@ -101,10 +101,13 @@ jobs:
           BID=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist")
           xcrun simctl install "$SIM" "$APP"
           mkdir -p "$RUNNER_TEMP/raw"
+          # Warm-up launch: the first start after install is slow.
+          xcrun simctl launch "$SIM" "$BID" -JCDemo -JCScreen locker -onboardingDone YES -appLockEnabled NO
+          sleep 25
           for S in locker person item billcheck value sell; do
             xcrun simctl terminate "$SIM" "$BID" 2>/dev/null || true
             xcrun simctl launch "$SIM" "$BID" -JCDemo -JCScreen "$S" -onboardingDone YES -appLockEnabled NO
-            sleep 9
+            sleep 12
             xcrun simctl io "$SIM" screenshot "$RUNNER_TEMP/raw/$S.png"
             echo "captured $S"
           done

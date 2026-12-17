@@ -22,6 +22,11 @@ struct RootView: View {
         .animation(Motion.standard, value: onboardingDone)
         .background(Color.paper.ignoresSafeArea())
         .task {
+            if DemoMode.isOn {
+                rates.useDemoRate()
+                ValueHistory.recordToday(in: modelContext, rate24k: rates.rate24k)
+                return
+            }
             lock.validate()
             await account.refreshCredentialState()
             await rates.loadCached()
@@ -30,7 +35,7 @@ struct RootView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             lock.scenePhaseChanged(to: phase)
-            if phase == .active { Task { await rates.refresh() } }
+            if phase == .active, !DemoMode.isOn { Task { await rates.refresh() } }
         }
         .onChange(of: rates.snapshot) { _, snapshot in
             ValueHistory.recordToday(in: modelContext, rate24k: snapshot.rates?.perGram24k)

@@ -25,6 +25,16 @@ final class RatesStore {
         return MarketReference(rate24k: rates.perGram24k, date: rates.updatedAt)
     }
 
+    /// App Store screenshots only: a fixed sample market rate, no network.
+    func useDemoRate() {
+        let now = Date()
+        let today = GoldRates(perGram24k: 13_120, perGram22k: 12_020, perGram18k: 9_840, perGramSilver999: 158,
+                              updatedAt: now.addingTimeInterval(-2 * 3600), sourceName: nil, session: nil)
+        let yesterday = GoldRates(perGram24k: 13_015, perGram22k: 11_925, perGram18k: 9_760, perGramSilver999: 161,
+                                  updatedAt: now.addingTimeInterval(-26 * 3600), sourceName: nil, session: nil)
+        snapshot = RateSnapshot(rates: today, source: .live, warnings: [], previous: yesterday)
+    }
+
     func loadCached() async {
         snapshot = await service.cachedSnapshot()
         manual = await service.manualRate()
