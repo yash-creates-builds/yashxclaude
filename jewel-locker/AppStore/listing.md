@@ -57,8 +57,8 @@ Values are estimates of gold value only (net weight × purity × 24K rate). Diam
 **HI:** `सोना,गहने,हॉलमार्क,HUID,बिल,सोने का भाव,चाँदी,22K,लॉकर,परिवार`
 
 ## URLs
-- **Privacy policy URL:** https://yash-creates-builds.github.io/yashxclaude/jewel-chief/privacy.html *(turn on GitHub Pages first — see README)*
-- **Support URL:** https://yash-creates-builds.github.io/yashxclaude/jewel-chief/support.html
+- **Privacy policy URL:** https://jewelchief.vercel.app/privacy
+- **Support URL:** https://jewelchief.vercel.app/support
 
 ## App Privacy ("nutrition label")
 Answer **"No, we do not collect data from this app."** → shows **Data Not Collected**.

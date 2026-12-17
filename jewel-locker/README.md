@@ -108,7 +108,7 @@ Each "ask" comes with a polite question to say to the jeweller.
 | 1 | **Once, and again whenever the data models change:** run the app from Xcode on a device/simulator signed in to iCloud, with launch argument `-initCloudKitSchema` (Scheme → Run → Arguments). This creates the record types in the CloudKit **Development** environment. | Xcode |
 | 2 | CloudKit Console → `iCloud.com.jewelchief.app` → **Deploy Schema Changes** to Production. Without this, sync silently fails for App Store users. | icloud.developer.apple.com |
 | 3 | App ID `com.jewelchief.app` has **iCloud (CloudKit)**, **Push Notifications** and **Sign in with Apple** ticked. | developer.apple.com → Identifiers |
-| 4 | Privacy & support pages are live (GitHub Pages from `/docs`). | repo Settings → Pages |
+| 4 | Privacy & support pages are live at jewelchief.vercel.app (Vercel project, root `jewel-locker/website`). | vercel.com |
 | 5 | Bump `MARKETING_VERSION` in `project.yml` for a new App Store version. Build numbers come from CI automatically. | `project.yml` |
 | 6 | Test on a **real iPhone** from TestFlight: scan a bill, add a photo, Face ID lock, export PDF, delete a piece, iCloud sync to a second device. | TestFlight |
 
