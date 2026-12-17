@@ -26,8 +26,12 @@ struct StudioTile: View {
                     .scaledToFill()
                     .shimmer(active: shimmer)
             } else {
-                IllustrationView(illustration: placeholder, color: Color.sindoor.opacity(0.55))
-                    .padding(36)
+                // Margin scales with the tile, so small thumbnails (Sell list) still show the drawing.
+                GeometryReader { geo in
+                    IllustrationView(illustration: placeholder, color: Color.sindoor.opacity(0.55))
+                        .padding(min(geo.size.width, geo.size.height) * 0.16)
+                        .frame(width: geo.size.width, height: geo.size.height)
+                }
             }
         }
         .aspectRatio(1, contentMode: .fit)
