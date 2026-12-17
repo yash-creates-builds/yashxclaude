@@ -37,4 +37,4 @@ Jewel Chief is not directed at children and collects no data from anyone.
 - Delete everything: Settings → Delete all my data. This removes your locker from this iPhone and, if iCloud sync is on, from your iCloud too, and signs you out.
 
 ## Contact
-Questions about privacy: «SUPPORT_EMAIL»
+Questions about privacy: yashparikhcreates@gmail.com

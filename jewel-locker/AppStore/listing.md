@@ -7,7 +7,7 @@
 | **Category** | Finance (secondary: Lifestyle) | |
 | **Price** | Free | |
 | **Age rating** | 4+ (answer "None" to every question) | |
-| **Copyright** | 2026 «your name or company» | |
+| **Copyright** | 2026 Yash Parikh | |
 
 ## Promotional text (≤170)
 **EN:** Scan a jewellery bill and Jewel Chief fills in the weight, purity and price, checks the bill, and shows what your family's gold is worth today.
