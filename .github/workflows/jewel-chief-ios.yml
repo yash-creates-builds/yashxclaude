@@ -18,6 +18,10 @@ on:
         description: "Upload a build to TestFlight"
         type: boolean
         default: false
+      screenshots:
+        description: "Make App Store screenshots (6.9-inch iPhone)"
+        type: boolean
+        default: false
 
 concurrency:
   group: jewel-chief-${{ github.ref }}
@@ -57,6 +61,61 @@ jobs:
           done
           xcrun simctl spawn booted log show --last 15m --style compact \
             --predicate 'process == "JewelLocker" AND (messageType == error OR messageType == fault)' 2>/dev/null | tail -60 || true
+
+  screenshots:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.screenshots }}
+    runs-on: macos-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: jewel-locker
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use the newest release Xcode
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | grep -viE 'beta|rc' | sort -V | tail -1)"
+          xcodebuild -version
+      - name: Generate Xcode project
+        run: brew install xcodegen && xcodegen
+      - name: Pick and boot the biggest iPhone (6.9-inch)
+        run: |
+          SIM=$(xcrun simctl list devices available | grep -Eo 'iPhone 1[6-9] Pro Max' | sort -V | tail -1)
+          [ -n "$SIM" ] || SIM=$(xcrun simctl list devices available | grep -Eo 'iPhone [0-9]+ Pro Max' | sort -V | tail -1)
+          echo "SIM=$SIM" >> "$GITHUB_ENV"
+          echo "Using: $SIM"
+          xcrun simctl boot "$SIM" || true
+          xcrun simctl bootstatus "$SIM" -b
+          xcrun simctl ui "$SIM" appearance light
+          xcrun simctl status_bar "$SIM" override --time "9:41" --batteryState charged --batteryLevel 100 \
+            --cellularMode active --cellularBars 4 --wifiBars 3 --dataNetwork wifi
+      - name: Build (Debug, Simulator)
+        run: |
+          xcodebuild build -project JewelLocker.xcodeproj -scheme JewelLocker -configuration Debug \
+            -destination "platform=iOS Simulator,name=$SIM" -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO LOCKER_CLOUD_CONTAINER= -quiet
+      - name: Capture screens with sample data
+        run: |
+          APP=$(ls -d "$RUNNER_TEMP"/dd/Build/Products/Debug-iphonesimulator/*.app | head -1)
+          BID=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist")
+          xcrun simctl install "$SIM" "$APP"
+          mkdir -p "$RUNNER_TEMP/raw"
+          for S in locker person item billcheck value sell; do
+            xcrun simctl terminate "$SIM" "$BID" 2>/dev/null || true
+            xcrun simctl launch "$SIM" "$BID" -JCDemo -JCScreen "$S" -onboardingDone YES -appLockEnabled NO
+            sleep 9
+            xcrun simctl io "$SIM" screenshot "$RUNNER_TEMP/raw/$S.png"
+            echo "captured $S"
+          done
+      - name: Add captions
+        run: |
+          python3 -m pip install --quiet --break-system-packages pillow || python3 -m pip install --quiet pillow
+          python3 AppStore/screenshots/frame.py "$RUNNER_TEMP/raw" "$RUNNER_TEMP/framed" JewelLocker/Resources/Fonts/Lora.ttf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-store-screenshots
+          path: |
+            ${{ runner.temp }}/framed
+            ${{ runner.temp }}/raw
 
   testflight:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.upload }}

@@ -48,7 +48,7 @@ struct RootView: View {
 
 struct MainTabView: View {
     enum Tab: Hashable { case locker, netWorth, sell, settings }
-    @State private var tab: Tab = .locker
+    @State private var tab: Tab = DemoMode.initialTab
 
     var body: some View {
         TabView(selection: $tab) {

@@ -64,6 +64,17 @@ struct LockerView: View {
 
     var body: some View {
         NavigationStack(path: $path) {
+            lockerContent
+        }
+        .task {
+            // App Store screenshots only (Debug builds launched with -JCDemo).
+            guard DemoMode.isOn, path.isEmpty else { return }
+            for route in DemoMode.lockerPath(items: items, members: members) { path.append(route) }
+        }
+    }
+
+    @ViewBuilder private var lockerContent: some View {
+        Group {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
                     SectionHeader(label: "My locker", title: "Your jewellery")

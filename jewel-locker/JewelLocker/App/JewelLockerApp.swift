@@ -11,7 +11,7 @@ struct JewelLockerApp: App {
         #if DEBUG
         LockerStore.initializeCloudKitSchemaIfRequested()
         #endif
-        _store = State(initialValue: LockerStore.open())
+        _store = State(initialValue: DemoMode.isOn ? DemoMode.openStore() : LockerStore.open())
     }
 
     var body: some Scene {
