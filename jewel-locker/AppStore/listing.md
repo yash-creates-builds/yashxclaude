@@ -3,7 +3,7 @@
 | Field | English | Hindi (हिन्दी) |
 |---|---|---|
 | **App name** (≤30) | Jewel Chief | Jewel Chief |
-| **Subtitle** (≤30) | Your family's jewellery vault | परिवार के गहनों की तिजोरी |
+| **Subtitle** (≤30) | Jewellery bills, value & proof | परिवार के गहनों की तिजोरी |
 | **Category** | Finance (secondary: Lifestyle) | |
 | **Price** | Free | |
 | **Age rating** | 4+ (answer "None" to every question) | |
