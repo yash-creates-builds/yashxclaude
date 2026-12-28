@@ -84,7 +84,7 @@ strong { font-weight: 750; font-variant-numeric: tabular-nums; }
 .dots.year button { padding: 17%; }
 .dots i { width: 100%; height: 100%; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid #9c9aa3; font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; }
 .dots button:disabled { cursor: default; } .dots :disabled i { border-color: var(--line); color: #8a8890; font-weight: 450; }
-.dots .on i { background: var(--ink); border-color: var(--ink); color: #fff; }
+.dots .on i { background: var(--main); border-color: var(--main); color: #fff; }
 .dots .now i { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--main); }
 .pick { position: relative; } .pill { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px 0 18px; border-radius: 22px; background: var(--well); font-weight: 650; } .pill .ic { width: 20px; }
 .veil { position: fixed; inset: 0; z-index: 6; }
@@ -183,7 +183,7 @@ summary::after { content: "+"; font-size: 24px; color: var(--soft); } [open] > s
 .guess, .opt { border: 0; }
 .status h2, .figures strong, .kcal strong, .weight strong, .money input, .weigh input { font-weight: 400; }
 
-/* Violet: the working accent on white screens. Gym-day dots stay black. */
+/* Violet: the working accent on white screens. Gym-day dots are violet too. */
 .btn.dark, .btn.main:not(.big) { background: var(--main); color: #fff; }
 .chips [aria-pressed=true], .picks [aria-pressed=true] { background: var(--main); color: #fff; }
 .kcal strong, .weight strong, .screen > .figures strong, .plan h2, .plan .figures strong, .status:not(.soon):not(.late) h2, .qty, .weigh input, .money { color: var(--main); }
@@ -206,7 +206,7 @@ body { font-size: 16px; } small, .figures p { font-size: 14px; } .hint { font-si
 .card .pick { align-self: flex-start; margin: 0 0 8px -18px; } .card .pill { background: none; padding: 0 14px 0 18px; font-weight: 600; } .card .pop { right: auto; left: 0; }
 .fit { flex: 1; min-height: 0; position: relative; }
 .grid { position: absolute; inset: 0; width: 100%; display: grid; place-items: center; place-content: center; } .grid i { width: 70%; aspect-ratio: 1; border-radius: 50%; border: 1.2px solid rgb(25 24 26 / .42); } .grid:not(.year) i { width: 74%; }
-.grid .on { background: var(--ink); border-color: var(--ink); }
+.grid .on { background: var(--main); border-color: var(--main); }
 .due { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px 0 18px; margin-bottom: 10px; border-radius: 16px; background: var(--ink); color: #fff; font-weight: 600; } .due .ic { width: 18px; }
 .welcome .btn.main { margin-top: auto; min-height: 56px; }
 .btn.main.big { background: var(--main); color: #fff; } .status:not(.soon) + .btn.main.big, .snap .btn.main.big { background: var(--yellow); color: var(--ink); }
@@ -251,6 +251,6 @@ body { font-size: 16px; } small, .figures p { font-size: 14px; } .hint { font-si
 
 /* First day done */
 .finished h1 { font-size: 30px; line-height: 40px; margin-top: 72px; } .finished p { margin-top: 10px; } .finished h2 { font-size: 20px; margin-bottom: 8px; }
-.first-week { display: flex; justify-content: space-between; margin: 44px 0 64px; } .first-week span { display: grid; justify-items: center; gap: 8px; font-size: 13px; color: var(--soft); } .first-week i { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #A5A4A9; } .first-week .on { background: var(--ink); border-color: var(--ink); }
+.first-week { display: flex; justify-content: space-between; margin: 44px 0 64px; } .first-week span { display: grid; justify-items: center; gap: 8px; font-size: 13px; color: var(--soft); } .first-week i { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #A5A4A9; } .first-week .on { background: var(--main); border-color: var(--main); }
 .pick, .chooser { z-index: 6; } .snack.top { bottom: calc(env(safe-area-inset-bottom) + 146px); }
 @media (max-width: 350px) { .set label { width: 100px; padding: 0 10px; } .set { gap: 8px; } .weigh label { min-width: 130px; } .welcome h1 { font-size: 28px; } .brand { font-size: 16px; } .switch { gap: 14px; } }

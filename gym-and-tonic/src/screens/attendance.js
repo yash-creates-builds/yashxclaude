@@ -1,4 +1,4 @@
-// Attendance as a grid of dots, one per day. Black = went. Empty ring = didn't.
+// Attendance as a grid of dots, one per day. Violet = went. Empty ring = didn't.
 import { screen, go, refresh, openSheet, closeSheet } from '../ui/router.js';
 import { progressHead, tabs, plural, snack, esc } from '../ui/kit.js';
 import { I } from '../ui/icons.js';

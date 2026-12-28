@@ -4,7 +4,7 @@ My gym diary, as an installable web app.
 
 | Tab | What it does |
 |---|---|
-| Today | Which gym day it is, a dot for every day (black = went, empty = did not), and Start session |
+| Today | Which gym day it is, a dot for every day (purple = went, empty = did not), and Start session |
 | Food | Snap a meal for a calorie estimate, or add by hand. Calories and macros (protein, carbs, fat) against your goal |
 | Progress | Attendance (week, month, year, streak) and Workouts (body weight chart, every session) |
 | Profile (top right of Today) | Goal, gym fee, gym days a week, backup |
