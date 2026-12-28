@@ -1,25 +1,26 @@
-/* Gym and Tonic: four colours only, plus tints of them.
-   Indigo #33266E = the brand and main buttons. Yellow #FAED26 = the one thing to notice.
-   Black #19181A = text and gym days. White #FFFFFF = the page. */
-@font-face { font-family: "Dune Rise"; src: url("./fonts/DuneRise.ttf") format("truetype"); font-display: swap; }
+/* Gym and Tonic: white and black lead. Yellow #FAED26 marks the main action and progress.
+   Indigo #33266E is a small accent: current tab, charts, today. Greys are tints of the black.
+   Dune Rise = headings and big numbers. Lato = everything you read. */
+@font-face { font-family: "Dune Rise"; src: url("./fonts/DuneRise.ttf") format("truetype"); font-display: swap; unicode-range: U+20-2B, U+2D-7E; /* no comma: this font draws it like a full stop */ }
 :root {
-  --page: #FFFFFF; --card: #FFFFFF; --ink: #19181A; --soft: #615F66; --line: #DDDBE3; --well: #F1F0F6;
-  --floor: #33266E; --floor-soft: #CDC8E4; --floor-well: #483A8A;
+  --page: #FFFFFF; --card: #FFFFFF; --ink: #19181A; --soft: #626165; --line: #DEDEDF; --well: #F2F2F3;
+  --floor: #19181A; --floor-soft: #C6C5C9; --floor-well: #39383C;
   --main: #33266E; --yellow: #FAED26; --yellow-l: #FDF8B0;
+  --dune: "Dune Rise", "Lato", sans-serif;
   color-scheme: light;
 }
 * { box-sizing: border-box; min-width: 0; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 450 17px/1.45 "Archivo Variable", system-ui, sans-serif; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 17px/1.45 "Lato", system-ui, sans-serif; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
 body.locked { overflow: hidden; }
 button, input { font: inherit; color: inherit; }
 button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; text-align: inherit; }
 button:active:not(:disabled) { opacity: .75; }
 h1, h2, h3, p { margin: 0; }
-h1 { font-size: 34px; line-height: 1.05; font-weight: 750; font-stretch: 112%; letter-spacing: -.015em; }
-h2 { font-size: 20px; line-height: 1.2; font-weight: 700; font-stretch: 106%; }
+h1 { font-size: 34px; line-height: 1.05; font-weight: 750; letter-spacing: -.015em; }
+h2 { font-size: 20px; line-height: 1.2; font-weight: 700; }
 h3 { font-size: 15px; font-weight: 600; color: var(--soft); }
 small { font-size: 15px; color: var(--soft); }
-strong { font-weight: 750; font-stretch: 112%; font-variant-numeric: tabular-nums; }
+strong { font-weight: 750; font-variant-numeric: tabular-nums; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--main); outline-offset: 2px; }
 .sheet:focus { outline: none; }
@@ -40,7 +41,7 @@ strong { font-weight: 750; font-stretch: 112%; font-variant-numeric: tabular-num
 
 /* buttons */
 .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; padding: 8px 20px; border-radius: 14px; font-weight: 650; text-align: center; }
-.btn.main { background: var(--main); color: #fff; } .hero .btn.main { background: var(--yellow); color: var(--ink); }
+.btn.main { background: var(--ink); color: #fff; } .btn.main.big { background: var(--yellow); color: var(--ink); }
 .btn.dark { background: var(--ink); color: #fff; }
 .btn.quiet { background: var(--well); }
 .btn.ghost { color: #fff; min-height: 48px; }
@@ -148,8 +149,8 @@ strong { font-weight: 750; font-stretch: 112%; font-variant-numeric: tabular-num
 
 /* payments */
 .status { background: var(--well); border-radius: 20px; padding: 24px 22px; margin-bottom: 14px; }
-.status h2 { font-size: 36px; line-height: 1.05; margin-bottom: 8px; font-weight: 750; font-stretch: 112%; }
-.status.ok { background: var(--floor); color: #fff; } .status.soon { background: var(--yellow); } .status.late { background: var(--ink); color: #fff; }
+.status h2 { font-size: 36px; line-height: 1.05; margin-bottom: 8px; font-weight: 750; }
+.status.ok { background: var(--well); } .status.soon { background: var(--yellow); } .status.late { background: var(--ink); color: #fff; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 18px; }
 .chips button { min-height: 44px; padding: 0 16px; border-radius: 12px; background: var(--well); font-weight: 600; }
 .chips [aria-pressed=true] { background: var(--ink); color: #fff; }
@@ -170,10 +171,10 @@ strong { font-weight: 750; font-stretch: 112%; font-variant-numeric: tabular-num
 .weigh { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 22px 0; }
 .weigh label { display: flex; align-items: baseline; justify-content: center; gap: 6px; font-size: 22px; font-weight: 600; border-bottom: 2px solid var(--ink); }
 .weigh label.wrong { background: var(--yellow); }
-.weigh input { width: 3.1em; border: 0; background: none; outline: none; font-size: 56px; line-height: 1.1; font-weight: 750; font-stretch: 105%; text-align: right; padding: 0; }
+.weigh input { width: 3.1em; border: 0; background: none; outline: none; font-size: 56px; line-height: 1.1; font-weight: 750; text-align: right; padding: 0; }
 .round { width: 56px; height: 56px; border-radius: 50%; background: var(--well); display: grid; place-items: center; flex: none; }
 .opts { margin-top: 8px; height: 56dvh; overflow: auto; } .opts h3 { margin: 18px 0 2px; }
-.opt { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 50px; border-bottom: 1px solid var(--line); font-weight: 550; } .opt.new { color: var(--main); }
+.opt { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 50px; border-bottom: 1px solid var(--line); font-weight: 550; } .opt.new { color: var(--main); font-weight: 700; }
 .snack { position: fixed; z-index: 20; left: 14px; right: 14px; bottom: calc(env(safe-area-inset-bottom) + 84px); max-width: 520px; margin: 0 auto; background: var(--ink); color: #fff; border-radius: 14px; padding: 8px 8px 8px 18px; min-height: 52px; display: flex; align-items: center; gap: 10px; opacity: 0; transform: translateY(10px); pointer-events: none; visibility: hidden; transition: opacity .18s, transform .18s; box-shadow: 0 6px 24px #0003; }
 .snack.show { opacity: 1; transform: none; pointer-events: auto; visibility: visible; } .snack.high { bottom: calc(env(safe-area-inset-bottom) + 106px); } .snack.bad { background: var(--yellow); color: var(--ink); }
 .snack span { flex: 1; } .snack button { min-height: 40px; padding: 0 14px; border-radius: 10px; background: #ffffff26; font-weight: 650; }
@@ -202,10 +203,19 @@ strong { font-weight: 750; font-stretch: 112%; font-variant-numeric: tabular-num
 .picks { display: grid; gap: 10px; margin: 8px 0 20px; } .picks button { background: var(--well); border-radius: 16px; padding: 14px 18px; min-height: 56px; } .picks b, .picks small { display: block; }
 .picks [aria-pressed=true] { background: var(--ink); color: #fff; } .picks [aria-pressed=true] small { color: var(--floor-soft); }
 .three { display: grid; grid-template-columns: 1fr 1.2fr 1.2fr; gap: 10px; margin-bottom: 10px; } .three label { font-size: 15px; font-weight: 600; color: var(--soft); }
-.plan { background: var(--floor); color: #fff; border-radius: 20px; padding: 22px; margin-bottom: 16px; } .plan h2 { font-size: 32px; font-stretch: 112%; margin: 4px 0 20px; }
+.plan { background: var(--floor); color: #fff; border-radius: 20px; padding: 22px; margin-bottom: 16px; } .plan h2 { font-size: 32px; margin: 4px 0 20px; }
 .plan .figures { margin: 0; } .plan .figures p, .plan .figures strong { color: #fff; } .plan .figures strong { font-size: 36px; }
 .plan ~ p { margin-bottom: 12px; } .warn { background: var(--yellow-l); padding: 14px 16px; border-radius: 14px; }
 
-.head h1 { flex: 1; } .brand { font: 400 clamp(17px, 5.4vw, 25px)/1 "Dune Rise", "Archivo Variable", sans-serif; letter-spacing: .06em; color: #fff; white-space: nowrap; }
+.head h1 { flex: 1; } .brand { font: 400 clamp(17px, 5.4vw, 25px)/1 var(--dune); letter-spacing: .06em; color: #fff; white-space: nowrap; }
 .hint + .btn, .screen > h2 + .btn { margin-top: 12px; } .chart { margin-top: 24px; }
 @media (max-width: 350px) { .tabs button { font-size: 11.5px; } }
+
+/* Dune Rise has one thin weight: give it size and air, never fake bold */
+h1, h2, strong, .weigh input, .money input { font-family: var(--dune); font-weight: 400; font-synthesis: none; letter-spacing: .02em; }
+h1 { font-size: clamp(17px, 5.7vw, 26px); line-height: 1.2; white-space: nowrap; } h2 { font-size: 17px; line-height: 1.35; }
+.head.sub h1 { font-size: 20px; } .hero h1 { white-space: normal; font-size: 26px; line-height: 1.3; margin-top: 14px; }
+.sheet > h2, .sheet form > h2 { font-size: 20px; } .quiz h2 { font-size: 22px; } .status h2, .plan h2 { font-size: 25px; line-height: 1.25; }
+.figures strong { font-size: 34px; line-height: 1.25; } .plan .figures strong { font-size: 27px; }
+.weight strong { font-size: 34px; } .kcal strong { font-size: 46px; line-height: 1.15; } .weigh input { font-size: 42px; width: 3.6em; } .qty { font-size: 44px; }
+.ex h2 { font: 700 20px/1.25 "Lato", sans-serif; letter-spacing: 0; }

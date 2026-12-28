@@ -32,7 +32,7 @@ screen('goal', {
     if (a) return `<main class="screen quiz">${top('My goal')}<p class="hint">Step ${step + 1} of ${flow().length}</p>${STEPS[flow()[step]]()}</main>`;
     const t = p.target; const w = lastWeight(); const { burn, note } = targets(p);
     return `<main class="screen">${top('My goal')}
-      <section class="plan"><p>${AIMS[p.aim].name}${p.aim === 'sport' && p.sport && p.sport !== 'Other' ? `: ${esc(p.sport)}` : ''}</p><h2>${t.kcal.toLocaleString('en-IN')} kcal a day</h2>
+      <section class="plan"><p>${AIMS[p.aim].name}${p.aim === 'sport' && p.sport && p.sport !== 'Other' ? `: ${esc(p.sport)}` : ''}. Every day, eat about:</p><h2>${t.kcal.toLocaleString('en-IN')} kcal</h2>
         <div class="figures"><p><strong>${t.p}</strong>g protein</p><p><strong>${t.c}</strong>g carbs</p><p><strong>${t.f}</strong>g fat</p></div></section>
       ${note ? `<p class="warn">${note}</p>` : `<p>${AIMS[p.aim].tip}</p>`}
       <p class="hint">${p.own ? 'You set these numbers yourself.' : `You burn about ${burn.toLocaleString('en-IN')} kcal a day at ${p.kg} kg, training ${p.days} ${p.days === 1 ? 'day' : 'days'} a week.`} This is an estimate, not medical advice. If you have a health condition or are pregnant, ask a doctor.</p>

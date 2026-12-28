@@ -1,4 +1,7 @@
-import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/lato/latin-400.css';
+import '@fontsource/lato/latin-ext-400.css';
+import '@fontsource/lato/latin-700.css';
+import '@fontsource/lato/latin-ext-700.css';
 import './style.css';
 import { load, onSaveFail } from './core/db.js';
 import { S, start, refresh } from './ui/router.js';

@@ -41,4 +41,4 @@ npm test
 - The diary lives only in the browser (`localStorage`), on one device. Settings → Backup saves and restores a file.
 - Meal photos are sent to Anthropic for the estimate and are not kept by the app. The model (`claude-opus-5-6`) requires 30-day data retention at Anthropic.
 - Voice uses the browser's own speech engine.
-- The name is set in Dune Rise by Fontswan, under the SIL Open Font License (`public/dune-rise-licence.txt`).
+- Headings are set in Dune Rise by Fontswan, under the SIL Open Font License (`public/dune-rise-licence.txt`).
