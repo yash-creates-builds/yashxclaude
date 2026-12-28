@@ -1,0 +1,132 @@
+# Generate the Xcode project with XcodeGen:  brew install xcodegen && xcodegen
+name: JewelLocker
+options:
+  bundleIdPrefix: com.jewelchief
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    # Report every data-race risk now (as warnings) so moving to Swift 6 later is easy.
+    SWIFT_STRICT_CONCURRENCY: complete
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # ---- The product name lives here (and only here). ----
+    APP_DISPLAY_NAME: "Jewel Chief"
+    # Your own reverse-domain ID, the same one you register in App Store Connect (CI passes it in).
+    APP_BUNDLE_ID: com.jewelchief.app
+    # iCloud sync container. Leave empty for unsigned Simulator/CI builds (CloudKit crashes without the entitlement).
+    LOCKER_CLOUD_CONTAINER: iCloud.com.jewelchief.app
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
+
+packages:
+  JewelKit:
+    path: Packages/JewelKit
+
+targets:
+  JewelLocker:
+    type: application
+    platform: iOS
+    sources:
+      - path: JewelLocker
+    dependencies:
+      - package: JewelKit
+        product: JewelCore
+      - package: JewelKit
+        product: BillParser
+      - package: JewelKit
+        product: BillChecker
+      - package: JewelKit
+        product: ValuationEngine
+      - package: JewelKit
+        product: GoldRateService
+      - package: JewelKit
+        product: EntitlementService
+      - package: JewelKit
+        product: BillScanner
+      - package: JewelKit
+        product: PhotoStudio
+      - package: JewelKit
+        product: PDFExporter
+      - package: JewelKit
+        product: VaultSecurity
+      - sdk: Charts.framework
+      - sdk: PDFKit.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        CODE_SIGN_ENTITLEMENTS: JewelLocker/JewelLocker.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: Sindoor
+        ENABLE_PREVIEWS: YES
+        DEVELOPMENT_TEAM: ""   # your Team ID (CI passes it in)
+        CODE_SIGN_STYLE: Automatic
+    info:
+      path: JewelLocker/Info.plist
+      properties:
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        # Without these two, XcodeGen writes a fixed "1.0" / "1" and every upload clashes.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, hi, gu]
+        UILaunchScreen:
+          UIColorName: Paper
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIAppFonts:
+          - Lora.ttf
+          - Lora-Italic.ttf
+          - NotoSerifDevanagari.ttf
+          - NotoSerifGujarati.ttf
+        NSCameraUsageDescription: "To scan your jewellery bills and photograph your jewellery. Photos stay on this phone."
+        NSFaceIDUsageDescription: "To keep your jewellery locker private."
+        ITSAppUsesNonExemptEncryption: false
+        # iCloud sync: CloudKit tells the app about changes from other devices with silent pushes.
+        UIBackgroundModes: [remote-notification]
+        LockerCloudContainer: $(LOCKER_CLOUD_CONTAINER)
+        # "Backup file" type, so Files and AirDrop open .jlbackup files with Jewel Chief.
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.jewelchief.backup
+            UTTypeDescription: Jewel Chief backup
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [jlbackup]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Jewel Chief backup
+            LSHandlerRank: Owner
+            LSItemContentTypes: [com.jewelchief.backup]
+        LSSupportsOpeningDocumentsInPlace: false
+        # v1: every Locker Plus feature is free. Set to NO to try the free tier.
+        LockerPlusForAll: true
+
+  JewelLockerTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [JewelLockerTests]
+    dependencies:
+      - target: JewelLocker
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  JewelLocker:
+    build:
+      targets:
+        JewelLocker: all
+    test:
+      targets:
+        - JewelLockerTests
+        - package: JewelKit/JewelCoreTests
+        - package: JewelKit/BillParserTests
+        - package: JewelKit/BillCheckerTests
+        - package: JewelKit/ValuationEngineTests
+        - package: JewelKit/GoldRateServiceTests
+        - package: JewelKit/EntitlementServiceTests
+        - package: JewelKit/VaultSecurityTests
