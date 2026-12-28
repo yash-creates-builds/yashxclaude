@@ -197,12 +197,12 @@ body { font-size: 16px; } small, .figures p { font-size: 14px; } .hint { font-si
 
 /* Welcome: white into yellow, the day, the dots, one button */
 .brand { font: 400 20px/1 var(--dune); letter-spacing: .06em; white-space: nowrap; }
-.welcome { min-height: 100dvh; display: flex; background: linear-gradient(176deg, #FFFFFF 26%, #FBF9C4 46%, #F5F07A 64%, #F2EB40 88%); padding: env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 62px); }
+.welcome { min-height: 100dvh; display: flex; position: relative; isolation: isolate; background: #fff; padding: env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 62px); }
 .welcome.first { padding-bottom: env(safe-area-inset-bottom); }
 .welcome .col { width: 100%; max-width: 430px; margin: 0 auto; padding: 14px 20px; display: flex; flex-direction: column; }
 .welcome header { display: flex; justify-content: space-between; align-items: center; min-height: 44px; } .welcome header button { min-height: 44px; padding-left: 16px; }
 .welcome h1 { margin: 10px 0 14px; font-size: 32px; line-height: 1.25; letter-spacing: .01em; }
-.card { flex: 1; min-height: 250px; max-height: 560px; display: flex; flex-direction: column; background: rgb(255 255 255 / .55); border-radius: 26px; padding: 10px 28px 22px; margin-bottom: 14px; }
+.card { flex: 1; min-height: 250px; max-height: 560px; display: flex; flex-direction: column; background: rgb(255 255 255 / .86); border-radius: 26px; padding: 10px 28px 22px; margin-bottom: 14px; }
 .card .pick { align-self: flex-start; margin: 0 0 8px -18px; } .card .pill { background: none; padding: 0 14px 0 18px; font-weight: 600; } .card .pop { right: auto; left: 0; }
 .fit { flex: 1; min-height: 0; position: relative; }
 .grid { position: absolute; inset: 0; width: 100%; display: grid; place-items: center; place-content: center; } .grid i { width: 70%; aspect-ratio: 1; border-radius: 50%; border: 1.2px solid rgb(25 24 26 / .42); } .grid:not(.year) i { width: 74%; }
@@ -256,12 +256,12 @@ body { font-size: 16px; } small, .figures p { font-size: 14px; } .hint { font-si
 @media (max-width: 350px) { .set label { width: 100px; padding: 0 10px; } .set { gap: 8px; } .weigh label { min-width: 130px; } .welcome h1 { font-size: 28px; } .brand { font-size: 16px; } .switch { gap: 14px; } }
 
 /* Login: the PIN as four dots */
-#gate { position: fixed; inset: 0; z-index: 30; overflow-y: auto; background: linear-gradient(176deg, #FFFFFF 26%, #FBF9C4 52%, #F5F07A 74%, #F2EB40 100%); } #gate[hidden] { display: none; }
+#gate { position: fixed; inset: 0; z-index: 30; overflow-y: auto; background: #fff; } #gate[hidden] { display: none; }
 .gate { min-height: 100%; max-width: 390px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: calc(env(safe-area-inset-top) + 24px) 24px calc(env(safe-area-inset-bottom) + 24px); }
 .gate h1 { font-size: 28px; line-height: 1.3; margin: 36px 0 12px; overflow-wrap: anywhere; } .gate form { width: 100%; } .gate .well { background: #fff; } .gate form .btn { width: 100%; min-height: 56px; }
 .pin { display: flex; gap: 18px; margin: 30px 0 14px; } .pin i { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--ink); } .pin .on { background: var(--main); border-color: var(--main); }
 .gate .note { min-height: 24px; font-weight: 600; margin: 4px 0 12px; } .gate.busy .pin { opacity: .5; }
-.keys { display: grid; grid-template-columns: repeat(3, 76px); gap: 12px 20px; } .keys button { height: 76px; border-radius: 50%; background: rgb(255 255 255 / .75); font-size: 26px; font-weight: 600; text-align: center; display: grid; place-items: center; } .keys button:active { background: var(--main); color: #fff; }
+.keys { display: grid; grid-template-columns: repeat(3, 76px); gap: 12px 20px; } .keys button { height: 76px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1.2px rgb(25 24 26 / .12); font-size: 26px; font-weight: 600; text-align: center; display: grid; place-items: center; } .keys button:active { background: var(--main); color: #fff; }
 @media (max-height: 700px) { .gate h1 { margin-top: 16px; font-size: 24px; } .pin { margin: 16px 0 6px; } .keys { grid-template-columns: repeat(3, 62px); gap: 8px 20px; } .keys button { height: 62px; } }
 
 /* People */
@@ -270,3 +270,8 @@ body { font-size: 16px; } small, .figures p { font-size: 14px; } .hint { font-si
 .url { overflow-wrap: anywhere; user-select: all; background: var(--well); border-radius: 14px; padding: 14px; font-size: 14px; margin: 14px 0; } .lab { display: block; font-weight: 600; margin-top: 14px; } .lab .field { margin-top: 6px; }
 .tabs div:has(button:nth-child(2):last-child) { grid-template-columns: repeat(2, 1fr); }
 .person + .hint { margin: 16px 0 20px; }
+
+/* Living pixels behind the welcome and login screens; the athlete runs along the top of the dots card */
+.pix { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; image-rendering: pixelated; }
+#gate { isolation: isolate; } #gate .pix { position: fixed; }
+@media (min-height: 640px) { .welcome h1 { margin-bottom: 72px; } }

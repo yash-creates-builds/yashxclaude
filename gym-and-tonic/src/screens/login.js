@@ -1,6 +1,7 @@
 // The PIN screen. It covers the app until the right person is holding the device.
 import { esc, snack } from '../ui/kit.js';
 import { I } from '../ui/icons.js';
+import { pixels } from '../ui/pixels.js';
 import { login, opened, setOpened, join, unlock, rpc, why, hasDiary } from '../platform/cloud.js';
 import { saveBackup } from './settings.js';
 
@@ -8,7 +9,7 @@ const gate = () => document.getElementById('gate');
 const app = () => document.getElementById('app');
 let pad = null;
 
-function open(html) { gate().innerHTML = html; gate().hidden = false; app().inert = true; document.body.classList.add('locked'); }
+function open(html) { gate().innerHTML = `<canvas class="pix" aria-hidden="true"></canvas>${html}`; pixels(gate().firstElementChild); gate().hidden = false; app().inert = true; document.body.classList.add('locked'); }
 function close() { pad = null; gate().hidden = true; gate().innerHTML = ''; app().inert = false; document.body.classList.remove('locked'); }
 
 function paint(note = pad.note) {
@@ -30,10 +31,10 @@ async function press(key) {
   if (key === 'x') pad.pin = pad.pin.slice(0, -1); else if (pad.pin.length < 4) pad.pin += key;
   paint('');
   if (pad.pin.length < 4) return;
-  const p = pad; p.busy = true; gate().firstElementChild.classList.add('busy');
+  const p = pad; p.busy = true; gate().querySelector('main').classList.add('busy');
   const bad = await p.done(p.pin);
   if (pad !== p) return;
-  p.busy = false; p.pin = ''; gate().firstElementChild.classList.remove('busy'); paint(bad || '');
+  p.busy = false; p.pin = ''; gate().querySelector('main').classList.remove('busy'); paint(bad || '');
 }
 
 /* ---------------------------------------------------------------- first time on this device */
