@@ -1,10 +1,10 @@
-// The yellow as slow, shimmering pixels, and a small pixel athlete crossing the top of a card: football, basketball, skipping, tennis.
+// Slow, shimmering grey pixels, and a small pixel athlete crossing the top of a card: football, basketball, skipping, tennis.
 // One canvas, drawn at a third of its size, 12 frames a second. It stops by itself when the canvas leaves the page.
 const CELL = 3; // one athlete pixel on screen; the background uses squares of two
 const SPEED = 21; const PAUSE = 1.6; // athlete pixels a second; seconds between two passes
-// In dark mode the athlete turns white and the pale yellow becomes a deep one; the bright yellow stays
-const LIGHT = { INK: '#19181A', FAR: '#77757C', BALL: '#5E5DC4', TONES: ['#FFFFFF', '#FAF7B0', '#F2EB40'], from: 0.2, over: 0.62 };
-const DARK = { INK: '#FFFFFF', FAR: '#A5A4A9', BALL: '#A9A8F2', TONES: ['#19181A', '#57541F', '#F2EB40'], from: 0.5, over: 0.5 };
+// In dark mode the athlete turns white and the greys turn dark
+const LIGHT = { INK: '#19181A', FAR: '#77757C', BALL: '#5E5DC4', TONES: ['#FFFFFF', '#F1F1F2', '#DEDEDF'], from: 0.2, over: 0.62 };
+const DARK = { INK: '#FFFFFF', FAR: '#A5A4A9', BALL: '#A9A8F2', TONES: ['#19181A', '#262529', '#37363B'], from: 0.2, over: 0.62 };
 let { INK, FAR, BALL, TONES, from, over } = LIGHT;
 const night = matchMedia('(prefers-color-scheme: dark)');
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];

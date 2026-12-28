@@ -14,7 +14,7 @@
    Having our own dark colours also stops browsers from inventing theirs. */
 @media (prefers-color-scheme: dark) { :root {
   --page: #19181A; --card: #232225; --ink: #FFFFFF; --soft: #B4B3B8; --line: #3B3A3E; --well: #2C2B2F;
-  --violet: #A9A8F2; --yellow-l: #F2EB40; --bar: #39383C; --ring: #77757C; --off: #77757C; --hold: #A5A4A9; --glass: rgb(25 24 26 / .9); --dot: rgb(255 255 255 / .42);
+  --violet: #A9A8F2; --yellow-l: #F2EB40; --bar: #504F55; --ring: #77757C; --off: #77757C; --hold: #A5A4A9; --glass: rgb(25 24 26 / .9); --dot: rgb(255 255 255 / .42);
 } }
 * { box-sizing: border-box; min-width: 0; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 400 17px/1.45 "Montserrat", system-ui, sans-serif; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
@@ -202,7 +202,7 @@ summary::after { content: "+"; font-size: 24px; color: var(--soft); } [open] > s
 body { font-size: 16px; } small, .figures p { font-size: 14px; } .hint { font-size: 15px; }
 .picks [aria-pressed=true] small { color: #fff; }
 
-/* Welcome: white into yellow, the day, the dots, one button */
+/* Welcome: white into grey pixels, the day, the dots, one button */
 .brand { font: 400 20px/1 var(--dune); letter-spacing: .06em; white-space: nowrap; }
 .welcome { min-height: 100dvh; display: flex; position: relative; isolation: isolate; background: var(--page); padding: env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 62px); }
 .welcome.first { padding-bottom: env(safe-area-inset-bottom); }
