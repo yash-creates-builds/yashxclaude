@@ -18,7 +18,7 @@ async function run(op, more) {
   refresh();
   return r;
 }
-const pinField = (value = '') => `<input class="field" id="p-pin" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required autocomplete="off" value="${value}" aria-label="4-digit PIN">`;
+const pinField = (value = '') => `<input class="field" id="p-pin" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required autocomplete="off" value="${value ?? ''}" aria-label="4-digit PIN">`;
 const val = (id) => document.getElementById(id).value.trim();
 
 function sendLink(name, link) {

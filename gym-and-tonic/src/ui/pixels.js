@@ -2,8 +2,11 @@
 // One canvas, drawn at a third of its size, 12 frames a second. It stops by itself when the canvas leaves the page.
 const CELL = 3; // one athlete pixel on screen; the background uses squares of two
 const SPEED = 21; const PAUSE = 1.6; // athlete pixels a second; seconds between two passes
-const INK = '#19181A'; const FAR = '#77757C'; const BALL = '#5E5DC4';
-const TONES = ['#FFFFFF', '#FAF7B0', '#F2EB40'];
+// In dark mode the athlete turns white and the pale yellow becomes a deep one; the bright yellow stays
+const LIGHT = { INK: '#19181A', FAR: '#77757C', BALL: '#5E5DC4', TONES: ['#FFFFFF', '#FAF7B0', '#F2EB40'], from: 0.2, over: 0.62 };
+const DARK = { INK: '#FFFFFF', FAR: '#A5A4A9', BALL: '#A9A8F2', TONES: ['#19181A', '#57541F', '#F2EB40'], from: 0.5, over: 0.5 };
+let { INK, FAR, BALL, TONES, from, over } = LIGHT;
+const night = matchMedia('(prefers-color-scheme: dark)');
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 const ACTS = ['football', 'basketball', 'skipping', 'tennis'];
 
@@ -20,7 +23,7 @@ export function pixels(canvas, ground = () => null) {
   function sky(t, floor) {
     for (let y = 0; y < H; y += 2) {
       // with an athlete: pale right behind them, then deeper. Without: one slow climb
-      const k = Math.min(1, Math.max(0, floor ? (y < floor ? (y - floor + 24) / 24 * 0.42 : 0.42 + (y - floor) / (H - floor) * 0.8) : (y / H - 0.2) / 0.62));
+      const k = Math.min(1, Math.max(0, floor ? (y < floor ? (y - floor + 24) / 24 * 0.42 : 0.42 + (y - floor) / (H - floor) * 0.8) : (y / H - from) / over));
       for (let x = 0; x < W; x += 2) {
         const wave = Math.sin(x * 0.07 + y * 0.03 + t * 0.5) + Math.sin(x * 0.031 - y * 0.05 - t * 0.33);
         const v = Math.min(1.999, Math.max(0, k * 2 + wave * 0.17 * Math.min(1, k * 5)));
@@ -81,6 +84,7 @@ export function pixels(canvas, ground = () => null) {
     }
   }
   function draw(t) {
+    ({ INK, FAR, BALL, TONES, from, over } = night.matches ? DARK : LIGHT);
     const r = canvas.getBoundingClientRect(); if (!r.width) return;
     const w = Math.ceil(canvas.offsetWidth / CELL); const h = Math.ceil(canvas.offsetHeight / CELL);
     if (w !== W || h !== H) { W = canvas.width = w; H = canvas.height = h; }
@@ -97,5 +101,5 @@ export function pixels(canvas, ground = () => null) {
     if (f !== last) { last = f; draw(ms / 1000); }
     requestAnimationFrame(tick);
   }
-  if (still) { const once = () => draw(4.6); new ResizeObserver(once).observe(canvas); } else requestAnimationFrame(tick);
+  if (still) { const once = () => draw(4.6); new ResizeObserver(once).observe(canvas); night.addEventListener('change', once); } else requestAnimationFrame(tick);
 }
