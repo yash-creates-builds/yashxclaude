@@ -13,7 +13,7 @@ export function barbell(done, goal) {
       const x = at(44 + k * (w + 2), w);
       const y = cy - h / 2;
       if (k < done) {
-        s += `<g class="plate" style="--d:${k * 70}ms;--from:${side * 60}px"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#FAED26"/></g>`;
+        s += `<g class="plate" style="--d:${k * 70}ms;--from:${side * 60}px"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#F2EB40"/></g>`;
       } else s += `<rect x="${x + 1}" y="${y + 1}" width="${w - 2}" height="${h - 2}" rx="4.5" fill="none" stroke="#5A595E" stroke-width="1.5"/>`;
     }
   }
