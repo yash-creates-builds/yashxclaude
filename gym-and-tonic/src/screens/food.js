@@ -7,7 +7,7 @@ import { FOODS } from '../core/foods.js';
 import { totals, scale } from '../core/goal.js';
 import { today, addDays } from '../core/dates.js';
 import { shrink, estimate, hasPass, setPass } from '../platform/meal-ai.js';
-import { ago } from './today.js';
+import { ago } from './workout.js';
 
 let day = null;
 let job = 0; // the newest AI request; older answers are ignored
@@ -106,7 +106,7 @@ screen('food', {
   view() {
     const db = getDB(); const d = D(); const list = db.food.filter((x) => x.date === d).sort((a, b) => b.at - a.at);
     const t = totals(list); const g = db.profile?.target; const left = g ? g.kcal - t.kcal : 0;
-    return `<main class="screen">${head('Food', `<button class="icon" data-act="goal" aria-label="My goal">${I.aim}</button>`)}
+    return `<main class="screen">${head('Food', '<button class="inline plain" data-act="goal">My goal</button>')}
       <div class="daynav"><button class="icon" data-act="prev" aria-label="Day before">${I.back}</button><h2>${ago(d)}</h2><button class="icon" data-act="next" aria-label="Day after" ${d >= today() ? 'disabled' : ''}>${I.next}</button></div>
       <section class="kcal"><p><strong>${n0(g ? Math.abs(left) : t.kcal)}</strong> kcal ${g ? (left >= 0 ? 'left' : 'over') : 'eaten'}</p>
         ${g ? `<i><u style="width:${Math.min(100, (t.kcal / g.kcal) * 100)}%"></u></i>` : '<button class="link" data-act="goal">Set your goal</button>'}</section>

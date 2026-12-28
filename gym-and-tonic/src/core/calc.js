@@ -7,6 +7,9 @@ export const weekCount = (days, iso) => {
   return days.filter((d) => d >= a && d <= b).length;
 };
 
+/** Which gym day `date` is: 1 for your first. A day you haven't marked yet counts as the next one. */
+export const dayNumber = (days, date) => days.filter((d) => d < date).length + 1;
+
 /** Weeks in a row you hit your goal. The running week counts once it is hit, and never breaks the streak. */
 export function weekStreak(days, goal, now) {
   let w = weekStart(now);

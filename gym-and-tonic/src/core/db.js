@@ -1,7 +1,7 @@
 // The diary: one JSON object in the browser's own storage on this device.
 import { CATALOG } from './exercises.js';
 import { AIMS, SEXES, JOBS } from './goal.js';
-import { today, isDate } from './dates.js';
+import { isDate } from './dates.js';
 
 const KEY = 'gymandtonic.db';
 const fresh = () => ({ v: 1, settings: { goal: 4 }, attendance: [], workouts: [], payments: [], custom: [], food: [], profile: null });
@@ -36,6 +36,7 @@ export function tidy(raw) {
     attendance: [...new Set(arr(raw?.attendance).filter(isDate))].sort(),
     workouts: arr(raw?.workouts).filter((w) => isDate(w?.date)).map((w) => ({
       id: id(w.id), date: w.date, startedAt: num(w.startedAt, 1e14) || 0, endedAt: num(w.endedAt, 1e14), bodyKg: num(w.bodyKg, 400),
+      activity: str(w.activity, 40), who: ['trainer', 'alone'].includes(w.who) ? w.who : '', minutes: num(w.minutes, 1440),
       exercises: arr(w.exercises).filter((e) => e && typeof e.exId === 'string').map((e) => ({
         id: id(e.id), exId: id(e.exId), sets: arr(e.sets).filter(Boolean).map((s) => ({ n: num(s.n, 9999), kg: num(s.kg, 2000) })),
       })),
@@ -81,7 +82,9 @@ const byId = new Map(CATALOG.map((x) => [x.id, x]));
 export const exercise = (exId) => byId.get(exId) || db.custom.find((c) => c.id === exId) || { id: exId, name: exId, group: 'Mine', unit: 'reps' };
 export const workout = (wid) => db.workouts.find((w) => w.id === wid);
 export const sorted = () => [...db.workouts].sort((a, b) => b.date.localeCompare(a.date) || b.startedAt - a.startedAt);
-export const running = () => sorted().find((w) => !w.endedAt && w.date === today());
+/** Not finished yet. Goes by hours, not by date, so a late session survives midnight and a forgotten one ends by itself. */
+export const isRunning = (w) => !w.endedAt && Date.now() - w.startedAt < 12 * 36e5;
+export const running = () => sorted().find(isRunning);
 export const lastWeight = () => sorted().find((w) => w.bodyKg)?.bodyKg ?? null;
 
 export const present = (d, date) => { if (!d.attendance.includes(date)) { d.attendance.push(date); d.attendance.sort(); } };

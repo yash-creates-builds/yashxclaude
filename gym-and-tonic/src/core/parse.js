@@ -95,6 +95,12 @@ function fuzzy(name, aliases) {
   return best && best.score >= 0.75 ? best.ex : null;
 }
 
+/** The known exercise with exactly this name (or a usual other name for it). */
+export function exactExercise(text, custom = []) {
+  const t = clean(text);
+  return t ? aliasList(custom).find((a) => a.words.join(' ') === t)?.ex || null : null;
+}
+
 /* ---------------------------------------------------------------- reading the numbers */
 const round = (n) => Math.round(n * 100) / 100;
 

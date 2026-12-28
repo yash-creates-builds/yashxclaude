@@ -4,11 +4,16 @@ My gym diary, as an installable web app.
 
 | Tab | What it does |
 |---|---|
-| Today | This week's gym days on a barbell, start a workout, calories and fee at a glance |
-| Workouts | Say or type "bench press, 3 sets of 10 at 40 kilos". Body weight is asked before each workout and charted |
+| Today | Which gym day it is, a dot for every day (black = went, empty = did not), and Start session |
 | Food | Snap a meal for a calorie estimate, or add by hand. Calories and macros (protein, carbs, fat) against your goal |
-| Attendance | A dot for every day (week, month or year): black = went, empty = did not. Streaks. Starting a workout marks you present |
-| Payments | Gym fees paid, days left, cost per visit |
+| Progress | Attendance (week, month, year, streak) and Workouts (body weight chart, every session) |
+| Profile (top right of Today) | Goal, gym fee, gym days a week, backup |
+
+A session: day, activity and trainer/alone → body weight → exercises with sets (gym) or minutes (sport, cardio, recovery) → Finish.
+Nothing is saved until the first exercise or the minutes are in; that also marks the day present.
+
+- Exercises start at 3 sets of 8 reps and can't go below that: `src/core/sets.js`.
+- The activity list is WHOOP's, copied in November 2026: `src/core/activities.js`.
 
 Goal: a few questions give daily calories and macros (`src/core/goal.js`, Mifflin-St Jeor formula, no AI).
 
@@ -38,7 +43,7 @@ npm test
 
 ## Good to know
 
-- The diary lives only in the browser (`localStorage`), on one device. Settings → Backup saves and restores a file.
+- The diary lives only in the browser (`localStorage`), on one device. Profile → Backup saves and restores a file.
 - Meal photos are sent to Anthropic for the estimate and are not kept by the app. The model (`claude-opus-5-6`) requires 30-day data retention at Anthropic.
 - Voice uses the browser's own speech engine.
 - Headings are set in Dune Rise by Fontswan, under the SIL Open Font License (`public/dune-rise-licence.txt`).

@@ -1,6 +1,7 @@
 // Gym membership fees: what you paid, what it covers, when the next one is due.
+import { I } from '../ui/icons.js';
 import { screen, refresh, openSheet, closeSheet } from '../ui/router.js';
-import { head, tabs, rupees, esc, num, snack, plural } from '../ui/kit.js';
+import { rupees, esc, num, snack, plural } from '../ui/kit.js';
 import { getDB, change, uid } from '../core/db.js';
 import { today, fmt, isDate } from '../core/dates.js';
 import { membership, nextStart, paidUntil, costPerVisit } from '../core/calc.js';
@@ -54,10 +55,10 @@ screen('payments', {
       expired: ['late', 'Payment due', `Your membership ended on ${fmt(m.until || now)}`],
       upcoming: ['ok', `Starts ${fmt(m.from || now)}`, `Paid until ${fmt(m.until || now)}`],
     }[m.state];
-    return `<main class="screen">${head('Payments')}
+    return `<main class="screen"><header class="head sub"><button class="icon" data-act="back" aria-label="Back">${I.back}</button><h1>Gym fee</h1></header>
       <section class="status ${top[0]}"><h2>${top[1]}</h2><p>${top[2]}</p></section>
       <button class="btn main big" data-act="add">Add payment</button>
-      ${list.length ? `${list.map((p) => `<button class="row" data-act="edit" data-id="${p.id}"><span class="grow"><b>${rupees(p.amount)}</b><small>${fmt(p.from)} to ${fmt(p.to)}${p.note ? ` · ${esc(p.note)}` : ''}</small></span></button>`).join('')}` : ''}${tabs()}</main>`;
+      ${list.length ? `${list.map((p) => `<button class="row" data-act="edit" data-id="${p.id}"><span class="grow"><b>${rupees(p.amount)}</b><small>${fmt(p.from)} to ${fmt(p.to)}${p.note ? ` · ${esc(p.note)}` : ''}</small></span></button>`).join('')}` : ''}</main>`;
   },
   actions: { add: () => form(null), edit: (el) => form(getDB().payments.find((p) => p.id === el.dataset.id)) },
 });
