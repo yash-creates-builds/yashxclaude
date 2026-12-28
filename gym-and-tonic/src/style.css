@@ -1,16 +1,16 @@
 /* Gym and Tonic: white and black lead. Yellow #FAED26 marks the main action and progress.
-   Indigo #33266E is a small accent: current tab, charts, today. Greys are tints of the black.
-   Dune Rise = headings and big numbers. Lato = everything you read. */
+   Indigo #33266E = buttons on white, what you picked, key numbers, progress. Greys are tints of the black.
+   Dune Rise = headings and big numbers. Montserrat = everything you read. */
 @font-face { font-family: "Dune Rise"; src: url("./fonts/DuneRise.ttf") format("truetype"); font-display: swap; unicode-range: U+20-2B, U+2D-7E; /* no comma: this font draws it like a full stop */ }
 :root {
   --page: #FFFFFF; --card: #FFFFFF; --ink: #19181A; --soft: #626165; --line: #DEDEDF; --well: #F2F2F3;
   --floor: #19181A; --floor-soft: #C6C5C9; --floor-well: #39383C;
   --main: #33266E; --yellow: #FAED26; --yellow-l: #FDF8B0;
-  --dune: "Dune Rise", "Lato", sans-serif;
+  --dune: "Dune Rise", "Montserrat", sans-serif;
   color-scheme: light;
 }
 * { box-sizing: border-box; min-width: 0; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 400 17px/1.45 "Lato", system-ui, sans-serif; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 17px/1.45 "Montserrat", system-ui, sans-serif; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
 body.locked { overflow: hidden; }
 button, input { font: inherit; color: inherit; }
 button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; text-align: inherit; }
@@ -218,7 +218,7 @@ h1 { font-size: clamp(17px, 5.7vw, 26px); line-height: 1.2; white-space: nowrap;
 .sheet > h2, .sheet form > h2 { font-size: 20px; } .quiz h2 { font-size: 22px; } .status h2, .plan h2 { font-size: 25px; line-height: 1.25; }
 .figures strong { font-size: 34px; line-height: 1.25; } .plan .figures strong { font-size: 27px; }
 .weight strong { font-size: 34px; } .kcal strong { font-size: 46px; line-height: 1.15; } .weigh input { font-size: 42px; width: 3.6em; } .qty { font-size: 44px; }
-.ex h2 { font: 700 20px/1.25 "Lato", sans-serif; letter-spacing: 0; }
+.ex h2 { font: 700 20px/1.25 "Montserrat", sans-serif; letter-spacing: 0; }
 
 /* Minimal: one heading, one main thing and one button per screen. No boxes unless they ask for something. */
 .btn.main, .btn.dark { font-family: var(--dune); font-weight: 400; font-synthesis: none; letter-spacing: .04em; font-size: 16px; line-height: 1.3; }
@@ -255,3 +255,15 @@ summary::after { content: "+"; font-size: 24px; color: var(--soft); } [open] > s
 .chart { height: 150px; margin-top: 12px; } .screen > .figures.left { text-align: left; grid-template-columns: repeat(2, 1fr); }
 .guess, .opt { border: 0; }
 .status h2, .figures strong, .kcal strong, .weight strong, .money input, .weigh input { font-weight: 400; }
+
+/* Indigo: the working accent on white screens. Gym-day dots stay black. */
+.screen:not(.flush) .btn.dark, .btn.main:not(.big) { background: var(--main); color: #fff; }
+.chips [aria-pressed=true], .picks [aria-pressed=true] { background: var(--main); color: #fff; }
+.kcal strong, .weight strong, .screen > .figures strong, .plan h2, .plan .figures strong, .status:not(.soon):not(.late) h2, .qty, .weigh input, .money { color: var(--main); }
+.money, .weigh label { border-color: var(--main); }
+.link, .add, .addrow .icon, .btn.quiet, .inline { color: var(--main); }
+.kcal u { background: var(--main); }
+.chart .line { stroke-width: 3; }
+/* Montserrat runs wide */
+body { font-size: 16px; } small, .figures p { font-size: 14px; } .tabs button { font-size: 11.5px; letter-spacing: -.02em; } .set input { font-size: 19px; } .hint { font-size: 15px; }
+@media (max-width: 350px) { .tabs button { font-size: 9.5px; } }
