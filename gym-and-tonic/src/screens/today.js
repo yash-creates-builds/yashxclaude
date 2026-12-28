@@ -2,6 +2,7 @@
 import { screen, go, refresh } from '../ui/router.js';
 import { tabs } from '../ui/kit.js';
 import { I } from '../ui/icons.js';
+import { pixels } from '../ui/pixels.js';
 import { viewMenu, dotCard, fitDots } from '../ui/dots.js';
 import { getDB, running } from '../core/db.js';
 import { today } from '../core/dates.js';
@@ -23,8 +24,8 @@ screen('today', {
     const done = !run && db.workouts.some((w) => w.date === now);
     const day = `Day ${n === 1 ? 'one' : n}`;
     const due = ['soon', 'expired'].includes(membership(db.payments, now).state);
-    return `<main class="welcome${first ? ' first' : ''}"><div class="col">
-      <header><span class="brand">Gym and Tonic</span><button data-act="profile">Profile</button></header>
+    return `<main class="welcome${first ? ' first' : ''}"><canvas class="pix" aria-hidden="true"></canvas><div class="col">
+      <header><span class="brand">Become</span><button data-act="profile">Profile</button></header>
       <h1>${done ? `${day} done.<br>Keep moving.` : `${day}.<br>Let’s move.`}</h1>
       <section class="card">${viewMenu(view, menu)}<div class="fit">${dotCard(view, db.attendance)}</div></section>
       ${due ? `<button class="due" data-act="fee"><span class="grow">Gym fee</span>${feeText(db.payments)}${I.next}</button>` : ''}
@@ -36,6 +37,7 @@ screen('today', {
     const box = document.querySelector('.fit');
     ro = new ResizeObserver(() => { if (box.isConnected) fitDots(box); });
     ro.observe(box); fitDots(box);
+    pixels(document.querySelector('.welcome .pix'), () => (innerHeight >= 640 ? document.querySelector('.welcome .card') : null));
   },
   escape() { if (menu) { menu = false; refresh(); } },
   leave() { menu = false; ro?.disconnect(); },

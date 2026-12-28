@@ -2,7 +2,7 @@
   "name": "gym-and-tonic",
   "private": true,
   "version": "1.0.0",
-  "description": "Gym and Tonic — my gym diary: attendance, workouts by voice, body weight and membership fees.",
+  "description": "Become — my gym diary: attendance, workouts by voice, body weight and membership fees.",
   "type": "module",
   "scripts": {
     "dev": "vite --host",

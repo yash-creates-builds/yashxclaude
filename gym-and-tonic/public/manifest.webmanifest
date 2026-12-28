@@ -1,6 +1,6 @@
 {
-  "name": "Gym and Tonic",
-  "short_name": "Gym+Tonic",
+  "name": "Become",
+  "short_name": "Become",
   "description": "My gym diary",
   "start_url": "/",
   "display": "standalone",

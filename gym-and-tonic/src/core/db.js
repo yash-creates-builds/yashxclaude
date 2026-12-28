@@ -1,9 +1,9 @@
-// The diary: one JSON object in the browser's own storage on this device.
+// The diary: one JSON object in the browser's own storage, so it opens without internet. platform/cloud.js keeps it in step with the server.
 import { CATALOG } from './exercises.js';
 import { AIMS, SEXES, JOBS } from './goal.js';
 import { isDate } from './dates.js';
 
-const KEY = 'gymandtonic.db';
+export const DIARY_KEY = 'gymandtonic.db'; // the app's first name. Never change it: existing diaries are saved under it
 const fresh = () => ({ v: 1, settings: { goal: 4 }, attendance: [], workouts: [], payments: [], custom: [], food: [], profile: null });
 
 let db = fresh();
@@ -53,10 +53,12 @@ export function tidy(raw) {
 }
 
 function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(db)); } catch { onFail(); }
+  try { localStorage.setItem(DIARY_KEY, JSON.stringify(db)); } catch { onFail(); }
+  globalThis.dispatchEvent?.(new Event('diary-saved'));
 }
 export function load() {
-  try { const raw = localStorage.getItem(KEY); if (raw) db = tidy(JSON.parse(raw)); } catch { /* unreadable: start clean */ }
+  db = fresh();
+  try { const raw = localStorage.getItem(DIARY_KEY); if (raw) db = tidy(JSON.parse(raw)); } catch { /* unreadable: start clean */ }
 }
 /** Every change goes through here: remember the old diary (for Undo), change it, save it. */
 export function change(fn, { undoable = true } = {}) {
@@ -72,10 +74,12 @@ export function undo() {
   save();
   return true;
 }
+/** Changes that came from another device. Undo must not reach back past them. */
+export function setDB(next) { db = next; before = null; save(); }
 export function replaceAll(raw) { change(() => {}); db = tidy(raw); save(); }
 
 // A second open tab must not overwrite this one with old data.
-globalThis.addEventListener?.('storage', (e) => { if (e.key === KEY) { load(); dispatchEvent(new Event('diary-changed')); } });
+globalThis.addEventListener?.('storage', (e) => { if (e.key === DIARY_KEY) { load(); dispatchEvent(new Event('diary-changed')); } });
 
 /* ---------------------------------------------------------------- lookups */
 const byId = new Map(CATALOG.map((x) => [x.id, x]));

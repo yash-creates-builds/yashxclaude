@@ -6,7 +6,7 @@ import { getDB, change, uid } from '../core/db.js';
 import { FOODS } from '../core/foods.js';
 import { totals, scale } from '../core/goal.js';
 import { today, addDays } from '../core/dates.js';
-import { shrink, estimate, hasPass, setPass } from '../platform/meal-ai.js';
+import { shrink, estimate } from '../platform/meal-ai.js';
 import { ago } from './workout.js';
 
 let day = null;
@@ -29,7 +29,6 @@ async function ai(body, photo = '') {
   openSheet(() => `<h2>Working out the calories</h2>${pic}<p class="busy" role="status">This takes a few seconds.</p><div class="acts"><button class="btn quiet" data-act="sheet-close">Cancel</button></div>`, { 'sheet-close': () => { job++; closeSheet(); } });
   const r = await estimate(body);
   if (mine !== job) return;
-  if (r.code === 'passcode') { const had = hasPass(); setPass(''); askPass(() => ai(body, photo), had ? 'That passcode isn’t right. Try again.' : ''); return; }
   if (r.error) {
     openSheet(() => `<h2>No luck this time</h2><p>${esc(r.error)}</p><div class="acts">${r.code === 'setup' ? '' : '<button class="btn main" data-act="again">Try again</button>'}<button class="btn quiet" data-act="hand">Add by hand</button></div>`, { again: () => ai(body, photo), hand: () => pick() });
     return;
@@ -44,12 +43,6 @@ async function ai(body, photo = '') {
     less: (el) => { const i = list[el.dataset.k]; i.q = Math.max(0, i.q - 0.5); refreshSheet(); },
     more: (el) => { const i = list[el.dataset.k]; i.q = Math.min(10, i.q + 0.5); refreshSheet(); },
     ok: () => add(now()),
-  });
-}
-function askPass(then, msg = '') {
-  openSheet(() => `<form data-submit="ok"><h2>Enter your passcode</h2><p>${esc(msg) || 'It’s the GYM_PASSCODE you chose in Vercel. You only need it once on this device.'}</p>
-    <input class="field" id="pass" type="password" data-focus autocomplete="current-password" aria-label="Passcode"><div class="acts"><button class="btn main">Continue</button><button type="button" class="btn quiet" data-act="sheet-close">Cancel</button></div></form>`, {
-    ok: () => { const v = document.getElementById('pass').value.trim(); if (v) { setPass(v); then(); } },
   });
 }
 
