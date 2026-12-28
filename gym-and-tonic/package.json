@@ -1,0 +1,21 @@
+{
+  "name": "gym-and-tonic",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Gym and Tonic — my gym diary: attendance, workouts by voice, body weight and membership fees.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "test": "node --test tests/*.test.js",
+    "icons": "node scripts/make-icons.cjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@fontsource-variable/archivo": "^5.2.0"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  }
+}

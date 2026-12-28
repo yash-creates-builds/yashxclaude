@@ -1,0 +1,22 @@
+const i = (d) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+export const I = {
+  home: i('<path d="M2 12h2M20 12h2M8 12h8"/><rect x="4" y="8" width="4" height="8" rx="1.2"/><rect x="16" y="8" width="4" height="8" rx="1.2"/>'),
+  list: i('<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>'),
+  cal: i('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+  pay: i('<path d="M7 4h11M7 9h11M8 4h2.5a5 5 0 0 1 0 10H7l8 7"/>'),
+  food: i('<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.5 1-4 4-4 8 0 1.5 1 2 2 2h2"/>'),
+  cam: i('<path d="M4 8h3.5L9 5h6l1.500 3H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.500"/>'),
+  aim: i('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'),
+  gear: i('<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>'),
+  mic: i('<rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/>'),
+  stop: i('<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>'),
+  plus: i('<path d="M12 5v14M5 12h14"/>'),
+  minus: i('<path d="M5 12h14"/>'),
+  check: i('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
+  back: i('<path d="m15 5-7 7 7 7"/>'),
+  next: i('<path d="m9 5 7 7-7 7"/>'),
+  x: i('<path d="M6 6l12 12M18 6 6 18"/>'),
+  send: i('<path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/>'),
+  bin: i('<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/>'),
+  alert: i('<path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/>'),
+};

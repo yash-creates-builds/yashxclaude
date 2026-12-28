@@ -1,0 +1,51 @@
+import { screen, refresh, go } from '../ui/router.js';
+import { ask, snack, plural } from '../ui/kit.js';
+import { I } from '../ui/icons.js';
+import { getDB, change, replaceAll, tidy } from '../core/db.js';
+import { AIMS } from '../core/goal.js';
+import { hasPass, setPass } from '../platform/meal-ai.js';
+import { today } from '../core/dates.js';
+
+screen('settings', {
+  view() {
+    const db = getDB();
+    return `<main class="screen"><header class="head sub"><button class="icon" data-act="back" aria-label="Back">${I.back}</button><h1>Settings</h1></header>
+      <h2>My goal</h2><button class="btn dark" data-act="aim">${db.profile ? `${AIMS[db.profile.aim].name}: see or change` : 'Set my goal'}</button>
+      <h2>Days a week I want to go</h2>
+      <div class="chips wide">${[1, 2, 3, 4, 5, 6, 7].map((n) => `<button data-act="goal" data-n="${n}" aria-pressed="${n === db.settings.goal}">${n}</button>`).join('')}</div>
+      <h2>Backup</h2>
+      <p class="hint">Your diary is saved only on this device, in this browser. Clearing browser data deletes it, so save a copy now and then.</p>
+      <button class="btn dark" data-act="save">Save a backup file</button>
+      <label class="btn quiet file">Restore from a backup<input type="file" accept="application/json,.json" data-change="load"></label>
+      <h2>Put it on your home screen</h2>
+      <p class="hint">iPhone: open in Safari, tap Share, then “Add to Home Screen”. Android: open in Chrome, tap the ⋮ menu, then “Install app”. Do this first: an installed app may start with an empty diary.</p>
+      <h2>Voice</h2>
+      <p class="hint">Your browser turns speech into text, and may use Google’s or Apple’s servers to do it. Gym and Tonic doesn’t record or store your voice.</p>
+      <h2>Meal photos</h2>
+      <p class="hint">A photo is sent to Anthropic’s AI (Claude) to estimate the calories. Gym and Tonic keeps only the numbers, not the photo.</p>
+      ${hasPass() ? '<button class="btn quiet" data-act="forget">Forget the passcode on this device</button>' : ''}</main>`;
+  },
+  actions: {
+    aim: () => go('goal'),
+    goal: (el) => { change((d) => { d.settings.goal = Number(el.dataset.n); }); refresh(); },
+    forget: () => { setPass(''); refresh(); snack('Passcode removed'); },
+    save: async () => {
+      const file = new File([JSON.stringify(getDB(), null, 1)], `gym-and-tonic-${today()}.json`, { type: 'application/json' });
+      if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
+        try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; }
+      }
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(file); a.download = file.name; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+      snack('Backup saved');
+    },
+    load: async (el) => {
+      let raw = null;
+      try { raw = JSON.parse(await el.files[0].text()); } catch { /* handled below */ }
+      el.value = '';
+      if (!raw || !Array.isArray(raw.workouts) || !Array.isArray(raw.attendance)) { snack('That isn’t a Gym and Tonic backup file.', { bad: true }); return; }
+      const t = tidy(raw);
+      ask({ title: 'Replace your diary?', text: `The file has ${plural(t.workouts.length, 'workout')}, ${plural(t.attendance.length, 'gym day')} and ${plural(t.payments.length, 'payment')}. It replaces everything here.`, yes: 'Replace my diary', onYes: () => { replaceAll(raw); go('today'); snack('Backup restored', { canUndo: true }); } });
+    },
+  },
+});
