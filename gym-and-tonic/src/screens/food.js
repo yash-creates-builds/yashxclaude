@@ -31,7 +31,7 @@ async function ai(body, photo = '') {
   if (mine !== job) return;
   if (r.code === 'passcode') { const had = hasPass(); setPass(''); askPass(() => ai(body, photo), had ? 'That passcode isn’t right. Try again.' : ''); return; }
   if (r.error) {
-    openSheet(() => `<h2>No luck this time</h2><p>${esc(r.error)}</p><div class="acts">${r.code === 'setup' ? '' : '<button class="btn red" data-act="again">Try again</button>'}<button class="btn quiet" data-act="hand">Add by hand</button></div>`, { again: () => ai(body, photo), hand: () => pick() });
+    openSheet(() => `<h2>No luck this time</h2><p>${esc(r.error)}</p><div class="acts">${r.code === 'setup' ? '' : '<button class="btn main" data-act="again">Try again</button>'}<button class="btn quiet" data-act="hand">Add by hand</button></div>`, { again: () => ai(body, photo), hand: () => pick() });
     return;
   }
   const list = r.items.map((x) => ({ x, q: 1 }));
@@ -40,7 +40,7 @@ async function ai(body, photo = '') {
     ${list.map((i, k) => `<div class="guess${i.q ? '' : ' off'}"><span class="grow"><b>${esc(i.x.name)}</b><small>${esc(i.x.portion)}, ${n0(i.x.kcal * i.q)} kcal</small></span>
       <button class="round" data-act="less" data-k="${k}" aria-label="Less ${esc(i.x.name)}">${I.minus}</button><output>${i.q}×</output><button class="round" data-act="more" data-k="${k}" aria-label="More ${esc(i.x.name)}">${I.plus}</button></div>`).join('')}
     <p>${parts(totals(now()))}</p>
-    <div class="acts"><button class="btn red" data-act="ok" ${now().length ? '' : 'disabled'}>Add to ${ago(D()).toLowerCase()}</button><button class="btn quiet" data-act="sheet-close">Cancel</button></div>`, {
+    <div class="acts"><button class="btn main" data-act="ok" ${now().length ? '' : 'disabled'}>Add to ${ago(D()).toLowerCase()}</button><button class="btn quiet" data-act="sheet-close">Cancel</button></div>`, {
     less: (el) => { const i = list[el.dataset.k]; i.q = Math.max(0, i.q - 0.5); refreshSheet(); },
     more: (el) => { const i = list[el.dataset.k]; i.q = Math.min(10, i.q + 0.5); refreshSheet(); },
     ok: () => add(now()),
@@ -48,7 +48,7 @@ async function ai(body, photo = '') {
 }
 function askPass(then, msg = '') {
   openSheet(() => `<form data-submit="ok"><h2>Enter your passcode</h2><p>${esc(msg) || 'It’s the GYM_PASSCODE you chose in Vercel. You only need it once on this device.'}</p>
-    <input class="field" id="pass" type="password" data-focus autocomplete="current-password" aria-label="Passcode"><div class="acts"><button class="btn red">Continue</button><button type="button" class="btn quiet" data-act="sheet-close">Cancel</button></div></form>`, {
+    <input class="field" id="pass" type="password" data-focus autocomplete="current-password" aria-label="Passcode"><div class="acts"><button class="btn main">Continue</button><button type="button" class="btn quiet" data-act="sheet-close">Cancel</button></div></form>`, {
     ok: () => { const v = document.getElementById('pass').value.trim(); if (v) { setPass(v); then(); } },
   });
 }
@@ -77,7 +77,7 @@ function pick() {
 function amount(x) {
   let q = 1;
   openSheet(() => `<h2>${esc(x.name)}</h2><p>${esc(x.portion)}</p><div class="weigh"><button class="round" data-act="less" aria-label="Less">${I.minus}</button><strong class="qty">${q}×</strong><button class="round" data-act="more" aria-label="More">${I.plus}</button></div>
-    <p><b>${n0(x.kcal * q)} kcal</b><br>${parts(scale(x, q))}</p><div class="acts"><button class="btn red" data-act="ok">Add to ${ago(D()).toLowerCase()}</button><button class="btn quiet" data-act="sheet-close">Cancel</button></div>`, {
+    <p><b>${n0(x.kcal * q)} kcal</b><br>${parts(scale(x, q))}</p><div class="acts"><button class="btn main" data-act="ok">Add to ${ago(D()).toLowerCase()}</button><button class="btn quiet" data-act="sheet-close">Cancel</button></div>`, {
     less: () => { q = Math.max(0.5, q - 0.5); refreshSheet(); }, more: () => { q = Math.min(20, q + 0.5); refreshSheet(); },
     ok: () => add([{ ...scale(x, q), portion: q === 1 ? x.portion : `${q} × ${x.portion}`.slice(0, 60) }]),
   });
@@ -87,7 +87,7 @@ export const readMacros = () => Object.fromEntries(['kcal', 'p', 'c', 'f'].map((
 function edit(x, name = '') {
   openSheet(() => `<form data-submit="ok"><h2>${x ? 'Edit food' : 'Add food'}</h2><input class="field" id="f-name" maxlength="60" placeholder="What was it?" value="${esc(x?.name ?? name)}" autocomplete="off" aria-label="Name">
     ${x?.portion ? `<p class="hint">${esc(x.portion)}</p>` : ''}<div class="gap"></div>${macroFields(x)}<p class="err" role="alert"></p>
-    <div class="acts"><button class="btn red">Save</button>${x ? '<button type="button" class="btn quiet" data-act="del">Delete</button>' : ''}</div></form>`, {
+    <div class="acts"><button class="btn main">Save</button>${x ? '<button type="button" class="btn quiet" data-act="del">Delete</button>' : ''}</div></form>`, {
     ok: () => {
       const v = { name: document.getElementById('f-name').value.trim(), ...readMacros() };
       if (!v.name || !v.kcal) { document.querySelector('.err').textContent = 'Add a name and the calories.'; return; }
@@ -112,7 +112,7 @@ screen('food', {
       <section class="kcal"><p><strong>${n0(g ? Math.abs(left) : t.kcal)}</strong> kcal ${g ? (left >= 0 ? 'left' : 'over') : 'eaten'}</p>
         ${g ? `<i><u style="width:${Math.min(100, (t.kcal / g.kcal) * 100)}%"></u></i><small>${n0(t.kcal)} eaten of ${n0(g.kcal)}</small>` : '<button class="btn dark" data-act="goal">Set your goal</button>'}</section>
       <section class="meters">${meter('Protein', t.p, g?.p)}${meter('Carbs', t.c, g?.c)}${meter('Fat', t.f, g?.f)}</section>
-      <div class="snap"><label class="btn red big">${I.cam} Snap your meal<input type="file" accept="image/*" capture="environment" data-change="photo"></label>
+      <div class="snap"><label class="btn main big">${I.cam} Snap your meal<input type="file" accept="image/*" capture="environment" data-change="photo"></label>
         <label class="btn quiet">From gallery<input type="file" accept="image/*" data-change="photo"></label><button class="btn quiet" data-act="pick">Add by hand</button></div>
       ${list.length ? `<h2>Eaten</h2>${list.map((x) => `<button class="row" data-act="edit" data-id="${x.id}"><span class="grow"><b>${esc(x.name)}</b><small>${x.portion ? esc(x.portion) + '<br>' : ''}${parts(x)}</small></span><span class="side">${n0(x.kcal)}<small>kcal</small></span></button>`).join('')}` : ''}${tabs()}</main>`;
   },

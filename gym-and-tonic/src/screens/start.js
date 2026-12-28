@@ -12,7 +12,7 @@ export function weightSheet({ title, value, yes, onOk, skip = null }) {
     <div class="weigh"><button type="button" class="round" data-act="less" aria-label="Less">${I.minus}</button>
       <label><input id="kg" data-focus inputmode="decimal" autocomplete="off" maxlength="5" value="${value ?? ''}" placeholder="70" aria-label="Body weight in kg"><span>kg</span></label>
       <button type="button" class="round" data-act="more" aria-label="More">${I.plus}</button></div>
-    <div class="acts"><button class="btn red">${yes}</button>${skip ? '<button type="button" class="btn quiet" data-act="skip">Skip weight today</button>' : ''}</div></form>`, {
+    <div class="acts"><button class="btn main">${yes}</button>${skip ? '<button type="button" class="btn quiet" data-act="skip">Skip weight today</button>' : ''}</div></form>`, {
     less: () => step(-0.1), more: () => step(0.1),
     skip: () => { closeSheet(); skip(); },
     ok: () => {

@@ -46,7 +46,7 @@ screen('today', {
         <h1>${n >= goal ? 'Bar’s full this week' : n ? `${plural(goal - n, 'more day')} to fill the bar` : 'Load the bar'}</h1>
         ${barbell(n, goal)}
         <p>${fmt(now, { weekday: 'long', day: 'numeric', month: 'long' })}. ${n} of ${goal} days this week${streak > 1 ? `, ${streak} good weeks in a row` : ''}</p>
-        ${run ? `<button class="btn red big" data-act="open" data-id="${run.id}">Continue workout</button>` : '<button class="btn red big" data-act="begin">Start workout</button>'}
+        ${run ? `<button class="btn main big" data-act="open" data-id="${run.id}">Continue workout</button>` : '<button class="btn main big" data-act="begin">Start workout</button>'}
         ${here ? `<p class="here">${I.check} You’re marked present today</p>` : '<button class="btn ghost" data-act="here">Just mark me present</button>'}
       </section>
       <section class="pad">${foodLine(db)}${feeLine(db)}

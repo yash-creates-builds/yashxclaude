@@ -26,6 +26,6 @@ export function snack(text, { canUndo = false, bad = false } = {}) {
 
 export function ask({ title, text = '', yes, onYes }) {
   openSheet(() => `<h2>${esc(title)}</h2>${text ? `<p>${esc(text)}</p>` : ''}
-    <div class="acts"><button class="btn red" data-act="yes">${esc(yes)}</button><button class="btn quiet" data-act="sheet-close">Cancel</button></div>`,
+    <div class="acts"><button class="btn main" data-act="yes">${esc(yes)}</button><button class="btn quiet" data-act="sheet-close">Cancel</button></div>`,
   { yes: () => { closeSheet(); onYes(); } });
 }

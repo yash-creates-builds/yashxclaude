@@ -11,7 +11,7 @@ let ro = null;
 screen('workouts', {
   view() {
     const all = sorted(); const pts = weightPoints(getDB().workouts);
-    if (!all.length) return `<main class="screen">${head('Workouts')}<div class="empty"><b>No workouts yet</b><p>Each workout you do is saved here, with your sets and body weight.</p><button class="btn red" data-act="begin">Start workout</button></div>${tabs()}</main>`;
+    if (!all.length) return `<main class="screen">${head('Workouts')}<div class="empty"><b>No workouts yet</b><p>Each workout you do is saved here, with your sets and body weight.</p><button class="btn main" data-act="begin">Start workout</button></div>${tabs()}</main>`;
     const diff = pts.length > 1 ? Math.round((pts.at(-1).kg - pts[0].kg) * 10) / 10 : 0;
     let month = '';
     return `<main class="screen">${head('Workouts')}

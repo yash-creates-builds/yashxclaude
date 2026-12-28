@@ -19,9 +19,9 @@ const STEPS = {
   sport: () => `<h2>Which sport?</h2>${big('sport', SPORTS.map((s) => [s, s]), a.sport)}`,
   you: () => `<h2>About you</h2><h3>Sex, for the calorie formula</h3>${chips('sex', Object.entries(SEXES).map(([k, v]) => [k, v[0]]), a.sex)}
     <div class="three"><label>Age<input class="field" data-input="fill" data-k="age" inputmode="numeric" maxlength="2" value="${a.age ?? ''}" placeholder="28"></label><label>Height, cm<input class="field" data-input="fill" data-k="cm" inputmode="decimal" maxlength="5" value="${a.cm ?? ''}" placeholder="172"></label><label>Weight, kg<input class="field" data-input="fill" data-k="kg" inputmode="decimal" maxlength="5" value="${a.kg ?? ''}" placeholder="70"></label></div>
-    <p class="hint">5 feet 8 inches is 173 cm. One inch is 2.5 cm.</p><p class="err" role="alert"></p><button class="btn red big" data-act="you">Next</button>`,
+    <p class="hint">5 feet 8 inches is 173 cm. One inch is 2.5 cm.</p><p class="err" role="alert"></p><button class="btn main big" data-act="you">Next</button>`,
   life: () => `<h2>Your usual week</h2><h3>Days you train or play</h3>${`<div class="chips wide">${[1, 2, 3, 4, 5, 6, 7].map((n) => `<button data-act="days" data-v="${n}" aria-pressed="${n === a.days}">${n}</button>`).join('')}</div>`}
-    <h3>The rest of your day</h3>${big('job', Object.entries(JOBS).map(([k, v]) => [k, v[0]]), a.job)}<button class="btn red big" data-act="finish" ${a.job ? '' : 'disabled'}>Show my plan</button>`,
+    <h3>The rest of your day</h3>${big('job', Object.entries(JOBS).map(([k, v]) => [k, v[0]]), a.job)}<button class="btn main big" data-act="finish" ${a.job ? '' : 'disabled'}>Show my plan</button>`,
 };
 const next = () => { step++; refresh(); scrollTo(0, 0); };
 
@@ -36,7 +36,7 @@ screen('goal', {
         <div class="figures"><p><strong>${t.p}</strong>g protein</p><p><strong>${t.c}</strong>g carbs</p><p><strong>${t.f}</strong>g fat</p></div></section>
       ${note ? `<p class="warn">${note}</p>` : `<p>${AIMS[p.aim].tip}</p>`}
       <p class="hint">${p.own ? 'You set these numbers yourself.' : `You burn about ${burn.toLocaleString('en-IN')} kcal a day at ${p.kg} kg, training ${p.days} ${p.days === 1 ? 'day' : 'days'} a week.`} This is an estimate, not medical advice. If you have a health condition or are pregnant, ask a doctor.</p>
-      <div class="acts">${w && !p.own && Math.abs(w - p.kg) >= 2 ? `<button class="btn red" data-act="reweigh">Update for my new weight, ${w} kg</button>` : ''}<button class="btn dark" data-act="tofood">Open food diary</button><button class="btn quiet" data-act="redo">Answer the questions again</button><button class="btn quiet" data-act="own">Set my own numbers</button></div></main>`;
+      <div class="acts">${w && !p.own && Math.abs(w - p.kg) >= 2 ? `<button class="btn main" data-act="reweigh">Update for my new weight, ${w} kg</button>` : ''}<button class="btn dark" data-act="tofood">Open food diary</button><button class="btn quiet" data-act="redo">Answer the questions again</button><button class="btn quiet" data-act="own">Set my own numbers</button></div></main>`;
   },
   leave() { a = null; step = 0; },
   actions: {
@@ -55,7 +55,7 @@ screen('goal', {
     redo: () => { begin(); refresh(); scrollTo(0, 0); },
     tofood: () => { go('food'); },
     reweigh: () => { change((d) => { d.profile.kg = lastWeight(); d.profile.target = targets(d.profile).target; }); refresh(); snack('Goal updated', { canUndo: true }); },
-    own: () => openSheet(() => `<form data-submit="ok"><h2>Your daily numbers</h2>${macroFields(getDB().profile.target)}<p class="err" role="alert"></p><div class="acts"><button class="btn red">Save</button></div></form>`, {
+    own: () => openSheet(() => `<form data-submit="ok"><h2>Your daily numbers</h2>${macroFields(getDB().profile.target)}<p class="err" role="alert"></p><div class="acts"><button class="btn main">Save</button></div></form>`, {
       ok: () => {
         const m = readMacros();
         if (m.kcal < 1200) { document.querySelector('.err').textContent = 'Set at least 1,200 kcal. Eating less needs a doctor’s advice.'; return; }

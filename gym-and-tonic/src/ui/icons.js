@@ -15,6 +15,7 @@ export const I = {
   check: i('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
   back: i('<path d="m15 5-7 7 7 7"/>'),
   next: i('<path d="m9 5 7 7-7 7"/>'),
+  down: i('<path d="m6 9.500 6 6 6-6"/>'),
   x: i('<path d="M6 6l12 12M18 6 6 18"/>'),
   send: i('<path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/>'),
   bin: i('<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/>'),

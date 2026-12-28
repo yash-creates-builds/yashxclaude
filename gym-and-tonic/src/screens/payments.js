@@ -26,7 +26,7 @@ function form(old) {
     <h3>Paid by</h3>${chips('mode', MODES.map((m) => [m, m]), f.mode)}
     <div class="two"><label>Paid on<input class="field" type="date" id="p-paidOn" data-change="date" value="${f.paidOn}"></label><label>Note<input class="field" id="p-note" maxlength="80" value="${esc(f.note)}" placeholder="Optional"></label></div>
     <p class="err" role="alert"></p>
-    <div class="acts"><button class="btn red">Save payment</button>${old ? '<button type="button" class="btn quiet" data-act="del">Delete payment</button>' : ''}</div></form>`, {
+    <div class="acts"><button class="btn main">Save payment</button>${old ? '<button type="button" class="btn quiet" data-act="del">Delete payment</button>' : ''}</div></form>`, {
     plan: (el) => { f.months = Number(el.dataset.v); cover(); paint(); },
     mode: (el) => { f.mode = el.dataset.v; paint(); },
     date: (el) => { const k = el.id.slice(2); f[k] = el.value; if (k === 'from') cover(); if (k === 'to') f.months = null; paint(); },
@@ -58,7 +58,7 @@ screen('payments', {
     }[m.state];
     return `<main class="screen">${head('Payments')}
       <section class="status ${top[0]}"><h2>${top[1]}</h2><p>${top[2]}</p>${c?.n ? `<p>${rupees(c.each)} per visit so far, over ${plural(c.n, 'visit')}</p>` : ''}</section>
-      <button class="btn red big" data-act="add">Add payment</button>
+      <button class="btn main big" data-act="add">Add payment</button>
       ${list.length ? `<h2>All payments</h2><p class="hint">${rupees(spent)} paid in ${year}</p>${list.map((p) => `<button class="row" data-act="edit" data-id="${p.id}"><span class="grow"><b>${rupees(p.amount)}</b><small>${fmt(p.from)} to ${fmt(p.to)}${p.note ? ` · ${esc(p.note)}` : ''}</small></span><span class="side">${esc(p.mode)}<small>${fmt(p.paidOn, { day: 'numeric', month: 'short' })}</small></span></button>`).join('')}` : ''}${tabs()}</main>`;
   },
   actions: { add: () => form(null), edit: (el) => form(getDB().payments.find((p) => p.id === el.dataset.id)) },

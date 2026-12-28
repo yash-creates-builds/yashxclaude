@@ -7,7 +7,7 @@ My gym diary, as an installable web app.
 | Today | This week's gym days on a barbell, start a workout, calories and fee at a glance |
 | Workouts | Say or type "bench press, 3 sets of 10 at 40 kilos". Body weight is asked before each workout and charted |
 | Food | Snap a meal for a calorie estimate, or add by hand. Calories and macros (protein, carbs, fat) against your goal |
-| Attendance | Month calendar, streaks. Starting a workout marks you present |
+| Attendance | A dot for every day (week, month or year): black = went, empty = did not. Streaks. Starting a workout marks you present |
 | Payments | Gym fees paid, days left, cost per visit |
 
 Goal: a few questions give daily calories and macros (`src/core/goal.js`, Mifflin-St Jeor formula, no AI).
