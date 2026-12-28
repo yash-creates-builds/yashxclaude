@@ -8,6 +8,7 @@ import { getDB, change, sorted, lastWeight, present, uid, workout } from '../cor
 import { ACTIVITIES, isGym } from '../core/activities.js';
 import { today, fmt, weekStart, addDays } from '../core/dates.js';
 import { addExercises } from './workout.js';
+import { isTrainer } from '../platform/cloud.js';
 import { canListen, listen, finish, stop } from '../platform/voice.js';
 
 const P = () => S.route.params;
@@ -28,7 +29,7 @@ function create(p, more = {}) {
 /** After Finish: the very first session gets its own screen. */
 export function saved(text) {
   const d = getDB();
-  if (d.workouts.length === 1 && d.attendance.length === 1) goAt(1, 'done');
+  if (!isTrainer() && d.workouts.length === 1 && d.attendance.length === 1) goAt(1, 'done');
   else { goAt(0, 'today'); snack(text); }
 }
 
@@ -45,7 +46,7 @@ const choose = (name) => { open = false; q = ''; keep({ activity: name }); refre
 screen('start', {
   view(p) {
     const last = sorted().find((w) => w.activity);
-    p.activity ??= last?.activity || ''; p.who ??= last?.who || 'alone';
+    p.activity ??= last?.activity || ''; p.who ??= isTrainer() ? 'trainer' : last?.who || 'alone';
     const d = dateOf(p);
     return `<main class="screen flow">${stepHead(d)}
       <h1 class="day">${fmt(d, { weekday: 'long' })}</h1><p class="date">${fmt(d, { day: 'numeric', month: 'long', year: 'numeric' })}</p>
@@ -82,7 +83,7 @@ screen('weigh', {
   view(p) {
     const d = dateOf(p); const kg = p.kg === undefined ? lastWeight() : p.kg;
     return `<main class="screen flow"><form data-submit="next">${stepHead(d)}
-      <h1>${d === today() ? 'What do you weigh today?' : 'What did you weigh that day?'}</h1><p class="sub">Asked before each session, so you can see it change.</p>
+      <h1>${isTrainer() ? 'Body weight' : d === today() ? 'What do you weigh today?' : 'What did you weigh that day?'}</h1><p class="sub">Asked before each session, so you can see it change.</p>
       ${stepper({ id: 'kg', value: kg?.toFixed(1), unit: 'kg', label: 'weight', hint: '00.0' })}
       <span class="grow"></span><button class="btn main">Next</button><button type="button" class="link" data-act="skip">Skip today</button></form></main>`;
   },

@@ -1,11 +1,14 @@
 // POST /api/food — reads a meal photo (or a typed description) and estimates calories and macros.
-// Runs on Vercel, so the AI key never reaches the browser. Needs two environment variables:
-//   ANTHROPIC_API_KEY  the paid AI key
-//   GYM_PASSCODE    a passcode of your choice (8+ characters), so strangers can't spend your money
+// Runs on Vercel, so the AI key never reaches the browser. Needs one environment variable, ANTHROPIC_API_KEY.
+// Only the logged-in owner may use it, so strangers can't spend your money.
 import Anthropic from '@anthropic-ai/sdk';
-import { createHash, timingSafeEqual } from 'node:crypto';
+import { DB_URL, DB_KEY } from '../src/core/config.js';
 
-const hash = (s) => createHash('sha256').update(String(s)).digest();
+async function isOwner(token) {
+  if (typeof token !== 'string' || !/^[\w-]{40,100}$/.test(token)) return false;
+  const r = await fetch(`${DB_URL}/rest/v1/rpc/become_who`, { method: 'POST', headers: { apikey: DB_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ token }), signal: AbortSignal.timeout(8000) });
+  return r.ok && (await r.json()).role === 'owner';
+}
 const number = { type: 'number' };
 const schema = {
   type: 'object', additionalProperties: false, required: ['items'],
@@ -29,9 +32,9 @@ const clamp = (n, max) => (Number.isFinite(n) ? Math.round(Math.min(max, Math.ma
 export default async function handler(req, res) {
   const say = (status, body) => res.status(status).json(body);
   if (req.method !== 'POST') return say(405, { error: 'method' });
-  const { ANTHROPIC_API_KEY: key, GYM_PASSCODE: pass } = process.env;
-  if (!key || !pass || pass.length < 8) return say(503, { error: 'setup' });
-  if (!timingSafeEqual(hash(req.headers['x-gym-passcode'] ?? ''), hash(encodeURIComponent(pass)))) return say(401, { error: 'passcode' });
+  const { ANTHROPIC_API_KEY: key } = process.env;
+  if (!key) return say(503, { error: 'setup' });
+  try { if (!await isOwner(req.headers['x-become-key'])) return say(401, { error: 'login' }); } catch { return say(502, { error: 'failed' }); }
 
   const { image, text } = req.body ?? {};
   const okImage = typeof image === 'string' && image.length < 4_000_000 && /^[A-Za-z0-9+/]+={0,2}$/.test(image);

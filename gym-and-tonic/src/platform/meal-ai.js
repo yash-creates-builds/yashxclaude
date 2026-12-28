@@ -1,8 +1,5 @@
 // Sends a shrunken photo or a description to /api/food and brings back the estimate.
-const KEY = 'gymandtonic.pass'; // kept apart from the diary, so it never ends up in a backup file
-const pass = () => { try { return localStorage.getItem(KEY) || ''; } catch { return ''; } };
-export const hasPass = () => !!pass();
-export const setPass = (p) => { try { if (p) localStorage.setItem(KEY, p); else localStorage.removeItem(KEY); } catch { /* private mode */ } };
+import { token } from './cloud.js';
 
 /** Longest side 1024 px: enough for the AI, quick on mobile data. */
 export async function shrink(file) {
@@ -21,6 +18,7 @@ export async function shrink(file) {
 
 const WHY = {
   setup: 'Photo reading isn’t set up yet. It needs an AI key on the server. You can add food by hand.',
+  login: 'Only the owner can use this. Log in again, or add it by hand.',
   busy: 'The AI is busy. Try again in a minute.',
   unreadable: 'I couldn’t read that one. Try a clearer photo, or add it by hand.',
 };
@@ -28,7 +26,7 @@ const WHY = {
 export async function estimate(body) {
   let r;
   try {
-    r = await fetch('/api/food', { method: 'POST', headers: { 'content-type': 'application/json', 'x-gym-passcode': encodeURIComponent(pass()) }, body: JSON.stringify(body), signal: AbortSignal.timeout(65000) });
+    r = await fetch('/api/food', { method: 'POST', headers: { 'content-type': 'application/json', 'x-become-key': token() }, body: JSON.stringify(body), signal: AbortSignal.timeout(65000) });
   } catch { return { error: 'No connection. Try again, or add it by hand.' }; }
   let j = null;
   try { j = await r.json(); } catch { /* not our server's answer */ }

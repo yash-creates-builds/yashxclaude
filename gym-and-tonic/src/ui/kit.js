@@ -2,6 +2,7 @@ import { I } from './icons.js';
 import { S, openSheet, closeSheet, refresh } from './router.js';
 import { undo, getDB } from '../core/db.js';
 import { dayNumber } from '../core/calc.js';
+import { isTrainer } from '../platform/cloud.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const rupees = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
@@ -21,7 +22,7 @@ export const stepper = ({ id, value, unit, label, hint = '' }) => `<div class="w
 export const progressHead = (right = '') => `<header class="head switch"><h1 class="hide">Progress</h1>${[['attendance', 'Attendance'], ['workouts', 'Workouts']].map(([id, name]) => `<button data-act="tab" data-to="${id}" ${S.route.name === id ? 'aria-current="page"' : ''}>${name}</button>`).join('')}<span class="grow"></span>${right}</header>`;
 export function tabs() {
   const at = S.route.name === 'workouts' ? 'attendance' : S.route.name;
-  return `<nav class="tabs"><div>${[['today', I.one, 'Today'], ['food', I.three, 'Food'], ['attendance', I.four, 'Progress']].map(([id, ic, name]) => `<button data-act="tab" data-to="${id}" ${at === id ? 'aria-current="page"' : ''}>${ic}<span>${name}</span></button>`).join('')}</div></nav>`;
+  return `<nav class="tabs"><div>${[['today', I.one, 'Today'], ['food', I.three, 'Food'], ['attendance', I.four, 'Progress']].filter(([id]) => id !== 'food' || !isTrainer()).map(([id, ic, name]) => `<button data-act="tab" data-to="${id}" ${at === id ? 'aria-current="page"' : ''}>${ic}<span>${name}</span></button>`).join('')}</div></nav>`;
 }
 
 let timer = 0;
