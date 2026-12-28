@@ -36,7 +36,7 @@ async function ai(body, photo = '') {
   }
   const list = r.items.map((x) => ({ x, q: 1 }));
   const now = () => list.filter((i) => i.q > 0).map((i) => ({ ...scale(i.x, i.q), portion: i.q === 1 ? i.x.portion : `${i.q} × ${i.x.portion}` }));
-  openSheet(() => `<h2>${n0(totals(now()).kcal)} kcal</h2>${pic}<p class="hint">An estimate. Fix the amounts if they look off.</p>
+  openSheet(() => `<h2>${n0(totals(now()).kcal)} kcal</h2>${pic}<p class="hint">A guess. Fix the amounts if they look off.</p>
     ${list.map((i, k) => `<div class="guess${i.q ? '' : ' off'}"><span class="grow"><b>${esc(i.x.name)}</b><small>${esc(i.x.portion)}, ${n0(i.x.kcal * i.q)} kcal</small></span>
       <button class="round" data-act="less" data-k="${k}" aria-label="Less ${esc(i.x.name)}">${I.minus}</button><output>${i.q}×</output><button class="round" data-act="more" data-k="${k}" aria-label="More ${esc(i.x.name)}">${I.plus}</button></div>`).join('')}
     <p>${parts(totals(now()))}</p>
@@ -100,8 +100,7 @@ function edit(x, name = '') {
 
 /* ---------------------------------------------------------------- the screen */
 function meter(name, have, goal) {
-  const left = goal - have;
-  return `<div class="meter"><p><b>${name}</b><span>${n0(have)}${goal ? ` of ${n0(goal)}` : ''} g</span></p>${goal ? `<i><u style="width:${Math.min(100, (have / goal) * 100)}%"></u></i><small>${left > 0 ? `${n0(left)} g left` : left < 0 ? `${n0(-left)} g over` : 'Done'}</small>` : ''}</div>`;
+  return `<p><strong>${n0(have)}</strong>${goal ? `of ${n0(goal)} g ` : 'g '}${name}</p>`;
 }
 screen('food', {
   view() {
@@ -110,11 +109,11 @@ screen('food', {
     return `<main class="screen">${head('Food', `<button class="icon" data-act="goal" aria-label="My goal">${I.aim}</button>`)}
       <div class="daynav"><button class="icon" data-act="prev" aria-label="Day before">${I.back}</button><h2>${ago(d)}</h2><button class="icon" data-act="next" aria-label="Day after" ${d >= today() ? 'disabled' : ''}>${I.next}</button></div>
       <section class="kcal"><p><strong>${n0(g ? Math.abs(left) : t.kcal)}</strong> kcal ${g ? (left >= 0 ? 'left' : 'over') : 'eaten'}</p>
-        ${g ? `<i><u style="width:${Math.min(100, (t.kcal / g.kcal) * 100)}%"></u></i><small>${n0(t.kcal)} eaten of ${n0(g.kcal)}</small>` : '<button class="btn dark" data-act="goal">Set your goal</button>'}</section>
-      <section class="meters">${meter('Protein', t.p, g?.p)}${meter('Carbs', t.c, g?.c)}${meter('Fat', t.f, g?.f)}</section>
+        ${g ? `<i><u style="width:${Math.min(100, (t.kcal / g.kcal) * 100)}%"></u></i>` : '<button class="link" data-act="goal">Set your goal</button>'}</section>
+      <section class="figures">${meter('protein', t.p, g?.p)}${meter('carbs', t.c, g?.c)}${meter('fat', t.f, g?.f)}</section>
       <div class="snap"><label class="btn main big">${I.cam} Snap your meal<input type="file" accept="image/*" capture="environment" data-change="photo"></label>
-        <label class="btn quiet">From gallery<input type="file" accept="image/*" data-change="photo"></label><button class="btn quiet" data-act="pick">Add by hand</button></div>
-      ${list.length ? `<h2>Eaten</h2>${list.map((x) => `<button class="row" data-act="edit" data-id="${x.id}"><span class="grow"><b>${esc(x.name)}</b><small>${x.portion ? esc(x.portion) + '<br>' : ''}${parts(x)}</small></span><span class="side">${n0(x.kcal)}<small>kcal</small></span></button>`).join('')}` : ''}${tabs()}</main>`;
+        <label class="link">From gallery<input type="file" accept="image/*" data-change="photo"></label><button class="link" data-act="pick">Add by hand</button></div>
+      ${list.length ? `${list.map((x) => `<button class="row" data-act="edit" data-id="${x.id}"><span class="grow"><b>${esc(x.name)}</b><small>${esc(x.portion)}</small></span><span class="side">${n0(x.kcal)} kcal</span></button>`).join('')}` : ''}${tabs()}</main>`;
   },
   leave() { day = null; job++; },
   actions: {

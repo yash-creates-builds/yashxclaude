@@ -102,16 +102,15 @@ function card(e, w) {
   const set = (s, i) => {
     const was = last?.sets[i] || last?.sets.at(-1);
     const box = (k, v, ph, label) => `<input inputmode="decimal" autocomplete="off" maxlength="6" data-input="edit" data-e="${e.id}" data-i="${i}" data-k="${k}" value="${v ?? ''}" placeholder="${ph ?? ''}" aria-label="Set ${i + 1} ${label}">`;
-    return `<div class="set"><span>${i + 1}</span>${timed ? '' : `<label>${box('kg', s.kg, was?.kg, 'weight in kg')}<em>kg</em></label>`}<label>${box('n', s.n, was?.n, x.unit)}<em>${x.unit}</em></label>
-      <button class="icon" data-act="del-set" data-e="${e.id}" data-i="${i}" aria-label="Remove set ${i + 1}">${I.x}</button></div>`;
+    return `<div class="set"><span>${i + 1}</span>${timed ? '' : `<label>${box('kg', s.kg, was?.kg, 'weight in kg')}<em>kg</em></label>`}<label>${box('n', s.n, was?.n, x.unit)}<em>${x.unit}</em></label></div>`;
   };
   return `<article class="ex${timed ? ' timed' : ''}" id="e-${e.id}"><header><h2>${esc(x.name)}</h2><span class="best" ${isBest(all, e.exId, w) ? '' : 'hidden'}>New best</span>
       <button class="icon" data-act="del-ex" data-e="${e.id}" aria-label="Remove ${esc(x.name)}">${I.bin}</button></header>
     ${last ? `<p>${ago(last.date)}: ${setsText(last.sets, x.unit)}</p>` : ''}
     ${e.sets.map(set).join('')}
-    <button class="add" data-act="add-set" data-e="${e.id}">${I.plus} Add set</button></article>`;
+    <div class="addrow"><button class="add" data-act="add-set" data-e="${e.id}">${I.plus} Add set</button>${e.sets.length > 1 ? `<button class="icon" data-act="del-set" data-e="${e.id}" aria-label="Remove last set">${I.minus}</button>` : ''}</div></article>`;
 }
-const strip = (w) => `${w.endedAt ? (w.date === today() || mins(w) ? `${mins(w)} min` : 'Added later') : `${mins(w)} min so far`}, ${plural(setCount(w), 'set')}`;
+const strip = (w) => `${w.endedAt ? (w.date === today() || mins(w) ? `${mins(w)} min` : 'Added later') : `${mins(w)} min`}, ${plural(setCount(w), 'set')}`;
 
 screen('workout', {
   view({ id }) {
@@ -119,10 +118,9 @@ screen('workout', {
     if (!w) return `<main class="screen"><header class="head sub"><button class="icon" data-act="back" aria-label="Back">${I.back}</button><h1>Not found</h1></header><p>This workout was deleted.</p></main>`;
     return `<main class="screen work" data-wid="${w.id}">
       <header class="head sub"><button class="icon" data-act="back" aria-label="Back">${I.back}</button>
-        <div class="grow"><h1>${w.endedAt ? fmt(w.date, { weekday: 'short', day: 'numeric', month: 'short' }) : 'Workout'}</h1><small id="strip">${strip(w)}</small></div>
+        <div class="grow"><h1>${w.endedAt ? fmt(w.date, { weekday: 'short', day: 'numeric', month: 'short' }) : 'Workout'}</h1><small><span id="strip">${strip(w)}</span>, <button class="inline" data-act="weigh">${w.bodyKg ? `you ${w.bodyKg} kg` : 'add your weight'}</button></small></div>
         ${w.endedAt ? `<button class="icon" data-act="del" aria-label="Delete workout">${I.bin}</button>` : '<button class="btn dark small" data-act="done">Finish</button>'}</header>
-      <button class="body" data-act="weigh">Body weight <b>${w.bodyKg ? w.bodyKg + ' kg' : 'Add'}</b></button>
-      ${w.exercises.length ? w.exercises.map((e) => card(e, w)).join('') : `<div class="empty"><b>Say what you did</b><p>“Bench press, 3 sets of 10 at 40 kilos”</p><p>“Squats 12 reps 60 kilos, 10 reps 70 kilos”</p><p>“Treadmill 20 minutes”</p></div>`}
+      ${w.exercises.length ? w.exercises.map((e) => card(e, w)).join('') : `<div class="empty"><b>Say what you did</b><p>“Bench press, 3 sets of 10 at 40 kilos”</p></div>`}
       <div class="composer"><div><p class="hear" aria-live="polite"></p>
         <form data-submit="send"><button type="button" class="icon list" data-act="pick" aria-label="Choose from the list">${I.list}</button>
           <input id="say" placeholder="Type or say it" autocomplete="off" maxlength="300" enterkeyhint="done" aria-label="Exercise, sets and reps">
@@ -149,7 +147,7 @@ screen('workout', {
       change(() => e.sets.push({ ...(e.sets.at(-1) || { n: null, kg: null }) }));
       refresh();
     },
-    'del-set': (el) => { const e = W().exercises.find((x) => x.id === el.dataset.e); change(() => e.sets.splice(+el.dataset.i, 1)); refresh(); snack('Set removed', { canUndo: true }); },
+    'del-set': (el) => { const e = W().exercises.find((x) => x.id === el.dataset.e); change(() => e.sets.pop()); refresh(); snack('Set removed', { canUndo: true }); },
     'del-ex': (el) => { const w = W(); const e = w.exercises.find((x) => x.id === el.dataset.e); change(() => { w.exercises = w.exercises.filter((x) => x !== e); }); refresh(); snack(`${exercise(e.exId).name} removed`, { canUndo: true }); },
     weigh: () => { const w = W(); weightSheet({ title: 'Your weight that day', value: w.bodyKg, yes: 'Save', onOk: (kg) => { change(() => { workout(w.id).bodyKg = kg; }); refresh(); } }); },
     done: () => {

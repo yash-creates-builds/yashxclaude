@@ -55,11 +55,11 @@ screen('attendance', {
     const streak = weekStreak(db.attendance, db.settings.goal, now);
     return `<main class="screen">${head('Attendance', `<div class="pick"><button class="pill" data-act="menu" aria-expanded="${menu}">${VIEWS[view]}${I.down}</button>
         ${menu ? `<div class="veil" data-act="menu"></div><div class="pop">${Object.entries(VIEWS).map(([k, v]) => `<button data-act="view" data-v="${k}" aria-pressed="${k === view}">${I.cal}${v}</button>`).join('')}</div>` : ''}</div>`)}
+      <section class="figures left"><p><strong>${went}</strong>${went === 1 ? 'day' : 'days'} ${at ? 'that' : 'this'} ${view}</p><p><strong>${streak}</strong>${streak === 1 ? 'week' : 'weeks'} in a row</p></section>
       <section class="dots-card"><header><button class="icon" data-act="prev" aria-label="Earlier">${I.back}</button><h2>${title(p)}</h2>
         <button class="icon" data-act="next" aria-label="Later" ${end >= now ? 'disabled' : ''}>${I.next}</button></header>
         <div class="dots ${view}">${week}${dots}</div></section>
-      <section class="figures"><p><strong>${went}</strong>${went === 1 ? 'day' : 'days'} ${at ? 'that' : 'this'} ${view}</p><p><strong>${streak}</strong>good ${streak === 1 ? 'week' : 'weeks'} in a row</p><p><strong>${db.attendance.length}</strong>days in total</p></section>
-      <p class="hint">A filled dot is a day you went. Tap any dot to change it. A good week means ${plural(db.settings.goal, 'gym day')} or more.</p>${tabs()}</main>`;
+      ${db.attendance.length ? '' : '<p class="hint">Tap a dot to mark a day you went.</p>'}${tabs()}</main>`;
   },
   leave() { menu = false; at = null; },
   actions: {

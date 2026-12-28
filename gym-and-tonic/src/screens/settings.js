@@ -10,19 +10,16 @@ screen('settings', {
   view() {
     const db = getDB();
     return `<main class="screen"><header class="head sub"><button class="icon" data-act="back" aria-label="Back">${I.back}</button><h1>Settings</h1></header>
-      <h2>My goal</h2><button class="btn dark" data-act="aim">${db.profile ? `${AIMS[db.profile.aim].name}: see or change` : 'Set my goal'}</button>
-      <h2>Days a week I want to go</h2>
+      <button class="row line" data-act="aim"><span class="grow">My goal</span><span>${db.profile ? `${AIMS[db.profile.aim].name}` : 'Set my goal'}</span>${I.next}</button>
+      <h2>Gym days a week</h2>
       <div class="chips wide">${[1, 2, 3, 4, 5, 6, 7].map((n) => `<button data-act="goal" data-n="${n}" aria-pressed="${n === db.settings.goal}">${n}</button>`).join('')}</div>
       <h2>Backup</h2>
-      <p class="hint">Your diary is saved only on this device, in this browser. Clearing browser data deletes it, so save a copy now and then.</p>
-      <button class="btn dark" data-act="save">Save a backup file</button>
-      <label class="btn quiet file">Restore from a backup<input type="file" accept="application/json,.json" data-change="load"></label>
-      <h2>Put it on your home screen</h2>
-      <p class="hint">iPhone: open in Safari, tap Share, then “Add to Home Screen”. Android: open in Chrome, tap the ⋮ menu, then “Install app”. Do this first: an installed app may start with an empty diary.</p>
-      <h2>Voice</h2>
-      <p class="hint">Your browser turns speech into text, and may use Google’s or Apple’s servers to do it. Gym and Tonic doesn’t record or store your voice.</p>
-      <h2>Meal photos</h2>
-      <p class="hint">A photo is sent to Anthropic’s AI (Claude) to estimate the calories. Gym and Tonic keeps only the numbers, not the photo.</p>
+      <p class="hint">Your diary lives only in this browser. Save a copy now and then.</p>
+      <button class="btn dark" data-act="save">Save a backup</button>
+      <label class="link file">Restore a backup<input type="file" accept="application/json,.json" data-change="load"></label>
+      <details><summary>Put it on your home screen</summary><p class="hint">iPhone: open in Safari, tap Share, then “Add to Home Screen”. Android: open in Chrome, tap the ⋮ menu, then “Install app”. Do this first: an installed app may start with an empty diary.</p></details>
+      <details><summary>Voice</summary><p class="hint">Your browser turns speech into text, and may use Google’s or Apple’s servers to do it. Gym and Tonic doesn’t record or store your voice.</p></details>
+      <details><summary>Meal photos</summary><p class="hint">A photo is sent to Anthropic’s AI (Claude) to estimate the calories. Gym and Tonic keeps only the numbers, not the photo.</p></details>
       ${hasPass() ? '<button class="btn quiet" data-act="forget">Forget the passcode on this device</button>' : ''}</main>`;
   },
   actions: {
