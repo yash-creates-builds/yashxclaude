@@ -44,11 +44,11 @@ npm test
 
 ## Login
 
-- The first time on a device, a person opens their private link and types their 4-digit PIN. After that, just the PIN.
+- The first time on a device, a person types their code (like K7M4-Q2XP) and their 4-digit PIN. After that, just the PIN.
 - Five wrong tries lock that device out for 15 minutes. The app asks again after half an hour in the background.
 - The owner sees everything. Trainers see attendance, workouts and body weight, and can log workouts. The database enforces this, not only the screens.
 - The owner adds people, and sees or changes PINs, under Profile → People and PINs.
-- Locked out everywhere? In the Supabase dashboard, open the Become project's SQL Editor and run `select become.owner_link();`. Add the answer to the end of the app's address. If the PIN is forgotten too, first run `update become.people set pin = null where role = 'owner';` and choose a new one.
+- Locked out everywhere? In the Supabase dashboard, open the Become project's SQL Editor and run `select become.owner_link();`. Type the answer in the app. If the PIN is forgotten too, first run `update become.people set pin = null where role = 'owner';` and choose a new one.
 
 The database is the Supabase project "Become", set up by `supabase/migrations/001_become.sql`. `src/core/sync.js` works out what to send and merges what comes back.
 

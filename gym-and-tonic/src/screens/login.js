@@ -38,14 +38,18 @@ async function press(key) {
 }
 
 /* ---------------------------------------------------------------- first time on this device */
-const tokenIn = (s) => String(s).match(/#join=([\w-]{20,80})/)?.[1] || '';
+// A short code like K7M4-Q2XP, typed or at the end of the address. Older, longer links still work.
+const codeIn = (s) => {
+  const t = String(s).trim().replace(/^.*#(join=)?/, ''); const short = t.replace(/[\s-]/g, '').toUpperCase();
+  return /^[A-Z0-9]{8}$/.test(short) ? short : /^[\w-]{20,80}$/.test(t) ? t : '';
+};
 function askLink(ok, note = '') {
-  open(`<main class="gate"><span class="brand">Become</span><h1>Open your<br>private link</h1><p>You need it once on each device. After that, just your PIN.</p>
-    <form><input class="well" name="link" placeholder="Paste the link here" autocomplete="off" autocapitalize="off" aria-label="Private link"><p class="note" role="alert">${esc(note)}</p><button class="btn main">Continue</button></form>
+  open(`<main class="gate"><span class="brand">Become</span><h1>Type your<br>code</h1><p>Just once on this device. After that, only your PIN.</p>
+    <form><input class="well code" name="link" placeholder="XXXX-XXXX" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="Your code"><p class="note" role="alert">${esc(note)}</p><button class="btn main">Continue</button></form>
     ${hasDiary() ? '<button class="link" data-save>Save a backup of this device’s diary</button>' : ''}</main>`);
   gate().querySelector('form').onsubmit = (e) => {
-    e.preventDefault(); const t = tokenIn(e.target.link.value);
-    if (t) useLink(t, ok); else gate().querySelector('.note').textContent = 'That isn’t a Become link. Copy the whole link and paste it again.';
+    e.preventDefault(); const t = codeIn(e.target.link.value);
+    if (t) useLink(t, ok); else gate().querySelector('.note').textContent = 'A code has 8 letters and numbers. Check it and try again.';
   };
   gate().querySelector('[data-save]')?.addEventListener('click', saveBackup);
 }
@@ -81,13 +85,13 @@ export function confirmPin(done, cancel) {
 export function enter(ok) {
   gate().addEventListener('click', (e) => { const b = e.target.closest('[data-key]'); if (b) press(b.dataset.key); });
   addEventListener('keydown', (e) => { if (!pad || e.metaKey || e.ctrlKey) return; if (/^\d$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('x'); });
-  const link = tokenIn(location.hash);
+  const link = codeIn(location.hash);
   if (link) history.replaceState(history.state, '', location.pathname);
-  addEventListener('hashchange', () => { if (tokenIn(location.hash)) location.reload(); });
+  addEventListener('hashchange', () => { if (codeIn(location.hash)) location.reload(); });
   let msg = '';
   try { msg = sessionStorage.getItem('become.msg') || ''; sessionStorage.removeItem('become.msg'); } catch { /* private mode */ }
   if (login()) {
-    const go = () => { ok(); if (link) snack('This device is already logged in. Open that link on the other person’s phone.'); };
+    const go = () => { ok(); if (link) snack('This device is already logged in. Use that code on the other person’s phone.'); };
     if (opened()) go(); else lock(go);
   } else if (link) useLink(link, ok);
   else askLink(ok, msg);

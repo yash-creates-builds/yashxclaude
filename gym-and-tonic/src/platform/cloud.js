@@ -23,7 +23,7 @@ export async function rpc(name, args) {
 export const why = (r) => ({
   pin: `Wrong PIN. ${r.left} ${r.left === 1 ? 'try' : 'tries'} left.`,
   wait: `Too many wrong tries. Wait ${Math.ceil((r.seconds || 60) / 60)} min.`,
-  link: 'This link doesn’t work any more. Ask for a new one.',
+  link: 'That code doesn’t work. Check it, or ask for a new one.',
   offline: 'No connection. Check your internet and try again.',
   pin_used: 'Someone already has that PIN. Pick another.',
   input: 'That doesn’t look right. Check it and try again.',

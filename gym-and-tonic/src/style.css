@@ -275,3 +275,4 @@ body { font-size: 16px; } small, .figures p { font-size: 14px; } .hint { font-si
 .pix { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; image-rendering: pixelated; }
 #gate { isolation: isolate; } #gate .pix { position: fixed; }
 @media (min-height: 640px) { .welcome h1 { margin-bottom: 72px; } }
+.gate .code { text-align: center; text-transform: uppercase; font-size: 24px; font-weight: 700; letter-spacing: .1em; } .url.code { text-align: center; font-size: 28px; font-weight: 700; letter-spacing: .08em; padding: 20px 10px; }

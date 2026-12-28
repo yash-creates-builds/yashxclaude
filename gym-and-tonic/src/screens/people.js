@@ -22,12 +22,12 @@ const pinField = (value = '') => `<input class="field" id="p-pin" inputmode="num
 const val = (id) => document.getElementById(id).value.trim();
 
 function sendLink(name, link) {
-  const url = `${location.origin}/${`#join=${link}`}`;
-  openSheet(() => `<h2>${esc(name)}’s private link</h2><p>They open it once on their phone, then type their PIN. It works for 7 days.</p><p class="url">${esc(url)}</p>
-    <div class="acts"><button class="btn main" data-act="share">Share link</button><button class="btn quiet" data-act="sheet-close">Done</button></div>`, {
+  const url = `${location.origin}/#${link}`; const mine = name === 'You';
+  openSheet(() => `<h2>${mine ? 'Your' : `${esc(name)}’s`} code</h2><p class="url code">${esc(link)}</p><p>${mine ? 'Open Become on your other device and type it once. Then just your PIN.' : 'They open Become and type it once. Then just their PIN.'} It works for 7 days.</p>
+    <div class="acts"><button class="btn main" data-act="share">Send code</button><button class="btn quiet" data-act="sheet-close">Done</button></div>`, {
     share: async () => {
-      if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ text: 'Your private link to Become', url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-      try { await navigator.clipboard.writeText(url); snack('Link copied'); } catch { snack('Press and hold the link to copy it.'); }
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ text: `Your code for Become is ${link}`, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+      try { await navigator.clipboard.writeText(`Open ${location.origin} and type your code: ${link}`); snack('Copied. Paste it in a message.'); } catch { snack('Press and hold the code to copy it.'); }
     },
   });
 }
@@ -42,12 +42,12 @@ function edit(id) {
   const P = () => list.find((p) => p.id === id); const me = P().role === 'owner';
   openSheet(() => `<h2>${esc(nameOf(P()))}</h2><p>${seen(P())}</p>
     <form data-submit="pin"><label class="lab">PIN${pinField(P().pin)}</label><button class="btn main">Save PIN</button></form>
-    <button class="row line" data-act="link"><span class="grow">New private link</span>${I.next}</button>
+    <button class="row line" data-act="link"><span class="grow">New code</span>${I.next}</button>
     <button class="row line" data-act="out"><span class="grow">${me ? 'Log out my other devices' : 'Log out their devices'}</span>${I.next}</button>
     ${me ? '' : '<button class="btn quiet" data-act="remove">Remove</button>'}<button class="btn quiet" data-act="sheet-close">Close</button>`, {
     pin: async () => { const v = val('p-pin'); if (v === P().pin) { closeSheet(); return; } if (await run('pin', { who: id, new_pin: v })) { closeSheet(); snack('PIN changed. The old one no longer works.'); } },
     link: async () => { const name = me ? 'Your' : P().name; const r = await run('link', { who: id }); if (r) sendLink(me ? 'You' : name, r.link); },
-    out: async () => { if (await run('logout', { who: id })) { refreshSheet(); snack('Logged out. A new private link is needed to come back.'); } },
+    out: async () => { if (await run('logout', { who: id })) { refreshSheet(); snack('Logged out. A new code is needed to come back.'); } },
     remove: () => ask({ title: `Remove ${P().name}?`, text: 'They’re logged out everywhere. The workouts they logged stay.', yes: 'Remove', onYes: () => run('remove', { who: id }) }),
   });
 }
