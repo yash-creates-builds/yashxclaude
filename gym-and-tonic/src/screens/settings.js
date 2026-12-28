@@ -40,7 +40,7 @@ screen('settings', {
       <p class="hint">${status()}. A backup is an extra copy for you to keep.</p>
       <button class="btn dark" data-act="save">Save a backup</button>
       <label class="link file">Restore a backup<input type="file" accept="application/json,.json" data-change="load"></label>
-      <details><summary>Put it on your home screen</summary><p class="hint">iPhone: open in Safari, tap Share, then “Add to Home Screen”. Android: open in Chrome, tap the ⋮ menu, then “Install app”. It asks for your private link once: get a new one under People and PINs.</p></details>
+      <details><summary>Put it on your home screen</summary><p class="hint">iPhone: open in Safari, tap Share, then “Add to Home Screen”. Android: open in Chrome, tap the ⋮ menu, then “Install app”. It asks for your code once: get a new one under People and PINs.</p></details>
       <details><summary>Voice</summary><p class="hint">Your browser turns speech into text, and may use Google’s or Apple’s servers to do it. Become doesn’t record or store your voice.</p></details>
       <details><summary>Meal photos</summary><p class="hint">A photo is sent to Anthropic’s AI (Claude) to estimate the calories. Become keeps only the numbers, not the photo.</p></details>
       ${out}</main>`;
@@ -50,7 +50,7 @@ screen('settings', {
     fee: () => go('payments'),
     goal: (el) => { change((d) => { d.settings.goal = Number(el.dataset.n); }); refresh(); },
     people: () => go('people'),
-    out: async () => { await Promise.race([sync(), new Promise((ok) => { setTimeout(ok, 5000); })]); const n = unsent(); ask({ title: 'Log out?', text: `${n ? `${plural(n, 'change')} not saved online yet will be lost. ` : ''}You’ll need a private link to log in here again.`, yes: 'Log out', onYes: logout }); },
+    out: async () => { await Promise.race([sync(), new Promise((ok) => { setTimeout(ok, 5000); })]); const n = unsent(); ask({ title: 'Log out?', text: `${n ? `${plural(n, 'change')} not saved online yet will be lost. ` : ''}You’ll need a code to log in here again.`, yes: 'Log out', onYes: logout }); },
     save: saveBackup,
     load: async (el) => {
       let raw = null;
