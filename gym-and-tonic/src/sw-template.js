@@ -1,4 +1,4 @@
-/* Gym and Tonic service worker, filled in at build time. */
+/* Become service worker, filled in at build time. */
 const CACHE = 'gym-and-tonic-__VERSION__';
 const FILES = __PRECACHE__;
 

@@ -1,4 +1,4 @@
-/* Gym and Tonic: white and black lead. Yellow #F2EB40 marks the main action and progress.
+/* Become: white and black lead. Yellow #F2EB40 marks the main action and progress.
    Violet #5E5DC4 = buttons on white, what you picked, key numbers, progress. Greys are tints of the black.
    Dune Rise = headings and big numbers. Montserrat = everything you read. */
 @font-face { font-family: "Dune Rise"; src: url("./fonts/DuneRise.ttf") format("truetype"); font-display: swap; unicode-range: U+20-2B, U+2D-7E; /* no comma: this font draws it like a full stop */ }

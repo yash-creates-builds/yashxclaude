@@ -24,7 +24,7 @@ screen('today', {
     const day = `Day ${n === 1 ? 'one' : n}`;
     const due = ['soon', 'expired'].includes(membership(db.payments, now).state);
     return `<main class="welcome${first ? ' first' : ''}"><div class="col">
-      <header><span class="brand">Gym and Tonic</span><button data-act="profile">Profile</button></header>
+      <header><span class="brand">Become</span><button data-act="profile">Profile</button></header>
       <h1>${done ? `${day} done.<br>Keep moving.` : `${day}.<br>Let’s move.`}</h1>
       <section class="card">${viewMenu(view, menu)}<div class="fit">${dotCard(view, db.attendance)}</div></section>
       ${due ? `<button class="due" data-act="fee"><span class="grow">Gym fee</span>${feeText(db.payments)}${I.next}</button>` : ''}

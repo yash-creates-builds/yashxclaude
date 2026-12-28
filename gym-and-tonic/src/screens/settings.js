@@ -26,8 +26,8 @@ screen('settings', {
       <button class="btn dark" data-act="save">Save a backup</button>
       <label class="link file">Restore a backup<input type="file" accept="application/json,.json" data-change="load"></label>
       <details><summary>Put it on your home screen</summary><p class="hint">iPhone: open in Safari, tap Share, then “Add to Home Screen”. Android: open in Chrome, tap the ⋮ menu, then “Install app”. Do this first: an installed app may start with an empty diary.</p></details>
-      <details><summary>Voice</summary><p class="hint">Your browser turns speech into text, and may use Google’s or Apple’s servers to do it. Gym and Tonic doesn’t record or store your voice.</p></details>
-      <details><summary>Meal photos</summary><p class="hint">A photo is sent to Anthropic’s AI (Claude) to estimate the calories. Gym and Tonic keeps only the numbers, not the photo.</p></details>
+      <details><summary>Voice</summary><p class="hint">Your browser turns speech into text, and may use Google’s or Apple’s servers to do it. Become doesn’t record or store your voice.</p></details>
+      <details><summary>Meal photos</summary><p class="hint">A photo is sent to Anthropic’s AI (Claude) to estimate the calories. Become keeps only the numbers, not the photo.</p></details>
       ${hasPass() ? '<button class="btn quiet" data-act="forget">Forget the passcode on this device</button>' : ''}</main>`;
   },
   actions: {
@@ -36,7 +36,7 @@ screen('settings', {
     goal: (el) => { change((d) => { d.settings.goal = Number(el.dataset.n); }); refresh(); },
     forget: () => { setPass(''); refresh(); snack('Passcode removed'); },
     save: async () => {
-      const file = new File([JSON.stringify(getDB(), null, 1)], `gym-and-tonic-${today()}.json`, { type: 'application/json' });
+      const file = new File([JSON.stringify(getDB(), null, 1)], `become-${today()}.json`, { type: 'application/json' });
       if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
         try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; }
       }
@@ -49,7 +49,7 @@ screen('settings', {
       let raw = null;
       try { raw = JSON.parse(await el.files[0].text()); } catch { /* handled below */ }
       el.value = '';
-      if (!raw || !Array.isArray(raw.workouts) || !Array.isArray(raw.attendance)) { snack('That isn’t a Gym and Tonic backup file.', { bad: true }); return; }
+      if (!raw || !Array.isArray(raw.workouts) || !Array.isArray(raw.attendance)) { snack('That isn’t a Become backup file.', { bad: true }); return; }
       const t = tidy(raw);
       ask({ title: 'Replace your diary?', text: `The file has ${plural(t.workouts.length, 'workout')}, ${plural(t.attendance.length, 'gym day')} and ${plural(t.payments.length, 'payment')}. It replaces everything here.`, yes: 'Replace my diary', onYes: () => { replaceAll(raw); go('today'); snack('Backup restored', { canUndo: true }); } });
     },

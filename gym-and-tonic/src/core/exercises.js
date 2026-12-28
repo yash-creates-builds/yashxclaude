@@ -1,4 +1,4 @@
-// The exercises Gym and Tonic knows. [name, muscle group, other ways people say it, unit]
+// The exercises Become knows. [name, muscle group, other ways people say it, unit]
 // unit: 'reps' (default) · 'min' (cardio) · 'sec' (holds)
 const LIST = [
   ['Bench press', 'Chest', 'barbell bench press|flat bench press|flat bench|bench|chest press barbell'],

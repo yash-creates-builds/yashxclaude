@@ -1,4 +1,6 @@
-# Gym and Tonic
+# Become
+
+(Called Gym and Tonic at first. The folder and the storage names keep that name on purpose, so Vercel and saved diaries keep working.)
 
 My gym diary, as an installable web app.
 

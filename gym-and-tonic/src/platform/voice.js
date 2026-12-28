@@ -1,4 +1,4 @@
-// Speech to text, using the browser's own engine (Chrome, Edge, Safari). Nothing is recorded by Gym and Tonic.
+// Speech to text, using the browser's own engine (Chrome, Edge, Safari). Nothing is recorded by Become.
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 export const canListen = !!SR;
 

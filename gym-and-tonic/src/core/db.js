@@ -3,7 +3,7 @@ import { CATALOG } from './exercises.js';
 import { AIMS, SEXES, JOBS } from './goal.js';
 import { isDate } from './dates.js';
 
-const KEY = 'gymandtonic.db';
+const KEY = 'gymandtonic.db'; // the app's first name. Never change it: existing diaries are saved under it
 const fresh = () => ({ v: 1, settings: { goal: 4 }, attendance: [], workouts: [], payments: [], custom: [], food: [], profile: null });
 
 let db = fresh();
