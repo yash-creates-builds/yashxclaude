@@ -1,6 +1,6 @@
 // What you ate, against the day's targets.
 import { screen, go, refresh, openSheet, refreshSheet, closeSheet } from '../ui/router.js';
-import { head, tabs, esc, num, snack } from '../ui/kit.js';
+import { tabs, label, pill, esc, num, snack } from '../ui/kit.js';
 import { I } from '../ui/icons.js';
 import { getDB, change, uid } from '../core/db.js';
 import { FOODS } from '../core/foods.js';
@@ -26,11 +26,11 @@ function add(items) {
 async function ai(body, photo = '') {
   const mine = ++job;
   const pic = photo ? `<img class="meal" src="${photo}" alt="Your meal">` : '';
-  openSheet(() => `<h2>Working out the calories</h2>${pic}<p class="busy" role="status">This takes a few seconds.</p><div class="acts"><button class="btn quiet" data-act="sheet-close">Cancel</button></div>`, { 'sheet-close': () => { job++; closeSheet(); } });
+  openSheet(() => `<h2>Working out the calories</h2>${pic}<p class="busy" role="status">This takes a few seconds.</p><button class="link" data-act="sheet-close">Cancel</button>`, { 'sheet-close': () => { job++; closeSheet(); } });
   const r = await estimate(body);
   if (mine !== job) return;
   if (r.error) {
-    openSheet(() => `<h2>No luck this time</h2><p>${esc(r.error)}</p><div class="acts">${r.code === 'setup' ? '' : '<button class="btn main" data-act="again">Try again</button>'}<button class="btn quiet" data-act="hand">Add by hand</button></div>`, { again: () => ai(body, photo), hand: () => pick() });
+    openSheet(() => `<h2>No luck this time</h2><p>${esc(r.error)}</p><div class="acts">${r.code === 'setup' ? '' : '<button class="btn" data-act="again">Try again</button>'}<button class="link" data-act="hand">Add by hand</button></div>`, { again: () => ai(body, photo), hand: () => pick() });
     return;
   }
   const list = r.items.map((x) => ({ x, q: 1 }));
@@ -39,7 +39,7 @@ async function ai(body, photo = '') {
     ${list.map((i, k) => `<div class="guess${i.q ? '' : ' off'}"><span class="grow"><b>${esc(i.x.name)}</b><small>${esc(i.x.portion)}, ${n0(i.x.kcal * i.q)} kcal</small></span>
       <button class="round" data-act="less" data-k="${k}" aria-label="Less ${esc(i.x.name)}">${I.minus}</button><output>${i.q}×</output><button class="round" data-act="more" data-k="${k}" aria-label="More ${esc(i.x.name)}">${I.plus}</button></div>`).join('')}
     <p>${parts(totals(now()))}</p>
-    <div class="acts"><button class="btn main" data-act="ok" ${now().length ? '' : 'disabled'}>Add to ${ago(D()).toLowerCase()}</button><button class="btn quiet" data-act="sheet-close">Cancel</button></div>`, {
+    <div class="acts"><button class="btn" data-act="ok" ${now().length ? '' : 'disabled'}>Add to ${ago(D()).toLowerCase()}</button><button class="link" data-act="sheet-close">Cancel</button></div>`, {
     less: (el) => { const i = list[el.dataset.k]; i.q = Math.max(0, i.q - 0.5); refreshSheet(); },
     more: (el) => { const i = list[el.dataset.k]; i.q = Math.min(10, i.q + 0.5); refreshSheet(); },
     ok: () => add(now()),
@@ -69,8 +69,8 @@ function pick() {
 }
 function amount(x) {
   let q = 1;
-  openSheet(() => `<h2>${esc(x.name)}</h2><p>${esc(x.portion)}</p><div class="weigh"><button class="round" data-act="less" aria-label="Less">${I.minus}</button><strong class="qty">${q}×</strong><button class="round" data-act="more" aria-label="More">${I.plus}</button></div>
-    <p><b>${n0(x.kcal * q)} kcal</b><br>${parts(scale(x, q))}</p><div class="acts"><button class="btn main" data-act="ok">Add to ${ago(D()).toLowerCase()}</button><button class="btn quiet" data-act="sheet-close">Cancel</button></div>`, {
+  openSheet(() => `<h2>${esc(x.name)}</h2><p>${esc(x.portion)}</p><div class="weigh"><button class="round" data-act="less" aria-label="Less">${I.minus}</button><span class="num qty">${q}×</span><button class="round" data-act="more" aria-label="More">${I.plus}</button></div>
+    <p><b>${n0(x.kcal * q)} kcal</b><br>${parts(scale(x, q))}</p><div class="acts"><button class="btn" data-act="ok">Add to ${ago(D()).toLowerCase()}</button><button class="link" data-act="sheet-close">Cancel</button></div>`, {
     less: () => { q = Math.max(0.5, q - 0.5); refreshSheet(); }, more: () => { q = Math.min(20, q + 0.5); refreshSheet(); },
     ok: () => add([{ ...scale(x, q), portion: q === 1 ? x.portion : `${q} × ${x.portion}`.slice(0, 60) }]),
   });
@@ -79,8 +79,8 @@ export const macroFields = (x) => `<div class="two">${[['kcal', 'Calories'], ['p
 export const readMacros = () => Object.fromEntries(['kcal', 'p', 'c', 'f'].map((k) => [k, Math.round(num(document.getElementById('m-' + k).value) || 0)]));
 function edit(x, name = '') {
   openSheet(() => `<form data-submit="ok"><h2>${x ? 'Edit food' : 'Add food'}</h2><input class="field" id="f-name" maxlength="60" placeholder="What was it?" value="${esc(x?.name ?? name)}" autocomplete="off" aria-label="Name">
-    ${x?.portion ? `<p class="hint">${esc(x.portion)}</p>` : ''}<div class="gap"></div>${macroFields(x)}<p class="err" role="alert"></p>
-    <div class="acts"><button class="btn main">Save</button>${x ? '<button type="button" class="btn quiet" data-act="del">Delete</button>' : ''}</div></form>`, {
+    ${x?.portion ? `<p class="hint">${esc(x.portion)}</p>` : ''}${macroFields(x)}<p class="err" role="alert"></p>
+    <div class="acts"><button class="btn">Save</button>${x ? '<button type="button" class="link" data-act="del">Delete</button>' : ''}</div></form>`, {
     ok: () => {
       const v = { name: document.getElementById('f-name').value.trim(), ...readMacros() };
       if (!v.name || !v.kcal) { document.querySelector('.err').textContent = 'Add a name and the calories.'; return; }
@@ -92,21 +92,19 @@ function edit(x, name = '') {
 }
 
 /* ---------------------------------------------------------------- the screen */
-function meter(name, have, goal) {
-  return `<p><strong>${n0(have)}</strong>${goal ? `of ${n0(goal)} g ` : 'g '}${name}</p>`;
-}
+const meter = (name, have, goal) => `<div><span class="num">${Math.round(have)}</span><small>${goal ? ` /${n0(goal)}` : ''} g</small>${goal ? pill(Math.round((have / goal) * 100), true) : ''}<p>${name}</p></div>`;
 screen('food', {
   view() {
     const db = getDB(); const d = D(); const list = db.food.filter((x) => x.date === d).sort((a, b) => b.at - a.at);
     const t = totals(list); const g = db.profile?.target; const left = g ? g.kcal - t.kcal : 0;
-    return `<main class="screen">${head('Food', '<button class="inline plain" data-act="goal">My goal</button>')}
-      <div class="daynav"><button class="icon" data-act="prev" aria-label="Day before">${I.back}</button><h2>${ago(d)}</h2><button class="icon" data-act="next" aria-label="Day after" ${d >= today() ? 'disabled' : ''}>${I.next}</button></div>
-      <section class="kcal"><p><strong>${n0(g ? Math.abs(left) : t.kcal)}</strong> kcal ${g ? (left >= 0 ? 'left' : 'over') : 'eaten'}</p>
-        ${g ? `<i><u style="width:${Math.min(100, (t.kcal / g.kcal) * 100)}%"></u></i>` : '<button class="link" data-act="goal">Set your goal</button>'}</section>
-      <section class="figures">${meter('protein', t.p, g?.p)}${meter('carbs', t.c, g?.c)}${meter('fat', t.f, g?.f)}</section>
-      <div class="snap"><label class="btn main big">${I.cam} Snap your meal<input type="file" accept="image/*" capture="environment" data-change="photo"></label>
-        <label class="link">From gallery<input type="file" accept="image/*" data-change="photo"></label><button class="link" data-act="pick">Add by hand</button></div>
-      ${list.length ? `${list.map((x) => `<button class="row" data-act="edit" data-id="${x.id}"><span class="grow"><b>${esc(x.name)}</b><small>${esc(x.portion)}</small></span><span class="side">${n0(x.kcal)} kcal</span></button>`).join('')}` : ''}${tabs()}</main>`;
+    return `<main class="screen tabbed"><header class="top"><h1>Food</h1><button data-act="goal">Daily target</button></header>
+      <section class="card kcal"><div class="daynav">${label(I.food, ago(d))}<button class="icon" data-act="prev" aria-label="Day before">${I.back}</button><button class="icon" data-act="next" aria-label="Day after" ${d >= today() ? 'disabled' : ''}>${I.next}</button></div>
+        <div class="big"><span class="num">${Math.round(g ? Math.abs(left) : t.kcal)}</span>kcal ${g ? (left >= 0 ? 'left' : 'over') : 'eaten'}</div>
+        ${g ? `${pill(Math.round((t.kcal / g.kcal) * 100))}<div class="ends"><span>0</span><span>${n0(g.kcal / 2)}</span><span>${n0(g.kcal)}</span></div>` : '<button class="soft" data-act="goal">Set your daily target</button>'}<hr>
+        <div class="three meters">${meter('Protein', t.p, g?.p)}${meter('Carbs', t.c, g?.c)}${meter('Fat', t.f, g?.f)}</div></section>
+      <label class="btn">${I.cam} Snap your meal<input type="file" accept="image/*" capture="environment" data-change="photo"></label>
+      <div class="two"><label class="soft">From gallery<input type="file" accept="image/*" data-change="photo"></label><button class="soft" data-act="pick">Add by hand</button></div>
+      ${list.length ? `<section class="card list">${list.map((x) => `<button class="row" data-act="edit" data-id="${x.id}"><span class="grow"><b>${esc(x.name)}</b><small>${esc(x.portion)}</small></span><span>${n0(x.kcal)} kcal</span></button>`).join('')}</section>` : ''}${tabs()}</main>`;
   },
   leave() { day = null; job++; },
   actions: {

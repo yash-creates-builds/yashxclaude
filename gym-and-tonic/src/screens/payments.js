@@ -1,9 +1,9 @@
 // Gym membership fees: what you paid, what it covers, when the next one is due.
 import { I } from '../ui/icons.js';
 import { screen, refresh, openSheet, closeSheet } from '../ui/router.js';
-import { rupees, esc, num, snack, plural } from '../ui/kit.js';
+import { rupees, esc, num, snack, plural, subHead, label, pill } from '../ui/kit.js';
 import { getDB, change, uid } from '../core/db.js';
-import { today, fmt, isDate } from '../core/dates.js';
+import { today, fmt, isDate, daysBetween } from '../core/dates.js';
 import { membership, nextStart, paidUntil, costPerVisit } from '../core/calc.js';
 
 const PLANS = [[1, '1 month'], [3, '3 months'], [6, '6 months'], [12, '1 year']];
@@ -28,7 +28,7 @@ function form(old) {
     <h3>Paid by</h3>${chips('mode', MODES.map((m) => [m, m]), f.mode)}
     <div class="two"><label>Paid on<input class="field" type="date" id="p-paidOn" data-change="date" value="${f.paidOn}"></label><label>Note<input class="field" id="p-note" maxlength="80" value="${esc(f.note)}" placeholder="Optional"></label></div>${visit?.n ? `<p class="hint">${rupees(visit.each)} per visit so far, over ${plural(visit.n, 'visit')}</p>` : ''}</details>
     <p class="err" role="alert"></p>
-    <div class="acts"><button class="btn main">Save payment</button>${old ? '<button type="button" class="btn quiet" data-act="del">Delete payment</button>' : ''}</div></form>`, {
+    <div class="acts"><button class="btn">Save payment</button>${old ? '<button type="button" class="link" data-act="del">Delete payment</button>' : ''}</div></form>`, {
     plan: (el) => { f.months = Number(el.dataset.v); cover(); paint(); },
     mode: (el) => { f.mode = el.dataset.v; paint(); },
     date: (el) => { const k = el.id.slice(2); f[k] = el.value; if (k === 'from') cover(); if (k === 'to') f.months = null; paint(); },
@@ -48,17 +48,16 @@ screen('payments', {
   view() {
     const db = getDB(); const now = today(); const m = membership(db.payments, now);
     const list = [...db.payments].sort((a, b) => b.from.localeCompare(a.from) || b.paidOn.localeCompare(a.paidOn));
-    const top = {
-      none: ['', 'No payments yet', 'Add what you paid and I’ll count the days left.'],
-      active: ['ok', plural(m.left, 'day') + ' left', `Paid until ${fmt(m.until || now)}`],
-      soon: ['soon', m.left ? `${plural(m.left, 'day')} left` : 'Last day today', `Pay again by ${fmt(m.until || now)}`],
-      expired: ['late', 'Payment due', `Your membership ended on ${fmt(m.until || now)}`],
-      upcoming: ['ok', `Starts ${fmt(m.from || now)}`, `Paid until ${fmt(m.until || now)}`],
-    }[m.state];
-    return `<main class="screen"><header class="head sub"><button class="icon" data-act="back" aria-label="Back">${I.back}</button><h1>Gym fee</h1></header>
-      <section class="status ${top[0]}"><h2>${top[1]}</h2><p>${top[2]}</p></section>
-      <button class="btn main big" data-act="add">Add payment</button>
-      ${list.length ? `${list.map((p) => `<button class="row" data-act="edit" data-id="${p.id}"><span class="grow"><b>${rupees(p.amount)}</b><small>${fmt(p.from)} to ${fmt(p.to)}${p.note ? ` · ${esc(p.note)}` : ''}</small></span></button>`).join('')}` : ''}</main>`;
+    const day = (d) => fmt(d, { day: 'numeric', month: 'short' });
+    const words = { none: 'No payments yet', active: `Paid until ${fmt(m.until || now)}`, soon: `Pay again by ${fmt(m.until || now)}`, expired: 'Payment due', upcoming: `Starts ${fmt(m.from || now)}` }[m.state];
+    const paid = db.payments.filter((p) => p.from <= now && p.to >= now).map((p) => p.from).sort()[0]; // when the stretch you're in began
+    const inside = m.left !== undefined && m.state !== 'expired';
+    return `<main class="screen">${subHead('Gym fee')}
+      <section class="card">${label(I.wallet, words)}${inside
+    ? `<div class="big"><span class="num">${m.left}</span>${m.left === 1 ? 'day' : 'days'} left</div>${pill(Math.round((daysBetween(paid, now) / Math.max(1, daysBetween(paid, m.until))) * 100))}<div class="ends"><span>${day(paid)}</span><span>${day(m.until)}</span></div>`
+    : `<p class="hint" style="margin-top:8px">${{ none: 'Add what you paid and I’ll count the days left.', expired: `Your membership ended on ${fmt(m.until || now)}.`, upcoming: `Paid until ${fmt(m.until || now)}.` }[m.state]}</p>`}</section>
+      <button class="btn" data-act="add">Add payment</button>
+      ${list.length ? `<section class="card list">${list.map((p) => `<button class="row" data-act="edit" data-id="${p.id}"><span class="grow"><b>${rupees(p.amount)}</b><small>${fmt(p.from)} to ${fmt(p.to)}${p.note ? `, ${esc(p.note)}` : ''}</small></span>${I.open}</button>`).join('')}</section>` : ''}</main>`;
   },
   actions: { add: () => form(null), edit: (el) => form(getDB().payments.find((p) => p.id === el.dataset.id)) },
 });

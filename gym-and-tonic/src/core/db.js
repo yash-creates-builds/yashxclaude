@@ -1,6 +1,8 @@
 // The diary: one JSON object in the browser's own storage, so it opens without internet. platform/cloud.js keeps it in step with the server.
 import { CATALOG } from './exercises.js';
 import { AIMS, SEXES, JOBS } from './goal.js';
+
+const OLD_AIMS = { muscle: 'Lean muscle', strong: 'Get stronger', sport: 'Play a sport better', fit: 'Stay fit' }; // before several goals were possible
 import { isDate } from './dates.js';
 
 export const DIARY_KEY = 'gymandtonic.db'; // the app's first name. Never change it: existing diaries are saved under it
@@ -21,10 +23,13 @@ const id = (x) => (/^[\w-]{1,60}$/.test(x) ? x : uid());
 
 const macros = (x) => ({ kcal: num(x?.kcal, 20000) || 0, p: num(x?.p, 2000) || 0, c: num(x?.c, 4000) || 0, f: num(x?.f, 2000) || 0 });
 function tidyProfile(p) {
-  if (!p || !(p.aim in AIMS) || !(p.sex in SEXES) || !(p.job in JOBS)) return null;
+  if (!p || typeof p !== 'object') return null;
+  // Two halves, each optional: what you want (goals, goal weight), and what the food target needs to know about you.
+  const aims = Array.isArray(p.aims) ? [...new Set(p.aims.map((x) => str(x, 40).trim()).filter(Boolean))].slice(0, 20) : OLD_AIMS[p.aim] ? [OLD_AIMS[p.aim]] : [];
+  const want = { aims, goalKg: num(p.goalKg, 400) || null, startKg: num(p.startKg, 400) || null };
   const [age, cm, kg, days] = [num(p.age, 100), num(p.cm, 250), num(p.kg, 400), num(p.days, 7)];
-  if (!age || !cm || !kg || !days) return null;
-  return { aim: p.aim, sport: str(p.sport, 40), sex: p.sex, job: p.job, age, cm, kg, days, target: macros(p.target), own: p.own === true };
+  if (p.aim in AIMS && p.sex in SEXES && p.job in JOBS && age && cm && kg && days) return { ...want, aim: p.aim, sport: str(p.sport, 40), sex: p.sex, job: p.job, age, cm, kg, days, target: macros(p.target), own: p.own === true };
+  return aims.length || want.goalKg ? want : null;
 }
 
 /** Keeps only well-formed data, so a damaged or hand-edited backup can never break the app. */
