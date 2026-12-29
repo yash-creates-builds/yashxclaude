@@ -1,12 +1,11 @@
-// Attendance as a grid of dots, one per day. Violet = went. Empty ring = didn't.
+// Attendance as a grid of dots, one per day. Filled = went. Empty ring = didn't. Yellow = today.
 import { screen, go, refresh, openSheet, closeSheet } from '../ui/router.js';
-import { progressHead, tabs, plural, snack, esc } from '../ui/kit.js';
+import { progressHead, tabs, snack } from '../ui/kit.js';
 import { I } from '../ui/icons.js';
 import { getDB, change, present } from '../core/db.js';
 import { today, fmt, parse, addDays } from '../core/dates.js';
 import { weekStreak } from '../core/calc.js';
 import { period, daysIn, viewMenu } from '../ui/dots.js';
-import { names } from './workout.js';
 
 let view = 'month';
 let at = null;     // any day inside the period on screen; null = now
@@ -18,15 +17,14 @@ function title({ from }) {
   return view === 'month' ? fmt(from, { month: 'long', year: 'numeric' }) : from.slice(0, 4);
 }
 
+/** A day with a session opens its summary; any other day asks what to do. */
 function dayMenu(date) {
-  const db = getDB(); const here = db.attendance.includes(date); const ws = db.workouts.filter((w) => w.date === date);
+  const db = getDB(); const here = db.attendance.includes(date);
+  if (db.workouts.some((w) => w.date === date)) { go('day', { date }); return; }
   openSheet(() => `<h2>${fmt(date, { weekday: 'long', day: 'numeric', month: 'long' })}</h2>
     <p>${here ? 'You went.' : 'Not marked present.'}</p>
-    ${ws.map((w) => `<button class="row" data-act="open" data-id="${w.id}"><span class="grow"><b>${esc(w.activity || 'Workout')}</b><small>${esc(names(w))}</small></span></button>`).join('')}
-    <div class="acts">${here ? (ws.length ? '' : '<button class="btn quiet" data-act="mark">Remove attendance</button>') : '<button class="btn main" data-act="mark">Mark present</button>'}
-      <button class="btn quiet" data-act="log">Add ${ws.length ? 'another' : 'a'} session</button></div>`, {
-    open: (el) => go('workout', { id: el.dataset.id }),
-    log: () => { go('start', { date }); },
+    <div class="acts">${here ? '<button class="btn" data-act="log">Add a session</button><button class="link" data-act="mark">Remove attendance</button>' : '<button class="btn" data-act="mark">Mark present</button><button class="link" data-act="log">Add a session</button>'}</div>`, {
+    log: () => { go('weigh', { date }); },
     mark: () => {
       change((d) => { if (here) d.attendance = d.attendance.filter((x) => x !== date); else present(d, date); });
       closeSheet(); refresh();
@@ -49,15 +47,16 @@ screen('attendance', {
     }).join('');
     const week = view === 'year' ? '' : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => `<em>${d}</em>`).join('') + (view === 'month' ? '<span></span>'.repeat((parse(p.from).getDay() + 6) % 7) : '');
     const streak = weekStreak(db.attendance, db.settings.goal, now);
-    return `<main class="screen">${progressHead(viewMenu(view, menu))}
-      <section class="figures left"><p><strong>${went}</strong>${went === 1 ? 'day' : 'days'} ${at ? 'that' : 'this'} ${view}</p><p><strong>${streak}</strong>${streak === 1 ? 'week' : 'weeks'} in a row</p></section>
-      <section class="dots-card"><header><button class="icon" data-act="prev" aria-label="Earlier">${I.back}</button><h2>${title(p)}</h2>
+    return `<main class="screen tabbed">${progressHead(viewMenu(view, menu))}
+      <div class="two"><section class="card stat"><span class="num">${went}</span>${went === 1 ? 'day' : 'days'} ${at ? 'that' : 'this'} ${view}</section><section class="card stat"><span class="num">${streak}</span>${streak === 1 ? 'week' : 'weeks'} in a row</section></div>
+      <section class="card cal"><header><button class="icon" data-act="prev" aria-label="Earlier">${I.back}</button><h2>${title(p)}</h2>
         <button class="icon" data-act="next" aria-label="Later" ${end >= now ? 'disabled' : ''}>${I.next}</button></header>
         <div class="dots ${view}">${week}${dots}</div></section>
+      <div class="key"><span><i class="on"></i>Went</span><span><i></i>Didn’t go</span><span><i class="now"></i>Today</span></div>
       ${db.attendance.length ? '' : '<p class="hint">Tap a dot to mark a day you went.</p>'}${tabs()}</main>`;
   },
   escape() { if (menu) { menu = false; refresh(); } },
-  leave(to) { menu = false; if (to !== 'workout' && to !== 'start') at = null; },
+  leave(to) { menu = false; if (to !== 'day' && to !== 'weigh') at = null; },
   actions: {
     day: (el) => dayMenu(el.dataset.d),
     menu: () => { menu = !menu; refresh(); },

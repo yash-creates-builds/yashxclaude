@@ -1,17 +1,26 @@
-const i = (d) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const dots = (...at) => i(`<g fill="#5E5DC4" stroke="none">${at.map(([x, y, r = 4]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`);
+const i = (d, w = 1.6) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const dots = (...at) => i(`<g fill="currentColor" stroke="none">${at.map(([x, y, r = 3.5]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`);
 export const I = {
-  one: dots([12, 12, 7]),
+  one: dots([12, 12, 6]),
   three: dots([12, 6.5], [6.8, 16], [17.2, 16]),
-  four: dots([7, 7], [17, 7], [7, 17], [17, 17]),
+  four: dots([7.5, 7.5], [16.5, 7.5], [7.5, 16.5], [16.5, 16.5]),
   cam: i('<path d="M4 8h3.5L9 5h6l1.500 3H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.500"/>'),
-  mic: i('<rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/>'),
+  mic: i('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>'),
   stop: i('<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>'),
   plus: i('<path d="M12 5v14M5 12h14"/>'),
   minus: i('<path d="M5 12h14"/>'),
-  check: i('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
+  tick: i('<path d="m5.500 12.500 4.500 4.500 8.500-10"/>', 2),
   back: i('<path d="m15 5-7 7 7 7"/>'),
   next: i('<path d="m9 5 7 7-7 7"/>'),
   down: i('<path d="m6 9.500 6 6 6-6"/>'),
+  open: i('<path d="M7 17 17 7M9 7h8v8"/>'),
+  erase: i('<path d="M9 6h11v12H9l-5-6zM12.500 10l4 4M16.500 10l-4 4"/>'),
   bin: i('<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/>'),
+  bolt: i('<circle cx="12" cy="12" r="8.500"/><path d="M13 7.500 9.500 12.500h5L11 16.500"/>'),
+  food: i('<path d="M4 11h16a8 8 0 0 1-16 0zM9 7.500c0-1.500 1-1.500 1-3M14 7.500c0-1.500 1-1.500 1-3"/>'),
+  scale: i('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.500 10a5 5 0 0 1 7 0M12 11.500l1.500-2.500"/>'),
+  cal: i('<rect x="4" y="5.500" width="16" height="14.500" rx="3.500"/><path d="M4 10.500h16M8.500 3.500v3.500M15.500 3.500v3.500"/>'),
+  wallet: i('<rect x="3.500" y="6" width="17" height="13" rx="3.500"/><path d="M3.500 10.500h17M15.500 15h2"/>'),
+  target: i('<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="3.500"/>'),
+  users: i('<circle cx="9" cy="9" r="3.500"/><path d="M3 19a6 6 0 0 1 12 0M15.500 5.800a3.500 3.500 0 0 1 0 6.400M17.500 14.500A6 6 0 0 1 21 19"/>'),
 };

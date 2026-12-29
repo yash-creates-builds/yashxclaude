@@ -1,7 +1,6 @@
 // The PIN screen. It covers the app until the right person is holding the device.
 import { esc, snack } from '../ui/kit.js';
 import { I } from '../ui/icons.js';
-import { pixels } from '../ui/pixels.js';
 import { login, opened, setOpened, join, unlock, rpc, why, hasDiary } from '../platform/cloud.js';
 import { saveBackup } from './settings.js';
 
@@ -9,12 +8,12 @@ const gate = () => document.getElementById('gate');
 const app = () => document.getElementById('app');
 let pad = null;
 
-function open(html) { gate().innerHTML = `<canvas class="pix" aria-hidden="true"></canvas>${html}`; pixels(gate().firstElementChild); gate().hidden = false; app().inert = true; document.body.classList.add('locked'); }
+function open(html) { gate().innerHTML = html; gate().hidden = false; app().inert = true; document.body.classList.add('locked'); }
 function close() { pad = null; gate().hidden = true; gate().innerHTML = ''; app().inert = false; document.body.classList.remove('locked'); }
 
 function paint(note = pad.note) {
   pad.note = note;
-  gate().querySelector('.pin').innerHTML = [0, 1, 2, 3].map((i) => `<i class="${i < pad.pin.length ? 'on' : ''}"></i>`).join('');
+  gate().querySelector('.pin').innerHTML = [0, 1, 2, 3].map((i) => `<i class="${i < pad.pin.length ? 'on' : ''}${i === pad.pin.length - 1 ? ' last' : ''}"></i>`).join('');
   gate().querySelector('.pin').setAttribute('aria-label', `${pad.pin.length} of 4 digits`);
   gate().querySelector('.note').textContent = note;
 }
@@ -23,7 +22,7 @@ function askPin({ title, sub = '', done, foot = '', note = '' }) {
   pad = { pin: '', done, note, busy: false };
   open(`<main class="gate"><span class="brand">Become</span><h1>${title}</h1><p>${esc(sub)}</p>
     <div class="pin" role="img"></div><p class="note" role="alert"></p>
-    <div class="keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button data-key="${n}">${n}</button>`).join('')}<span></span><button data-key="0">0</button><button data-key="x" aria-label="Delete">${I.back}</button></div>${foot}</main>`);
+    <div class="keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button data-key="${n}">${n}</button>`).join('')}<span></span><button data-key="0">0</button><button data-key="x" aria-label="Delete">${I.erase}</button></div>${foot}</main>`);
   paint();
 }
 async function press(key) {
@@ -45,7 +44,7 @@ const codeIn = (s) => {
 };
 function askLink(ok, note = '') {
   open(`<main class="gate"><span class="brand">Become</span><h1>Type your<br>code</h1><p>Just once on this device. After that, only your PIN.</p>
-    <form><input class="well code" name="link" placeholder="XXXX-XXXX" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="Your code"><p class="note" role="alert">${esc(note)}</p><button class="btn main">Continue</button></form>
+    <form><input class="field code" name="link" placeholder="XXXX-XXXX" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="Your code"><p class="note" role="alert">${esc(note)}</p><button class="btn">Continue</button></form>
     ${hasDiary() ? '<button class="link" data-save>Save a backup of this device’s diary</button>' : ''}</main>`);
   gate().querySelector('form').onsubmit = (e) => {
     e.preventDefault(); const t = codeIn(e.target.link.value);

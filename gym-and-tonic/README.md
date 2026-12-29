@@ -6,18 +6,20 @@ My gym diary, as an installable web app.
 
 | Tab | What it does |
 |---|---|
-| Today | Which gym day it is, a dot for every day (purple = went, empty = did not), and Start session |
-| Food | Snap a meal for a calorie estimate, or add by hand. Calories and macros (protein, carbs, fat) against your goal |
-| Progress | Attendance (week, month, year, streak) and Workouts (body weight chart, every session) |
-| Profile (top right of Today) | Goal, gym fee, gym days a week, people and PINs, backup |
+| Today | Which gym day it is, a dot for every day (filled = went, ring = did not, yellow = today), food and weight, and Start session |
+| Food | Snap a meal for a calorie estimate, or add by hand. Calories and macros (protein, carbs, fat) against your daily target |
+| Progress | Attendance (week, month, year, streak) and Workouts (body weight chart, every session). Tap a day to see its summary |
+| Profile (top right of Today) | Fitness goals and goal weight, gym fee, gym days a week, people and PINs, backup |
 
-A session: day, activity and trainer/alone → body weight → exercises with sets (gym) or minutes (sport, cardio, recovery) → Finish.
+A session: body weight → activity and trainer/alone → exercises with sets (gym) or minutes (sport, cardio, recovery) → Finish → summary.
 Nothing is saved until the first exercise or the minutes are in; that also marks the day present.
 
 - Exercises start at 3 sets of 8 reps and can't go below that: `src/core/sets.js`.
 - The activity list is WHOOP's, copied in November 2026: `src/core/activities.js`.
 
-Goal: a few questions give daily calories and macros (`src/core/goal.js`, Mifflin-St Jeor formula, no AI).
+Goals: a goal weight plus as many goals as you like (`src/screens/goals.js`). The goal weight and a few questions give daily calories and macros (`src/core/goal.js`, Mifflin-St Jeor formula, no AI).
+
+Look: colours and type are at the top of `src/style.css`, light and dark. Text is Geist Mono.
 
 ## Run
 

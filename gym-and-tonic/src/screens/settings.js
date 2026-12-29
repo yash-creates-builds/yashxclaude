@@ -1,8 +1,8 @@
 import { screen, refresh, go } from '../ui/router.js';
-import { ask, snack, plural, esc } from '../ui/kit.js';
+import { ask, snack, plural, esc, backBar, seven } from '../ui/kit.js';
 import { I } from '../ui/icons.js';
 import { getDB, change, replaceAll, tidy } from '../core/db.js';
-import { AIMS } from '../core/goal.js';
+import { goalsText, hasGoals } from './goals.js';
 import { login, isTrainer, logout, sync, unsent, online } from '../platform/cloud.js';
 import { today, fmt } from '../core/dates.js';
 import { membership } from '../core/calc.js';
@@ -24,29 +24,25 @@ export async function saveBackup() {
   snack('Backup saved');
 }
 const status = () => { const n = unsent(); return n ? `${plural(n, 'change')} waiting for internet` : online() === 'offline' ? 'No connection right now' : 'Everything is saved online'; };
-const out = '<button class="btn quiet" data-act="out">Log out</button>';
+const out = '<button class="link" data-act="out">Log out</button>';
 
 screen('settings', {
   view() {
     const db = getDB();
-    if (isTrainer()) return `<main class="screen"><header class="head sub"><button class="icon" data-act="back" aria-label="Back">${I.back}</button><h1>${esc(login().name)}</h1></header><p class="hint">${status()}</p>${out}</main>`;
-    return `<main class="screen"><header class="head sub"><button class="icon" data-act="back" aria-label="Back">${I.back}</button><h1>Profile</h1></header>
-      <button class="row line" data-act="aim"><span class="grow">My goal</span><span>${db.profile ? `${AIMS[db.profile.aim].name}` : 'Set my goal'}</span>${I.next}</button>
-      <button class="row line" data-act="fee"><span class="grow">Gym fee</span><span>${feeText(db.payments)}</span>${I.next}</button>
-      <button class="row line" data-act="people"><span class="grow">People and PINs</span>${I.next}</button>
-      <h2>Gym days a week</h2>
-      <div class="chips wide">${[1, 2, 3, 4, 5, 6, 7].map((n) => `<button data-act="goal" data-n="${n}" aria-pressed="${n === db.settings.goal}">${n}</button>`).join('')}</div>
-      <h2>Backup</h2>
-      <p class="hint">${status()}. A backup is an extra copy for you to keep.</p>
-      <button class="btn dark" data-act="save">Save a backup</button>
-      <label class="link file">Restore a backup<input type="file" accept="application/json,.json" data-change="load"></label>
-      <details><summary>Put it on your home screen</summary><p class="hint">iPhone: open in Safari, tap Share, then “Add to Home Screen”. Android: open in Chrome, tap the ⋮ menu, then “Install app”. It asks for your code once: get a new one under People and PINs.</p></details>
+    if (isTrainer()) return `<main class="screen">${backBar('<h1>Profile</h1>')}<section class="card"><h3>${esc(login().name)}</h3><p class="hint">${status()}</p></section><span class="grow"></span>${out}</main>`;
+    const row = (act, icon, name, text = '') => `<button class="row" data-act="${act}">${icon}<span class="grow">${name}</span><span>${esc(text)}</span>${I.open}</button>`;
+    return `<main class="screen">${backBar('<h1>Profile</h1>')}
+      <section class="card list">${row('aim', I.target, 'My goals', goalsText(db.profile))}${row('fee', I.wallet, 'Gym fee', feeText(db.payments))}${row('people', I.users, 'People and PINs')}</section>
+      <section class="card"><h3 style="margin-bottom:12px">Gym days a week</h3>${seven('goal', db.settings.goal)}</section>
+      <section class="card"><h3>Backup</h3><p class="hint" style="margin:6px 0 14px">${status()}. A backup is an extra copy for you to keep.</p>
+        <div class="two"><button class="soft" data-act="save">Save</button><label class="soft">Restore<input type="file" accept="application/json,.json" data-change="load" aria-label="Restore a backup"></label></div></section>
+      <section class="card list"><details><summary>Put it on your home screen</summary><p class="hint">iPhone: open in Safari, tap Share, then “Add to Home Screen”. Android: open in Chrome, tap the ⋮ menu, then “Install app”. It asks for your code once: get a new one under People and PINs.</p></details>
       <details><summary>Voice</summary><p class="hint">Your browser turns speech into text, and may use Google’s or Apple’s servers to do it. Become doesn’t record or store your voice.</p></details>
-      <details><summary>Meal photos</summary><p class="hint">A photo is sent to Anthropic’s AI (Claude) to estimate the calories. Become keeps only the numbers, not the photo.</p></details>
-      ${out}</main>`;
+      <details><summary>Meal photos</summary><p class="hint">A photo is sent to Anthropic’s AI (Claude) to estimate the calories. Become keeps only the numbers, not the photo.</p></details></section>
+      <span class="grow"></span>${out}</main>`;
   },
   actions: {
-    aim: () => go('goal'),
+    aim: () => go(hasGoals(getDB().profile) ? 'goals' : 'goals-edit'),
     fee: () => go('payments'),
     goal: (el) => { change((d) => { d.settings.goal = Number(el.dataset.n); }); refresh(); },
     people: () => go('people'),
