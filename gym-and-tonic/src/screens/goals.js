@@ -3,7 +3,9 @@ import { screen, go, goAt, keep, refresh, S } from '../ui/router.js';
 import { subHead, label, pill, stepper, esc, num, snack } from '../ui/kit.js';
 import { I } from '../ui/icons.js';
 import { getDB, change, lastWeight } from '../core/db.js';
+import { today } from '../core/dates.js';
 import { GOALS, aimOf, targets, lightest, progress } from '../core/goal.js';
+import { PETS, petOf } from '../core/pet.js';
 
 const r1 = (n) => Math.round(n * 10) / 10;
 export const toGo = (now, goal) => (Math.abs(now - goal) < 0.05 ? 'Goal reached' : `${r1(Math.abs(now - goal))} kg to go`);
@@ -23,10 +25,10 @@ screen('goals', {
     return `<main class="screen">${subHead('My goals')}${weight}
       ${p?.aims?.length ? `<section class="card list">${p.aims.map((a) => `<div class="row"><span class="grow"><b>${esc(a)}</b>${GOALS[a] ? `<small>${GOALS[a]}</small>` : ''}</span></div>`).join('')}</section>` : ''}
       ${hasGoals(p) ? '' : '<p class="hint">No goals yet.</p>'}
-      <section class="card list"><button class="row" data-act="food">${I.food}<span class="grow">Daily food target</span><span>${p?.target ? `${p.target.kcal.toLocaleString('en-IN')} kcal` : 'Set up'}</span>${I.open}</button></section>
+      <section class="card list"><button class="row" data-act="food">${I.food}<span class="grow">Daily food target</span><span>${p?.target ? `${p.target.kcal.toLocaleString('en-IN')} kcal` : 'Set up'}</span>${I.open}</button><button class="row" data-act="pet">${I.paw}<span class="grow">Your pet</span><span>${PETS[petOf(p)]}</span>${I.open}</button></section>
       <span class="grow"></span><button class="btn" data-act="edit">Change my goals</button></main>`;
   },
-  actions: { food: () => go('goal'), edit: () => go('goals-edit', { over: true }) },
+  actions: { food: () => go('goal'), pet: () => go('pet'), edit: () => go('goals-edit', { over: true }) },
 });
 
 /* ---------------------------------------------------------------- change them */
@@ -69,8 +71,9 @@ screen('goals-edit', {
       const { over } = P(); const i = S.route.i;
       change((d) => {
         const p = { ...d.profile, aims: on, goalKg: kg || null, startKg: !kg ? null : kg === was?.goalKg && was.startKg ? was.startKg : lastWeight() };
+        if (!kg) delete p.goalAt; else if (kg !== was?.goalKg) p.goalAt = today(); // the pet starts growing from here
         if (p.target) { const at = lastWeight() || p.kg; p.aim = aimOf(p, at); if (!p.own) { p.kg = at; p.target = targets(p).target; } }
-        d.profile = p.target || on.length || kg ? p : null;
+        d.profile = p.target || on.length || kg || p.pet ? p : null;
       });
       goAt(over ? i - 1 : i, 'goals');
       snack('Goals saved');

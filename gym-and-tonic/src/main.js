@@ -16,6 +16,7 @@ import './screens/workouts.js';
 import './screens/food.js';
 import './screens/goals.js';
 import './screens/goal.js';
+import './screens/pet.js';
 import './screens/day.js';
 import './screens/attendance.js';
 import './screens/payments.js';

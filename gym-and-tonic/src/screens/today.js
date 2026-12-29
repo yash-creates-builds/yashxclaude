@@ -11,6 +11,9 @@ import { weightPoints, spark } from '../ui/weight-chart.js';
 import { isTrainer } from '../platform/cloud.js';
 import { openAt } from './attendance.js';
 import { feeText } from './settings.js';
+import { myPet, justGrew } from './pet.js';
+import { pet } from '../ui/pet.js';
+import { STAGES } from '../core/pet.js';
 
 let view = 'year';
 let menu = false;
@@ -39,8 +42,9 @@ screen('today', {
     const title = `Day ${n === 1 ? 'one' : n}${done ? ' done' : ''}`;
     const due = ['soon', 'expired'].includes(membership(db.payments, now).state);
     const went = daysIn(period(view, now)).filter((d) => db.attendance.includes(d)).length;
+    const mine = !first && !isTrainer() && myPet(); const grew = mine && justGrew();
     return `<main class="screen today ${first ? 'first' : 'tabbed'}"><header class="top"><span class="brand">Become</span><button data-act="profile">Profile</button></header>
-      <section class="card hero">${label(I.bolt, 'Today', fmt(now, { weekday: 'short', day: 'numeric', month: 'short' }))}<h1 class="${title.length > 8 ? 'long' : ''}">${title}</h1><p>${done ? 'Keep moving.' : 'Let’s move.'}</p><hr>
+      <section class="card hero">${label(I.bolt, 'Today', fmt(now, { weekday: 'short', day: 'numeric', month: 'short' }))}<div class="${mine ? 'has-pet' : ''}"><h1 class="${title.length > 8 ? 'long' : title.length > 6 ? 'mid' : ''}">${title}</h1><p>${grew ? 'Your pet grew!' : done ? 'Keep moving.' : 'Let’s move.'}</p>${mine ? `<button class="mine" data-act="pet" aria-label="Your pet, ${STAGES[mine.stage].toLowerCase()}">${pet(mine.id, mine.stage, { close: true, move: grew })}</button>` : ''}</div><hr>
         <div class="bar"><span>${went} ${went === 1 ? 'day' : 'days'} this ${view}</span>${viewMenu(view, menu)}</div><div class="fit">${dotCard(view, db.attendance)}</div></section>
       ${due ? `<section class="card list"><button class="row" data-act="fee">${I.wallet}<span class="grow">Gym fee</span><span>${feeText(db.payments)}</span>${I.open}</button></section>` : ''}
       ${first ? '' : `<div class="${isTrainer() ? '' : 'two '}minis">${isTrainer() ? '' : foodCard(db, now)}${weightCard(db)}</div>`}
@@ -63,6 +67,7 @@ screen('today', {
     progress: () => { if (!brandNew(getDB())) openAt(view); },
     profile: () => go('settings'),
     fee: () => go('payments'),
+    pet: () => go('pet'),
     menu: () => { menu = !menu; refresh(); },
     view: (el) => { view = el.dataset.v; menu = false; refresh(); },
   },
