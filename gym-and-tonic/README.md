@@ -19,6 +19,8 @@ Nothing is saved until the first exercise or the minutes are in; that also marks
 
 Goals: a goal weight plus as many goals as you like (`src/screens/goals.js`). The goal weight and a few questions give daily calories and macros (`src/core/goal.js`, Mifflin-St Jeor formula, no AI).
 
+Pets: six sport pets, drawn in code from Yash's pictures (`src/ui/pet.js`). Yours grows in five stages, 0 to 100% of the way from your starting weight to your goal weight, by your best weigh-in since the goal was set, so a heavier day never shrinks it (`src/core/pet.js`).
+
 Look: colours and type are at the top of `src/style.css`, light and dark. Text is Geist Mono.
 
 ## Run
